@@ -62,7 +62,7 @@
       // cenário
       '<rect width="400" height="400" fill="' + C.parede + '"/><rect width="400" height="400" fill="url(#dLuz)"/>' +
       '<rect x="0" y="300" width="400" height="100" fill="' + C.piso + '"/><rect x="0" y="296" width="400" height="5" fill="#C9DBC4"/>' +
-      '<g transform="translate(18,-30) scale(.9)">' +
+      '<g transform="translate(22,-36) scale(.86)">' +
         '<rect x="300" y="40" width="70" height="88" rx="6" fill="#F7F1EA" stroke="' + C.ouro + '" stroke-width="4"/>' +
         '<path d="M318,104 Q335,70 352,104" fill="none" stroke="#E59AA6" stroke-width="5" stroke-linecap="round"/>' +
         // rastro do movimento (cópias atrasadas do braço)
@@ -111,91 +111,120 @@
         '<ellipse id="ombro" cx="206" cy="166" rx="25" ry="21" fill="url(#dPele)"/>' +
         '<path d="M192,150 Q206,140 222,146" stroke="' + C.topSombra + '" stroke-width="9" fill="none" stroke-linecap="round"/>' +
         '<path d="M194,150 Q206,143 220,148" stroke="' + C.topLuz + '" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>' +
-        // rótulos
+        // ---- guias que aparecem em cada passo ----
+        // ângulo entre a posição inicial e o braço
+        '<path id="arco" d="" fill="none" stroke="' + C.vinho + '" stroke-width="3" stroke-linecap="round"/>' +
+        '<g id="arco-g"><rect x="96" y="250" width="62" height="24" rx="12" fill="' + C.vinho + '"/><text id="arco-t" x="127" y="267" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="13" fill="#fff8ef">20°</text></g>' +
+        // amplitude do pulso perto da mão
+        '<g id="amp"><path d="M-30,0 L30,0" stroke="' + C.vinho + '" stroke-width="3" marker-start="url(#dSeta)" marker-end="url(#dSeta)"/>' +
+          '<rect x="-34" y="-36" width="68" height="22" rx="11" fill="#fffaf5" stroke="' + C.vinho + '" stroke-width="1.5"/><text x="0" y="-21" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="12" fill="' + C.vinho + '">2 a 3 cm</text></g>' +
+        // girar a palma
+        '<g id="palma"><path d="M-30,-8 A30,30 0 1 1 -22,22" fill="none" stroke="' + C.vinho + '" stroke-width="3" marker-end="url(#dSeta)"/>' +
+          '<rect x="-112" y="-14" width="76" height="24" rx="12" fill="' + C.vinho + '"/><text x="-74" y="3" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="12" fill="#fff8ef">palma ⟲</text></g>' +
+        // jeito errado: cotovelo dobrado
+        '<g id="errado"><g transform="translate(206,162) rotate(22)" opacity=".55">' + bracoSVG("be") + '</g>' +
+          '<g transform="translate(118,250)"><circle r="20" fill="#c43b3b"/><path d="M-8,-8 L8,8 M8,-8 L-8,8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>' +
+          '<rect x="58" y="276" width="122" height="24" rx="12" fill="#c43b3b"/><text x="119" y="293" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="12" fill="#fff">cotovelo dobrado</text></g>' +
         '<g font-family="Inter, Arial, sans-serif" font-weight="700" font-size="13">' +
-          '<g id="rot-tri"><line x1="92" y1="196" x2="182" y2="214" stroke="' + C.vinho + '" stroke-width="2"/><circle id="rot-pt" cx="182" cy="214" r="4" fill="' + C.vinho + '"/>' +
+          '<g id="rot-tri"><line x1="92" y1="196" x2="182" y2="214" stroke="' + C.vinho + '" stroke-width="2"/><circle cx="182" cy="214" r="4" fill="' + C.vinho + '"/>' +
             '<rect x="20" y="182" width="76" height="26" rx="13" fill="' + C.vinho + '"/><text x="58" y="200" text-anchor="middle" fill="#fff8ef">tríceps</text></g>' +
-          '<g><rect x="14" y="290" width="104" height="40" rx="12" fill="#fffaf5" stroke="' + C.ouro + '" stroke-width="1.5"/>' +
-            '<text x="66" y="307" text-anchor="middle" fill="' + C.tinta + '">palma virada</text><text x="66" y="322" text-anchor="middle" fill="' + C.tinta + '">pra trás</text></g>' +
-          '<g><rect x="270" y="206" width="118" height="44" rx="12" fill="#fffaf5" stroke="' + C.ouro + '" stroke-width="1.5"/>' +
-            '<text x="329" y="224" text-anchor="middle" fill="' + C.tinta + '">braço esticado,</text><text x="329" y="240" text-anchor="middle" fill="' + C.tinta + '">ombro parado</text></g>' +
         "</g>" +
         '<g id="contador"><rect x="292" y="148" width="96" height="40" rx="20" fill="' + C.tinta + '"/>' +
-          '<text id="cont-t" x="340" y="174" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="16" fill="#fff8ef">prepara…</text></g>' +
+          '<text id="cont-t" x="340" y="174" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="16" fill="#fff8ef"></text></g>' +
+      "</g>" +
+      // ---- legenda do passo (fora do zoom) ----
+      '<g id="legenda" font-family="Inter, Arial, sans-serif">' +
+        '<rect x="8" y="318" width="384" height="74" rx="16" fill="' + C.tinta + '" opacity=".92"/>' +
+        '<circle cx="40" cy="355" r="20" fill="' + C.ouro + '"/><text id="leg-n" x="40" y="361" text-anchor="middle" font-weight="800" font-size="17" fill="#fff">1</text>' +
+        '<text id="leg-1" x="70" y="350" font-weight="800" font-size="14.5" fill="#fff8ef"></text>' +
+        '<text id="leg-2" x="70" y="370" font-weight="500" font-size="12.5" fill="#f3d9dd"></text>' +
+        '<g id="leg-dots"></g>' +
       "</g>" +
     "</svg>";
   }
 
-  /* ---------- Animação ---------- */
+  /* ---------- Animação em passos (cada passo explica uma parte do movimento) ---------- */
+  var PASSOS = [
+    { d: 3.0, t1: "Em pé, braços esticados do lado do corpo", t2: "Ombros relaxados, longe das orelhas." },
+    { d: 3.2, t1: "Vire a palma da mão pra trás", t2: "Os dedos ficam apontando pro chão." },
+    { d: 3.2, t1: "Leve o braço esticado um pouco pra trás", t2: "Só até sentir a parte de trás do braço apertar." },
+    { d: 10.0, t1: "Agora pulsinhos curtos: vai e volta", t2: "Movimento pequeno, de 2 a 3 cm. Conte 15." },
+    { d: 3.4, t1: "Cuidado: não dobre o cotovelo", t2: "E não incline o corpo pra frente." },
+    { d: 3.0, t1: "Volte devagar e solte o ar", t2: "Isso é 1 série. Descanse e repita." }
+  ];
+  var TOTAL = PASSOS.reduce(function (s, p) { return s + p.d; }, 0);
+  var ANG = 18, PULSOS = 15;
+
   function animarPulsinho(svg) {
     var $ = function (s) { return svg.querySelector(s); };
-    var bp = svg.querySelector(".bp"), r1 = svg.querySelector(".rb1"), r2 = svg.querySelector(".rb2");
     function segs(g) { return { u: g.querySelector(".seg-u"), f: g.querySelector(".seg-f"), m: g.querySelector(".seg-m"), tri: g.querySelector(".tri-brilho"), forma: g.querySelector(".tri-forma") }; }
-    var P = segs(bp), R1 = segs(r1), R2 = segs(r2);
-    var corpo = $("#tronco"), cab = $("#cabeca"), coque = $("#coque"), olho = $("#olho"), boca = $("#boca"), sobr = $("#sobr"), boch = $("#boch");
-    var cont = $("#cont-t"), seta = $("#seta"), ombro = $("#ombro");
+    var P = segs(svg.querySelector(".bp")), R1 = segs(svg.querySelector(".rb1")), R2 = segs(svg.querySelector(".rb2")), E = segs(svg.querySelector(".be"));
+    var r1 = svg.querySelector(".rb1").parentNode, r2 = svg.querySelector(".rb2").parentNode;
+    var corpo = $("#tronco"), cab = $("#cabeca"), coque = $("#coque"), olho = $("#olho"), boca = $("#boca"), sobr = $("#sobr"), boch = $("#boch"), ombro = $("#ombro");
+    var arco = $("#arco"), arcoG = $("#arco-g"), arcoT = $("#arco-t"), amp = $("#amp"), palma = $("#palma"), errado = $("#errado"), rotTri = $("#rot-tri"), seta = $("#seta");
+    var cont = $("#contador"), contT = $("#cont-t"), legN = $("#leg-n"), leg1 = $("#leg-1"), leg2 = $("#leg-2"), dots = $("#leg-dots");
     var reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    E.f.setAttribute("transform", "translate(0,112) rotate(-38)");
 
-    var PULSOS = 15, HZ = 1.5, IDA = 1.4, VOLTA = 1.3, PAUSA = .6;
-    var CICLO = IDA + PULSOS / HZ + VOLTA + PAUSA;
-    var hist = [], f = 0, fv = 0, m = 0, mv = 0, cq = 0, cqv = 0, ultimo = -1, t0 = performance.now(), tAnt = t0;
+    dots.innerHTML = PASSOS.map(function (_, i) { return '<circle cx="' + (300 + i * 13) + '" cy="333" r="4" fill="#fff8ef" opacity=".3"/>'; }).join("");
+    var dotEls = dots.querySelectorAll("circle");
 
-    function suave(x) { return x * x * (3 - 2 * x); }
-    function alvo(tc) { // ângulo do braço (graus, positivo = para trás) e fase do pulso
-      if (tc < IDA) return { a: 16 * suave(tc / IDA), n: 0, esf: 0 };
-      var tp = tc - IDA;
-      if (tp < PULSOS / HZ) {
-        var k = tp * HZ, fr = k % 1;
-        // pulso: sai rápido, segura, volta mais devagar (curva assimétrica, mais natural)
-        var pulso = fr < .35 ? Math.sin(fr / .35 * Math.PI / 2) : Math.cos((fr - .35) / .65 * Math.PI / 2);
-        return { a: 16 + 10 * pulso * pulso, n: Math.floor(k) + 1, esf: pulso };
+    var hist = [], f = 0, fv = 0, m = 0, mv = 0, cq = 0, cqv = 0, passoAnt = -1, nAnt = -1, t0 = performance.now(), tAnt = t0;
+    function suave(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    function mostra(el, on) { el.setAttribute("opacity", on ? 1 : 0); }
+    function mao(a) { var r = a * Math.PI / 180; return [206 - Math.sin(r) * 238, 162 + Math.cos(r) * 238]; }
+
+    function estado(tc) {
+      var ini = 0;
+      for (var i = 0; i < PASSOS.length; i++) {
+        var p = PASSOS[i];
+        if (tc < ini + p.d) {
+          var k = (tc - ini) / p.d, x = tc - ini, a = 0, n = 0, esf = 0, giro = 1;
+          if (i === 1) giro = x < 1.6 ? Math.cos(x / 1.6 * Math.PI * 2) : 1;
+          if (i === 2) a = ANG * suave(k / .8);
+          if (i === 3) {
+            var kk = x * PULSOS / p.d, fr = kk % 1;
+            var pulso = fr < .35 ? Math.sin(fr / .35 * Math.PI / 2) : Math.cos((fr - .35) / .65 * Math.PI / 2);
+            a = ANG + 8 * pulso * pulso; n = Math.min(PULSOS, Math.floor(kk) + 1); esf = pulso;
+          }
+          if (i === 4) a = ANG + 2 * Math.sin(x * 2);
+          if (i === 5) a = ANG * (1 - suave(k / .8));
+          return { i: i, k: k, a: a, n: n, esf: esf, giro: giro };
+        }
+        ini += p.d;
       }
-      tp -= PULSOS / HZ;
-      if (tp < VOLTA) return { a: 16 * (1 - suave(tp / VOLTA)), n: PULSOS, esf: 0 };
-      return { a: 0, n: PULSOS, esf: 0 };
+      return { i: 0, k: 0, a: 0, n: 0, esf: 0, giro: 1 };
     }
-    function pose(S, a, fr, mr, esf) {
+    function pose(S, a, fr, mr, esf, giro) {
       S.u.setAttribute("transform", "rotate(" + a.toFixed(2) + ")");
       S.f.setAttribute("transform", "translate(0,112) rotate(" + fr.toFixed(2) + ")");
-      S.m.setAttribute("transform", "translate(0,92) rotate(" + mr.toFixed(2) + ")");
-      if (S.forma) S.forma.setAttribute("transform", "translate(" + (-2 * esf).toFixed(2) + ",0) scale(" + (1 + .12 * esf).toFixed(3) + ",1)");
+      S.m.setAttribute("transform", "translate(0,92) rotate(" + mr.toFixed(2) + ") scale(" + (giro == null ? 1 : Math.max(.25, Math.abs(giro))).toFixed(2) + ",1)");
+      if (S.forma) S.forma.setAttribute("transform", "translate(" + (-2 * esf).toFixed(2) + ",0) scale(" + (1 + .14 * esf).toFixed(3) + ",1)");
     }
 
     (function q(agora) {
       if (!document.body.contains(svg)) return;
       var dt = Math.min(.05, (agora - tAnt) / 1000); tAnt = agora;
-      var t = (agora - t0) / 1000, tc = t % CICLO, A = alvo(tc);
-      var a = reduzir ? 20 : A.a;
+      var t = (agora - t0) / 1000, A = estado(t % TOTAL), a = A.a;
 
-      // movimento secundário: antebraço e mão seguem com mola (atraso + leve balanço)
       hist.push(a); if (hist.length > 12) hist.shift();
       var vel = hist.length > 1 ? (hist[hist.length - 1] - hist[hist.length - 2]) / Math.max(dt, .001) : 0;
       fv += (-60 * f - 9 * fv - vel * .9) * dt; f += fv * dt;
       mv += (-90 * m - 10 * mv - vel * 1.4) * dt; m += mv * dt;
       var fr = Math.max(-8, Math.min(1.5, f)), mr = Math.max(-14, Math.min(10, m)) - 4;
-
-      pose(P, a, fr, mr, A.esf);
-      // rastro: cópias com o ângulo de alguns quadros atrás
+      pose(P, a, fr, mr, A.esf, A.giro);
       var a1 = hist[Math.max(0, hist.length - 4)], a2 = hist[0];
       pose(R1, a1, fr * .8, mr * .8, 0); pose(R2, a2, fr * .6, mr * .6, 0);
-      r1.parentNode.setAttribute("opacity", Math.min(.22, Math.abs(a - a1) * .05).toFixed(3));
-      r2.parentNode.setAttribute("opacity", Math.min(.14, Math.abs(a - a2) * .025).toFixed(3));
+      r1.setAttribute("opacity", Math.min(.22, Math.abs(a - a1) * .05).toFixed(3));
+      r2.setAttribute("opacity", Math.min(.14, Math.abs(a - a2) * .025).toFixed(3));
+      P.tri.setAttribute("opacity", (A.i === 3 ? .35 + .65 * A.esf : A.i >= 2 && A.i <= 4 ? .45 : .12).toFixed(2));
 
-      // tríceps contrai e brilha com o pulso
-      var forca = Math.min(1, a / 26);
-      P.tri.setAttribute("opacity", (.25 + .75 * forca).toFixed(2));
-
-      // corpo compensa: peito abre um pouco, ombro recua, respiração
       var resp = Math.sin(t * 1.3);
-      corpo.setAttribute("transform", "rotate(" + (-a * .05).toFixed(2) + " 206 292) translate(0," + (resp * .8).toFixed(2) + ")");
-      ombro.setAttribute("transform", "translate(" + (-a * .12).toFixed(2) + "," + (resp * .6).toFixed(2) + ")");
-
-      // cabeça e coque com atraso
+      corpo.setAttribute("transform", "rotate(" + (-a * .04).toFixed(2) + " 206 292) translate(0," + (resp * .8).toFixed(2) + ")");
+      ombro.setAttribute("transform", "translate(" + (-a * .1).toFixed(2) + "," + (resp * .6).toFixed(2) + ")");
       cqv += (-40 * cq - 6 * cqv - vel * .25) * dt; cq += cqv * dt;
-      cab.setAttribute("transform", "translate(0," + (resp * 1.1).toFixed(2) + ") rotate(" + (-a * .04).toFixed(2) + " 214 130)");
+      cab.setAttribute("transform", "translate(0," + (resp * 1.1).toFixed(2) + ")");
       coque.setAttribute("transform", "rotate(" + Math.max(-6, Math.min(6, cq)).toFixed(2) + " 190 84)");
-
-      // rosto: piscar, esforço no pulso
       var ciclo = (agora % 3600) / 3600, pisca = ciclo > .96 ? Math.sin((ciclo - .96) / .04 * Math.PI) : 0;
       olho.setAttribute("transform", "translate(0," + (84 * pisca * .85).toFixed(2) + ") scale(1," + (1 - pisca * .85).toFixed(3) + ")");
       var e = A.esf;
@@ -203,9 +232,31 @@
       sobr.setAttribute("d", "M225," + (71 - e * 1.5).toFixed(1) + " Q236," + (66 + e * 2).toFixed(1) + " 247," + (71 + e * 1.5).toFixed(1));
       boch.setAttribute("opacity", (.3 + .25 * e).toFixed(2));
 
-      if (A.n !== ultimo) { cont.textContent = A.n ? "pulso " + A.n + "/" + PULSOS : "prepara…"; ultimo = A.n; }
+      // guias de cada passo
+      var h = mao(a);
+      mostra(palma, A.i === 1); palma.setAttribute("transform", "translate(" + (h[0] + 4).toFixed(1) + "," + (h[1] - 8).toFixed(1) + ")");
+      var verArco = A.i === 2 || A.i === 3;
+      mostra(arco, verArco); mostra(arcoG, verArco);
+      if (verArco) {
+        var R = 120, ra = a * Math.PI / 180;
+        arco.setAttribute("d", "M206," + (162 + R) + " A" + R + "," + R + " 0 0 1 " + (206 - Math.sin(ra) * R).toFixed(1) + "," + (162 + Math.cos(ra) * R).toFixed(1));
+        arcoT.textContent = "~" + Math.round(Math.min(a, ANG + 8)) + "°";
+      }
+      mostra(seta, A.i === 2);
+      mostra(amp, A.i === 3); amp.setAttribute("transform", "translate(" + (mao(ANG + 4)[0] - 40).toFixed(1) + "," + (mao(ANG + 4)[1] - 6).toFixed(1) + ")");
+      mostra(rotTri, A.i === 3);
+      mostra(errado, A.i === 4 && Math.floor(t * 2) % 2 === 0 ? 1 : A.i === 4 ? .6 : 0);
+      if (A.i === 4) errado.setAttribute("opacity", (.55 + .45 * Math.abs(Math.sin(t * 3))).toFixed(2));
+      mostra(cont, A.i === 3);
+      if (A.n !== nAnt) { contT.textContent = "pulso " + A.n + "/" + PULSOS; nAnt = A.n; }
+
+      if (A.i !== passoAnt) {
+        legN.textContent = A.i + 1; leg1.textContent = PASSOS[A.i].t1; leg2.textContent = PASSOS[A.i].t2;
+        dotEls.forEach(function (d, k) { d.setAttribute("opacity", k === A.i ? 1 : k < A.i ? .65 : .3); });
+        passoAnt = A.i;
+      }
       seta.setAttribute("stroke-dashoffset", (-t * 30).toFixed(1));
-      requestAnimationFrame(q);
+      if (!reduzir || A.i !== 3) requestAnimationFrame(q); else setTimeout(function () { requestAnimationFrame(q); }, 120);
     })(t0);
   }
 
