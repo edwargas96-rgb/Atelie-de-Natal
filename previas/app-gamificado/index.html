@@ -68,6 +68,7 @@
   .palco { position: relative; border-radius: 22px; overflow: hidden; background: var(--verde); aspect-ratio: 1 / 1; max-height: 46vh; width: 100%; }
   .palco > #boneca { position: absolute; inset: 0; display: grid; place-items: center; }
   .palco svg { height: 116%; width: auto; max-width: none; display: block; transform: translateY(4%); }
+  .palco svg.detalhe { width: 100%; height: 100%; transform: none; }
   .palco .tag { position: absolute; left: 10px; top: 10px; background: rgba(42,29,31,.82); color: #fff8ef; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; }
   .palco .xp-voa { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); font-weight: 800; color: var(--vinho); font-size: 26px; text-shadow: 0 2px 0 #fff; opacity: 0; pointer-events: none; }
   .palco .xp-voa.vai { animation: voa 1s ease-out; }
@@ -156,6 +157,7 @@
 
 <script src="personagem.js"></script>
 <script src="dados.js"></script>
+<script src="detalhe.js"></script>
 <script>
 (function () {
   var T = window.TREINO, EX = T.EX, F = T.F;
@@ -251,8 +253,11 @@
       "<details><summary>Versão leve e dica</summary><p style=\"margin-top:6px\"><b>Leve:</b> " + ex.leve + '</p><p style="margin-top:4px"><b>Dica:</b> ' + ex.dica + "</p></details>" +
       '<button class="btn ouro" id="serie-ok">✓ Fiz a ' + (T.CIRC_DIA[d] ? "rodada " : "série ") + (pr.s + 1) + " · +" + XP_SERIE + " XP</button>" +
       '<div class="links"><button id="ant"' + (pr.i ? "" : ' style="visibility:hidden"') + '>← Anterior</button><button id="pular">Pular exercício →</button></div></div>' + medalhas();
-    boneca = Personagem.criar(document.getElementById("boneca"), { cenario: true });
-    boneca.pose(ex.pose, { garrafa: ex.garrafa && !e.semGarrafa }); boneca.expressao(pr.s ? "esforco" : "feliz"); boneca.destacar(true);
+    if (window.Detalhe && Detalhe.tem(e.id)) Detalhe.criar(document.getElementById("boneca"), e.id);
+    else {
+      boneca = Personagem.criar(document.getElementById("boneca"), { cenario: true });
+      boneca.pose(ex.pose, { garrafa: ex.garrafa && !e.semGarrafa }); boneca.expressao(pr.s ? "esforco" : "feliz"); boneca.destacar(true);
+    }
 
     document.getElementById("serie-ok").onclick = function () {
       S.xp += XP_SERIE; pr.s++;
