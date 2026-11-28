@@ -94,6 +94,8 @@
       '<linearGradient id="aTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C.topLuz + '"/><stop offset=".6" stop-color="' + C.top + '"/><stop offset="1" stop-color="' + C.topSombra + '"/></linearGradient>' +
       '<linearGradient id="aLeg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + C.legging + '"/><stop offset=".7" stop-color="' + C.leggingLuz + '"/><stop offset="1" stop-color="' + C.legging + '"/></linearGradient>' +
       '<radialGradient id="aBrilho" cx=".35" cy=".5" r=".7"><stop offset="0" stop-color="' + C.destaque + '"/><stop offset=".6" stop-color="' + C.destaque + '" stop-opacity=".65"/><stop offset="1" stop-color="' + C.destaque + '" stop-opacity="0"/></radialGradient>' +
+      '<marker id="aSeta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + C.vinho + '"/></marker>' +
+      '<filter id="aContorno" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="' + C.vinho + '"/><feComposite in2="d" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '<radialGradient id="aLuz" cx=".7" cy=".15" r=".9"><stop offset="0" stop-color="#fff6e6" stop-opacity=".7"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/></radialGradient>' +
       "</defs>";
   }
@@ -110,11 +112,21 @@
     quadro: function () { return '<rect x="300" y="-10" width="70" height="88" rx="6" fill="#F7F1EA" stroke="' + C.ouro + '" stroke-width="4"/><path d="M318,54 Q335,20 352,54" fill="none" stroke="#E59AA6" stroke-width="5" stroke-linecap="round"/>'; }
   };
 
+  var NCENA = 0;
   function cenaPerfil(ex) {
-    var cam = ex.cam;
+    var cam = ex.zoom || ex.cam, id = "mundo" + (++NCENA), mini = "";
+    if (ex.zoom) {
+      var f = 118 / 400, c = ex.cam;
+      mini = '<g class="mini" transform="translate(10,10)"><clipPath id="clip' + id + '"><rect width="118" height="118" rx="14"/></clipPath>' +
+        '<rect width="118" height="118" rx="14" fill="' + C.parede + '" stroke="#fffaf5" stroke-width="5"/>' +
+        '<g clip-path="url(#clip' + id + ')"><g transform="scale(' + f + ') translate(' + c[0] + "," + c[1] + ") scale(" + c[2] + ')"><use href="#' + id + '"/></g></g>' +
+        '<rect width="118" height="118" rx="14" fill="none" stroke="' + C.ouro + '" stroke-width="2"/>' +
+        '<text x="59" y="112" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="10" fill="' + C.vinho + '">CORPO TODO</text></g>';
+    }
+    var esc = 1 / cam[2];
     return '<svg class="detalhe aula-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + ex.nome + ', vista de lado">' + defs() +
       '<rect width="400" height="400" fill="' + C.parede + '"/><rect width="400" height="400" fill="url(#aLuz)"/>' +
-      '<g id="cena"><g transform="translate(' + cam[0] + "," + cam[1] + ") scale(" + cam[2] + ')">' +
+      '<g id="cena"><g transform="translate(' + cam[0] + "," + cam[1] + ") scale(" + cam[2] + ')"><g id="' + id + '">' +
         '<rect x="-600" y="' + PISO + '" width="1800" height="600" fill="' + C.piso + '"/><rect x="-600" y="' + (PISO - 4) + '" width="1800" height="5" fill="#C9DBC4"/>' +
         (ex.props || []).map(function (p) { return PROPS[p[0]](p[1]); }).join("") +
         '<g class="fig">' +
@@ -124,16 +136,24 @@
           '<g class="tronco"><g transform="translate(-206,-292)">' +
             '<g transform="translate(186,158)" style="filter:brightness(.8) saturate(.92)">' + braco("bF") + "</g>" +
             tronco() +
-            '<g transform="translate(206,162)">' + braco("bN") + "</g>" +
+            '<g transform="translate(206,162)" class="bN-wrap">' + braco("bN") + "</g>" +
             '<ellipse cx="206" cy="166" rx="25" ry="21" fill="url(#aPele)"/>' +
             '<path d="M192,150 Q206,140 222,146" stroke="' + C.topSombra + '" stroke-width="9" fill="none" stroke-linecap="round"/>' +
           "</g></g>" +
+        "</g></g>" +
+        // trilha do movimento: caminho da parte que se mexe, com início e fim marcados
+        '<g class="trilha" opacity="0" font-family="Inter, Arial, sans-serif">' +
+          '<path class="tr-p" fill="none" stroke="' + C.vinho + '" stroke-width="' + (4 * esc).toFixed(1) + '" stroke-dasharray="' + (9 * esc).toFixed(1) + " " + (7 * esc).toFixed(1) + '" stroke-linecap="round" marker-end="url(#aSeta)"/>' +
+          '<circle class="tr-a" r="' + (7 * esc).toFixed(1) + '" fill="#fffaf5" stroke="' + C.vinho + '" stroke-width="' + (3 * esc).toFixed(1) + '"/>' +
+          '<circle class="tr-b" r="' + (7 * esc).toFixed(1) + '" fill="' + C.vinho + '"/>' +
+          '<g class="tr-la"><rect rx="' + (12 * esc).toFixed(1) + '" height="' + (26 * esc).toFixed(1) + '" fill="#fffaf5" stroke="' + C.vinho + '" stroke-width="' + (1.8 * esc).toFixed(1) + '"/><text text-anchor="middle" font-weight="800" font-size="' + (13 * esc).toFixed(1) + '" fill="' + C.vinho + '"></text></g>' +
+          '<g class="tr-lb"><rect rx="' + (12 * esc).toFixed(1) + '" height="' + (26 * esc).toFixed(1) + '" fill="' + C.vinho + '"/><text text-anchor="middle" font-weight="800" font-size="' + (13 * esc).toFixed(1) + '" fill="#fff8ef"></text></g>' +
         "</g>" +
         // marcação de erro (fica no lugar indicado pela aula)
         '<g class="marca-erro" opacity="0"><circle r="24" fill="' + C.erro + '"/><path d="M-9,-9 L9,9 M9,-9 L-9,9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>' +
         '<g class="rot-tri" opacity="0" font-family="Inter, Arial, sans-serif"><line class="rt-l" stroke="' + C.vinho + '" stroke-width="2.5"/><circle class="rt-p" r="5" fill="' + C.vinho + '"/>' +
-          '<rect class="rt-r" width="92" height="30" rx="15" fill="' + C.vinho + '"/><text class="rt-t" text-anchor="middle" font-weight="800" font-size="15" fill="#fff8ef">tríceps</text></g>' +
-      "</g></g></svg>";
+          '<rect class="rt-r" width="' + (92 * esc).toFixed(1) + '" height="' + (30 * esc).toFixed(1) + '" rx="' + (15 * esc).toFixed(1) + '" fill="' + C.vinho + '"/><text class="rt-t" text-anchor="middle" font-weight="800" font-size="' + (15 * esc).toFixed(1) + '" fill="#fff8ef">tríceps</text></g>' +
+      "</g></g>" + mini + "</svg>";
   }
 
   /* ---------- poses e passos de cada exercício (vista de perfil) ---------- */
@@ -157,7 +177,7 @@
       ]
     },
     coice: {
-      nome: "Coice com garrafa", vista: "perfil", cam: [44, 30, .6], props: [["quadro"]], reps: 12, garrafa: true,
+      nome: "Coice com garrafa", vista: "perfil", cam: [44, 30, .6], zoom: "auto", trilha: { parte: "mao", per: 1.6, rotulos: ["COMEÇA AQUI", "ESTICA ATÉ AQUI"] }, props: [["quadro"]], reps: 12, garrafa: true,
       passos: [
         { d: 3, t1: "Incline o tronco pra frente, costas retas", t2: "Joelhos levemente dobrados.", p: function (x, k) { var j = suave(k / .7); return base({ incl: 45 * j, Y: 292 + 14 * j, pN: [-22 * j, 40 * j], pF: [-22 * j, 40 * j], gar: true }); } },
         { d: 3, t1: "Cotovelos lá atrás, colados na cintura", t2: "Antebraço solto pra baixo, com a garrafa.", p: function (x, k) { var j = suave(k / .7); return base({ incl: 45, Y: 306, pN: [-22, 40], pF: [-22, 40], bN: { a: 50 * j, f: -95 * j, h: 0 }, gar: true }); } },
@@ -187,7 +207,7 @@
       ]
     },
     parede: {
-      nome: "Flexão na parede", vista: "perfil", cam: [64, 18, .58], reps: 10,
+      nome: "Flexão na parede", vista: "perfil", cam: [64, 18, .58], zoom: "auto", trilha: { parte: "ombro", per: 2.2, rotulos: ["INÍCIO", "PEITO NA PAREDE"], lados: [-1, 1], alturas: [-36, 14] }, reps: 10,
       ini: function (ex) {
         var F = [200, 600], R0 = 12;
         function pe(R) { var v = rot([0, -298], R); return [F[0] + v[0], F[1] + v[1]]; }
@@ -298,11 +318,32 @@
       '<button type="button" data-c="prox" aria-label="Próximo passo">▶</button><button type="button" data-c="lado" class="lado">⇆ Lado esquerdo</button></div>';
   }
 
+  /* enquadramento automático: junta ombro, cotovelo, mão, quadril e cabeça ao longo do movimento */
+  function parteMundo(p, parte) {
+    var S = ombro(p), T = p.R + p.incl, du = dir(T + p.bN.a), E = [S[0] + du[0] * L1, S[1] + du[1] * L1];
+    if (parte === "ombro") return S;
+    if (parte === "cotovelo") return E;
+    if (parte === "cabeca") { var dc = dir(T + 180); return [S[0] + dc[0] * 120, S[1] + dc[1] * 120]; }
+    if (parte === "quadril") return [p.X, p.Y];
+    var df = dir(T + p.bN.a + p.bN.f); return [E[0] + df[0] * 108, E[1] + df[1] * 108];
+  }
+  function autoZoom(ex) {
+    var ps = ex.passos.filter(function (q) { return q.acao; })[0], xs = [], ys = [];
+    for (var i = 0; i <= 12; i++) {
+      var p = ps.p(ps.per * i / 12, 0, ex);
+      ["ombro", "cotovelo", "mao", "quadril", "cabeca"].forEach(function (k) { var q = parteMundo(p, k); xs.push(q[0]); ys.push(q[1]); });
+    }
+    var x0 = Math.min.apply(0, xs) - 60, x1 = Math.max.apply(0, xs) + 60, y0 = Math.min.apply(0, ys) - 50, y1 = Math.max.apply(0, ys) + 50;
+    var sc = Math.min(1.25, 380 / (x1 - x0), 360 / (y1 - y0));
+    return [200 - (x0 + x1) / 2 * sc, 205 - (y0 + y1) / 2 * sc, sc];
+  }
+
   /* ---------- motor ---------- */
   function criar(el, id) {
     estilos();
     var ex = AULAS[id] || FRENTE[id], frente = !AULAS[id];
     if (ex.ini && !ex._ok) { ex.ini(ex); ex._ok = true; }
+    if (ex.zoom === "auto") ex.zoom = autoZoom(ex);
     var P = ex.passos, TOTAL = P.reduce(function (s, p) { return s + p.d; }, 0);
     el.innerHTML = '<div class="aula-palco">' + (frente ? '<div class="aula-frente' + (ex.deitada ? " deitada" : "") + '"></div>' : cenaPerfil(ex)) +
       '<span class="aula-cont" hidden></span><span class="aula-x" hidden>✕</span></div>' + legendaHTML(P.length) + controlesHTML();
@@ -321,9 +362,31 @@
       function pernaRig(cls) { var g = svg.querySelector("." + cls); return { c: g.querySelector(".coxa"), j: g.querySelector(".joelho") }; }
       rig = { fig: svg.querySelector(".fig"), tronco: svg.querySelector(".tronco"), bN: seg("bN"), bF: seg("bF"), pN: pernaRig("pernaN"), pF: pernaRig("pernaF"),
         pNg: svg.querySelector(".pN"), pFg: svg.querySelector(".pF"), olho: svg.querySelector(".olho"), boca: svg.querySelector(".boca"), sobr: svg.querySelector(".sobr"), boch: svg.querySelector(".boch"),
+        bNw: svg.querySelector(".bN-wrap"), tr: svg.querySelector(".trilha"), trP: svg.querySelector(".tr-p"), trA: svg.querySelector(".tr-a"), trB: svg.querySelector(".tr-b"), trLa: svg.querySelector(".tr-la"), trLb: svg.querySelector(".tr-lb"),
         erro: svg.querySelector(".marca-erro"), rt: svg.querySelector(".rot-tri"), rtl: svg.querySelector(".rt-l"), rtp: svg.querySelector(".rt-p"), rtr: svg.querySelector(".rt-r"), rtt: svg.querySelector(".rt-t"), cena: svg.querySelector("#cena"), svg: svg };
     }
 
+    function pontoParte(p, parte) {
+      var S = ombro(p), T = p.R + p.incl, du = dir(T + p.bN.a), E = [S[0] + du[0] * L1, S[1] + du[1] * L1];
+      if (parte === "ombro") return S;
+      if (parte === "cotovelo") return E;
+      var df = dir(T + p.bN.a + p.bN.f); return [E[0] + df[0] * 108, E[1] + df[1] * 108];
+    }
+    function desenhaTrilha(ex, ps) {
+      var tr = ex.trilha, pts = [];
+      for (var i = 0; i <= 14; i++) pts.push(pontoParte(ps.p(tr.per * .4 * i / 14, 0, ex), tr.parte));
+      var d = "M" + pts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" L");
+      rig.trP.setAttribute("d", d);
+      var A = pts[0], B = pts[pts.length - 1], esc = 1 / (ex.zoom || ex.cam)[2];
+      rig.trA.setAttribute("cx", A[0]); rig.trA.setAttribute("cy", A[1]); rig.trB.setAttribute("cx", B[0]); rig.trB.setAttribute("cy", B[1]);
+      [[rig.trLa, A, tr.rotulos[0]], [rig.trLb, B, tr.rotulos[1]]].forEach(function (x, k) {
+        var g = x[0], t = g.querySelector("text"), r = g.querySelector("rect"), w = (x[2].length * 8.6 + 22) * esc;
+        t.textContent = x[2];
+        var ld = (tr.lados || [1, 1])[k], al = (tr.alturas || [-36, 10])[k], ox = ld > 0 ? 14 * esc : -w - 14 * esc, oy = al * esc;
+        r.setAttribute("x", (x[1][0] + ox).toFixed(1)); r.setAttribute("y", (x[1][1] + oy).toFixed(1)); r.setAttribute("width", w.toFixed(1));
+        t.setAttribute("x", (x[1][0] + ox + w / 2).toFixed(1)); t.setAttribute("y", (x[1][1] + oy + 18 * esc).toFixed(1));
+      });
+    }
     function aplicaBraco(S, b, esf, gar, tri) {
       S.u.setAttribute("transform", "rotate(" + b.a.toFixed(2) + ")");
       S.f.setAttribute("transform", "translate(0,112) rotate(" + b.f.toFixed(2) + ")");
@@ -365,7 +428,12 @@
       var dt = Math.min(.05, (agora - tAnt) / 1000); tAnt = agora;
       if (!pausado) tv += dt;
       var Q = qual(tv % TOTAL), ps = P[Q.i];
-      if (Q.i !== passoAnt) { mostraPasso(Q.i); passoAnt = Q.i; nAnt = -1; }
+      // primeira repetição em câmera lenta para ela ver o movimento
+      var lenta = false;
+      if (ps.acao && ex.trilha) { var per = ps.per; if (Q.x < per * 2) { Q = { i: Q.i, k: Q.k, x: Q.x / 2 }; lenta = true; } else Q = { i: Q.i, k: Q.k, x: Q.x - per }; }
+
+      if (Q.i !== passoAnt) { mostraPasso(Q.i); passoAnt = Q.i; nAnt = -1; el.__lenta = null; }
+      if (ps.acao && ex.trilha && lenta !== el.__lenta) { el.__lenta = lenta; l2.textContent = lenta ? "🐢 Primeira em câmera lenta: siga a seta." : ps.t2; }
       if (ps.acao) { var n = Math.min(ex.reps, Math.floor(Q.x / ps.per) + 1); if (n !== nAnt) { cont.textContent = "repetição " + n; nAnt = n; } }
 
       if (!frente) {
@@ -384,14 +452,19 @@
         rig.sobr.setAttribute("d", "M225," + (71 - e * 1.5).toFixed(1) + " Q236," + (66 + e * 2).toFixed(1) + " 247," + (71 + e * 1.5).toFixed(1));
         rig.boch.setAttribute("opacity", (.3 + .25 * e).toFixed(2));
         // X de erro e rótulo do tríceps
-        if (ps.erro) { var pe = pontoMundo(p, ps.erro); rig.erro.setAttribute("transform", "translate(" + (pe[0] - 46).toFixed(1) + "," + (pe[1] - 6).toFixed(1) + ")"); rig.erro.setAttribute("opacity", (.6 + .4 * Math.abs(Math.sin(agora / 300))).toFixed(2)); }
+        if (ps.erro) { var pe = pontoMundo(p, ps.erro); var ee = 1 / (ex.zoom || ex.cam)[2]; rig.erro.setAttribute("transform", "translate(" + (pe[0] - 46 * ee).toFixed(1) + "," + (pe[1] - 6 * ee).toFixed(1) + ") scale(" + ee.toFixed(2) + ")"); rig.erro.setAttribute("opacity", (.6 + .4 * Math.abs(Math.sin(agora / 300))).toFixed(2)); }
         else rig.erro.setAttribute("opacity", 0);
-        if (ps.acao && !ex.semTriceps) {
-          var pt = pontoMundo(p, "tri"), lx = pt[0] - 150, ly = pt[1] - 70;
+        if (rig.bNw) rig.bNw.setAttribute("filter", ps.acao || ps.erro ? "url(#aContorno)" : "");
+        if (ex.trilha && rig.tr) {
+          rig.tr.setAttribute("opacity", ps.acao ? 1 : 0);
+          if (ps.acao && !el.__trOk) { desenhaTrilha(ex, ps); el.__trOk = true; }
+        }
+        if (ps.acao && !ex.semTriceps && !ex.trilha) {
+          var ez = 1 / (ex.zoom || ex.cam)[2], pt = pontoMundo(p, "tri"), lx = pt[0] - 150 * ez, ly = pt[1] - 70 * ez;
           rig.rt.setAttribute("opacity", 1);
-          rig.rtl.setAttribute("x1", pt[0].toFixed(1)); rig.rtl.setAttribute("y1", pt[1].toFixed(1)); rig.rtl.setAttribute("x2", lx + 46); rig.rtl.setAttribute("y2", ly + 15);
+          rig.rtl.setAttribute("x1", pt[0].toFixed(1)); rig.rtl.setAttribute("y1", pt[1].toFixed(1)); rig.rtl.setAttribute("x2", lx + 46 * ez); rig.rtl.setAttribute("y2", ly + 15 * ez);
           rig.rtp.setAttribute("cx", pt[0].toFixed(1)); rig.rtp.setAttribute("cy", pt[1].toFixed(1));
-          rig.rtr.setAttribute("x", lx); rig.rtr.setAttribute("y", ly); rig.rtt.setAttribute("x", lx + 46); rig.rtt.setAttribute("y", ly + 20);
+          rig.rtr.setAttribute("x", lx); rig.rtr.setAttribute("y", ly); rig.rtt.setAttribute("x", lx + 46 * ez); rig.rtt.setAttribute("y", ly + 20 * ez);
         } else rig.rt.setAttribute("opacity", 0);
       }
       requestAnimationFrame(q);
