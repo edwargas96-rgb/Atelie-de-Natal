@@ -1,0 +1,350 @@
+<title>Método Feminino App</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: app de celular. Faixa de bolinhas dos 21 dias no topo, painel de XP/sequência, treino guiado um exercício por vez. Visual único (claro) da marca do quiz. */
+  :root {
+    --fundo: #f7f1ea; --cartao: #fffaf5; --tinta: #2a1d1f; --tinta-2: #6d5a57; --linha: #e8dacb;
+    --ouro: #b08d57; --ouro-claro: #ecdcbc; --vinho: #6e2a35; --rose: #e59aa6; --rose-claro: #f8e3e5; --verde: #DCEBD8;
+    --f1: #e9b9a0; --f2: #e59aa6; --f3: #b65b6b;
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: Inter, system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta); font-family: var(--sans); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--vinho); outline-offset: 2px; }
+  .wrap { max-width: 520px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  /* Topo fixo: marca + bolinhas dos dias */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fundo); }
+  .topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: rgba(247,241,234,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
+  .marca-row { display: flex; align-items: center; justify-content: space-between; padding-block: 10px 6px; }
+  .marca { font-family: var(--serif); font-weight: 600; letter-spacing: .24em; font-size: 15px; }
+  .stats-mini { display: flex; gap: 6px; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bolinhas { display: flex; gap: 10px; overflow-x: auto; padding: 8px 16px 12px; scroll-snap-type: x proximity; scrollbar-width: none; max-width: 520px; margin: 0 auto; }
+  .bolinhas::-webkit-scrollbar { display: none; }
+  .bol { flex: none; scroll-snap-align: center; width: 46px; display: grid; justify-items: center; gap: 3px; border: 0; background: none; padding: 0; }
+  .bol .c { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; background: var(--cartao); border: 2px solid var(--linha); color: var(--tinta-2); position: relative; transition: transform .2s; font-variant-numeric: tabular-nums; }
+  .bol small { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; color: var(--tinta-2); text-transform: uppercase; }
+  .bol.f1 .c { border-color: var(--f1); } .bol.f2 .c { border-color: var(--f2); } .bol.f3 .c { border-color: var(--f3); }
+  .bol.ok .c { color: #fff; border-color: transparent; }
+  .bol.ok.f1 .c { background: var(--f1); } .bol.ok.f2 .c { background: var(--f2); } .bol.ok.f3 .c { background: var(--f3); }
+  .bol.trava .c { opacity: .45; }
+  .bol.trava .c::after { content: "🔒"; position: absolute; right: -4px; bottom: -4px; font-size: 11px; }
+  .bol.sel .c { transform: scale(1.12); box-shadow: 0 0 0 3px var(--fundo), 0 0 0 5px var(--vinho); }
+  .bol.hoje:not(.ok) .c { animation: chama 1.8s ease-in-out infinite; }
+  @keyframes chama { 50% { box-shadow: 0 0 0 6px rgba(229,154,166,.35); } }
+
+  main { padding-block: 16px 120px; }
+
+  /* Painel de XP */
+  .painel { background: var(--vinho); color: #fff8ef; border-radius: 20px; padding: 14px 16px; display: grid; gap: 8px; margin-bottom: 14px; }
+  .painel-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .painel-top b { font-family: var(--serif); font-size: 22px; }
+  .painel-top span { font-size: 12.5px; color: var(--ouro-claro); font-variant-numeric: tabular-nums; }
+  .xpbar { height: 10px; border-radius: 10px; background: rgba(255,248,239,.16); overflow: hidden; }
+  .xpbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--ouro-claro), var(--rose)); border-radius: 10px; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+  .painel-baixo { display: flex; gap: 14px; font-size: 13px; }
+  .painel-baixo b { font-variant-numeric: tabular-nums; }
+
+  /* Cabeçalho do dia */
+  .dia-cab { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin-bottom: 10px; }
+  .dia-cab small { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro); font-weight: 700; margin-bottom: 4px; }
+  .dia-cab h1 { font-size: 34px; }
+  .dia-cab h1 em { color: var(--vinho); }
+  .tempo { font-size: 13px; color: var(--tinta-2); text-align: right; white-space: nowrap; }
+
+  /* Missões do dia (lista de exercícios) */
+  .missoes { display: flex; gap: 6px; margin-bottom: 12px; }
+  .missao { flex: 1; height: 6px; border-radius: 6px; background: var(--linha); }
+  .missao.ok { background: var(--vinho); } .missao.atual { background: var(--rose); }
+
+  .palco { position: relative; border-radius: 22px; overflow: hidden; background: var(--verde); aspect-ratio: 1 / 1; max-height: 46vh; width: 100%; }
+  .palco > #boneca { position: absolute; inset: 0; display: grid; place-items: center; }
+  .palco svg { height: 116%; width: auto; max-width: none; display: block; transform: translateY(4%); }
+  .palco .tag { position: absolute; left: 10px; top: 10px; background: rgba(42,29,31,.82); color: #fff8ef; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; }
+  .palco .xp-voa { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); font-weight: 800; color: var(--vinho); font-size: 26px; text-shadow: 0 2px 0 #fff; opacity: 0; pointer-events: none; }
+  .palco .xp-voa.vai { animation: voa 1s ease-out; }
+  @keyframes voa { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.8); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -70px) scale(1.15); } }
+
+  .ex-card { background: var(--cartao); border: 1px solid var(--linha); border-radius: 20px; padding: 16px; margin-top: -26px; position: relative; z-index: 2; box-shadow: 0 10px 26px rgba(74,44,36,.08); display: grid; gap: 10px; }
+  .ex-card h2 { font-size: 26px; }
+  .ex-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--rose-claro); color: var(--vinho); font-variant-numeric: tabular-nums; }
+  .chip.neutro { background: var(--fundo); color: var(--tinta-2); }
+  .series { display: flex; gap: 8px; align-items: center; }
+  .series span { font-size: 12px; color: var(--tinta-2); font-weight: 600; margin-right: 2px; }
+  .serie { font-style: normal; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--rose); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--vinho); }
+  .serie.ok { background: var(--vinho); border-color: var(--vinho); color: #fff; }
+  .ex-card p { margin: 0; font-size: 14px; }
+  details { background: #fbeee6; border-radius: 12px; padding: 8px 12px; font-size: 13.5px; }
+  details summary { cursor: pointer; font-weight: 700; color: #9c5a3c; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 999px; padding: 16px; font-weight: 800; font-size: 15px; letter-spacing: .04em; background: var(--tinta); color: #fff8ef; }
+  .btn.ouro { background: linear-gradient(135deg, #c29b62, #9c7643); }
+  .btn:active { transform: scale(.98); }
+  .links { display: flex; justify-content: space-between; font-size: 13px; }
+  .links button { border: 0; background: none; color: var(--tinta-2); font-weight: 600; padding: 4px 0; }
+
+  /* Dia do Espelho */
+  .tarefas { display: grid; gap: 8px; margin-top: 12px; }
+  .tarefa { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 12px; text-align: left; width: 100%; }
+  .tarefa .chk { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--rose); display: grid; place-items: center; font-weight: 800; color: #fff; }
+  .tarefa.ok .chk { background: var(--vinho); border-color: var(--vinho); }
+  .tarefa b { display: block; font-size: 15px; }
+  .tarefa small { color: var(--tinta-2); font-size: 13px; }
+  .nota { display: grid; grid-template-columns: 1fr 44px; gap: 10px; align-items: center; margin-top: 6px; }
+  .nota input { width: 100%; accent-color: var(--vinho); }
+  .nota output { font-family: var(--serif); font-size: 28px; color: var(--vinho); text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Dia já concluído / bloqueado */
+  .estado { text-align: center; background: var(--cartao); border: 1px solid var(--linha); border-radius: 20px; padding: 22px 16px; display: grid; gap: 8px; margin-top: 12px; }
+  .estado .grande { font-size: 40px; }
+  .estado p { margin: 0; color: var(--tinta-2); }
+
+  /* Medalhas */
+  .secao { margin-top: 22px; }
+  .secao h2 { font-size: 22px; margin-bottom: 10px; }
+  .medalhas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .med { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 10px 4px; text-align: center; display: grid; gap: 4px; justify-items: center; }
+  .med i { font-style: normal; font-size: 24px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-claro); }
+  .med span { font-size: 10.5px; font-weight: 700; line-height: 1.2; }
+  .med.off { opacity: .4; filter: grayscale(1); }
+
+  /* Descanso e comemoração */
+  .descanso { position: fixed; inset: auto 0 0 0; z-index: 8; background: var(--tinta); color: #fff8ef; padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .descanso-in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; }
+  .anel { width: 64px; height: 64px; position: relative; }
+  .anel svg { transform: rotate(-90deg); }
+  .anel b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 24px; font-variant-numeric: tabular-nums; }
+  .descanso p { margin: 0; font-size: 14px; }
+  .descanso p small { display: block; color: var(--ouro-claro); font-size: 12px; }
+  .descanso button { border: 0; background: var(--ouro); color: #fff; border-radius: 999px; padding: 10px 14px; font-weight: 800; }
+
+  .festa { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(42,29,31,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .festa-card { background: var(--cartao); border-radius: 26px; padding: 24px 20px; text-align: center; max-width: 380px; width: 100%; display: grid; gap: 10px; border: 1.5px solid var(--ouro); animation: entra .45s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes entra { from { transform: scale(.85); opacity: 0; } }
+  .festa-card .emoji { font-size: 54px; }
+  .festa-card h2 { font-size: 32px; color: var(--vinho); }
+  .festa-card .ganhos { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .festa-card p { margin: 0; color: var(--tinta-2); }
+  .festa-card .frase { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--vinho); }
+  canvas#confete { position: fixed; inset: 0; z-index: 21; pointer-events: none; width: 100%; height: 100%; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<header class="topo">
+  <div class="wrap marca-row"><span class="marca">MÉTODO FEMININO</span><span class="stats-mini"><span class="pill" title="Dias seguidos">🔥 <span id="streak">0</span></span><span class="pill" title="Pontos">✨ <span id="xp-top">0</span></span></span></div>
+  <nav class="bolinhas" id="bolinhas" aria-label="Dias do desafio"></nav>
+</header>
+<main class="wrap" id="app"></main>
+<div class="descanso" id="descanso" hidden>
+  <div class="descanso-in">
+    <div class="anel"><svg width="64" height="64"><circle cx="32" cy="32" r="28" stroke="rgba(255,248,239,.15)" stroke-width="5" fill="none"/><circle id="anel-arco" cx="32" cy="32" r="28" stroke="#e59aa6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="0"/></svg><b id="desc-n">30</b></div>
+    <p>Descanse e respire<small id="desc-prox"></small></p>
+    <button id="desc-pular">Pular</button>
+  </div>
+</div>
+<div class="festa" id="festa" hidden></div>
+<canvas id="confete" hidden></canvas>
+
+<script src="personagem.js"></script>
+<script src="dados.js"></script>
+<script>
+(function () {
+  var T = window.TREINO, EX = T.EX, F = T.F;
+  var XP_SERIE = 10, XP_DIA = 50, XP_ESPELHO = 80;
+  var NIVEIS = [[0, "Iniciante"], [150, "Desperta"], [400, "Firme"], [750, "Elegante"], [1150, "Passarela"]];
+  var MEDALHAS = [
+    { id: "d1", ic: "🌱", nome: "Primeiro passo", ok: function (s) { return s.feitos[1]; } },
+    { id: "st3", ic: "🔥", nome: "3 dias seguidos", ok: function (s) { return s.melhor >= 3; } },
+    { id: "d7", ic: "🪞", nome: "1ª semana", ok: function (s) { return s.feitos[7]; } },
+    { id: "d8", ic: "💧", nome: "Garrafinha", ok: function (s) { return s.feitos[8]; } },
+    { id: "d11", ic: "🌗", nome: "Metade", ok: function (s) { return s.feitos[11]; } },
+    { id: "st7", ic: "⭐", nome: "7 dias seguidos", ok: function (s) { return s.melhor >= 7; } },
+    { id: "d15", ic: "🔁", nome: "1º circuito", ok: function (s) { return s.feitos[15]; } },
+    { id: "d21", ic: "👑", nome: "Passarela", ok: function (s) { return s.feitos[21]; } }
+  ];
+
+  /* ---------- Estado (fica só neste navegador na prévia) ---------- */
+  var CHAVE = "mf-app-gamificado";
+  var S = { feitos: {}, xp: 0, notas: {}, prog: {}, melhor: 0, medalhas: {} };
+  try { var g = JSON.parse(localStorage.getItem(CHAVE) || "null"); if (g) S = Object.assign(S, g); } catch (e) {}
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+
+  function hoje() { for (var d = 1; d <= 21; d++) if (!S.feitos[d]) return d; return 21; }
+  function liberado(d) { return d === 1 || !!S.feitos[d - 1]; }
+  function sequencia() { var n = 0; for (var d = 1; d <= 21; d++) { if (S.feitos[d]) n++; else break; } return n; }
+  function nivel() { var n = NIVEIS[0], prox = null; for (var i = 0; i < NIVEIS.length; i++) { if (S.xp >= NIVEIS[i][0]) { n = NIVEIS[i]; prox = NIVEIS[i + 1] || null; } } return { n: n, i: NIVEIS.indexOf(n) + 1, prox: prox }; }
+  function series(e) { return T.CIRC_DIA[sel] ? 3 : +e.series.split(" ")[0]; }
+
+  var sel = hoje();
+  var app = document.getElementById("app"), bolBox = document.getElementById("bolinhas");
+  var boneca = null;
+
+  /* ---------- Bolinhas ---------- */
+  function bolinhas() {
+    var h = "", hj = hoje();
+    for (var d = 1; d <= 21; d++) {
+      var f = F[T.fase(d)].cor;
+      h += '<button class="bol ' + f + (S.feitos[d] ? " ok" : "") + (!liberado(d) ? " trava" : "") + (d === sel ? " sel" : "") + (d === hj ? " hoje" : "") +
+        '" data-dia="' + d + '" aria-label="Dia ' + d + (S.feitos[d] ? ", concluído" : liberado(d) ? "" : ", bloqueado") + '"><span class="c">' +
+        (S.feitos[d] ? "✓" : T.espelho(d) ? "🪞" : d) + "</span><small>" + (T.espelho(d) ? "espelho" : "dia " + d) + "</small></button>";
+    }
+    bolBox.innerHTML = h;
+    var a = bolBox.querySelector(".sel");
+    if (a) bolBox.scrollTo({ left: a.offsetLeft - bolBox.clientWidth / 2 + 23, behavior: "smooth" });
+    document.getElementById("streak").textContent = sequencia();
+    document.getElementById("xp-top").textContent = S.xp;
+  }
+
+  function painel() {
+    var nv = nivel(), base = nv.n[0], alvo = nv.prox ? nv.prox[0] : base, pct = nv.prox ? (S.xp - base) / (alvo - base) * 100 : 100;
+    var feitos = Object.keys(S.feitos).length;
+    return '<div class="painel"><div class="painel-top"><b>Nível ' + nv.i + " · " + nv.n[1] + "</b><span>" + (nv.prox ? S.xp + " / " + alvo + " XP" : S.xp + " XP · nível máximo") + '</span></div>' +
+      '<div class="xpbar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="painel-baixo"><span>📅 <b>' + feitos + "</b>/21 dias</span><span>🔥 <b>" + sequencia() + "</b> seguidos</span><span>🏅 <b>" + Object.keys(S.medalhas).length + "</b>/" + MEDALHAS.length + "</span></div></div>";
+  }
+
+  function medalhas() {
+    return '<div class="secao"><h2>Suas medalhas</h2><div class="medalhas">' + MEDALHAS.map(function (m) {
+      return '<div class="med' + (S.medalhas[m.id] ? "" : " off") + '"><i>' + m.ic + "</i><span>" + m.nome + "</span></div>";
+    }).join("") + "</div></div>";
+  }
+
+  /* ---------- Tela do dia ---------- */
+  function render() {
+    bolinhas();
+    var d = sel, f = T.fase(d), FF = F[f];
+    var cab = '<div class="dia-cab"><div><small>Fase ' + f + " · " + FF.nome + "</small><h1>" + (T.espelho(d) ? "Dia do <em>Espelho</em>" : "Dia <em>" + d + "</em>") + '</h1></div><div class="tempo">⏱ ~' + (T.espelho(d) ? 10 : FF.min) + " min<br>" + (f === 1 ? "sem peso" : "💧 garrafinha") + "</div></div>";
+
+    if (!liberado(d)) {
+      app.innerHTML = painel() + cab + '<div class="estado"><div class="grande">🔒</div><h2>Esse dia ainda está guardado</h2><p>Conclua o dia ' + (d - 1) + " para liberar. Um passo de cada vez.</p></div>" + medalhas();
+      return;
+    }
+    if (S.feitos[d]) {
+      app.innerHTML = painel() + cab + '<div class="palco"><div id="boneca"></div><span class="tag">✓ Concluído</span></div><div class="estado"><div class="grande">🎉</div><h2>Dia ' + d + ' concluído</h2><p class="frase" style="font-family:var(--serif);font-style:italic;font-size:19px;color:var(--vinho)">“' + T.FRASES[d - 1] + "”</p>" +
+        (S.feitos[d + 1] || d === 21 ? "" : '<button class="btn" data-ir="' + (d + 1) + '">Ir para o dia ' + (d + 1) + " →</button>") + '<div class="links"><button data-refazer="' + d + '">Refazer este dia</button></div></div>' + medalhas();
+      boneca = Personagem.criar(document.getElementById("boneca"), { cenario: true }); boneca.pose("comemorar"); boneca.expressao("sorrisao");
+      return;
+    }
+    if (T.espelho(d)) return espelho(d, cab);
+
+    var lista = T.listaDoDia(d), pr = S.prog[d] || (S.prog[d] = { i: 0, s: 0 });
+    if (pr.i >= lista.length) pr.i = lista.length - 1;
+    var e = lista[pr.i], ex = EX[e.id], tot = series(e);
+    var missoes = lista.map(function (_, k) { return '<i class="missao' + (k < pr.i ? " ok" : k === pr.i ? " atual" : "") + '"></i>'; }).join("");
+    var bolS = ""; for (var k = 0; k < tot; k++) bolS += '<i class="serie' + (k < pr.s ? " ok" : "") + '">' + (k + 1) + "</i>";
+    var desc = d === 20 ? 15 : FF.desc;
+    app.innerHTML = painel() + cab +
+      '<div class="missoes" aria-label="Exercício ' + (pr.i + 1) + " de " + lista.length + '">' + missoes + "</div>" +
+      '<div class="palco"><div id="boneca"></div><span class="tag">Exercício ' + (pr.i + 1) + " de " + lista.length + '</span><span class="xp-voa" id="xp-voa">+' + XP_SERIE + " XP</span></div>" +
+      '<div class="ex-card"><h2>' + ex.nome + '</h2><div class="ex-meta"><span class="chip">' + e.reps + ' reps</span><span class="chip neutro">' + (T.CIRC_DIA[d] ? "3 rodadas" : tot + " séries") + '</span><span class="chip neutro">' + desc + "s descanso</span></div>" +
+      '<div class="series"><span>' + (T.CIRC_DIA[d] ? "Rodadas" : "Séries") + "</span>" + bolS + "</div>" +
+      "<p>" + ex.como + "</p>" +
+      "<details><summary>Versão leve e dica</summary><p style=\"margin-top:6px\"><b>Leve:</b> " + ex.leve + '</p><p style="margin-top:4px"><b>Dica:</b> ' + ex.dica + "</p></details>" +
+      '<button class="btn ouro" id="serie-ok">✓ Fiz a ' + (T.CIRC_DIA[d] ? "rodada " : "série ") + (pr.s + 1) + " · +" + XP_SERIE + " XP</button>" +
+      '<div class="links"><button id="ant"' + (pr.i ? "" : ' style="visibility:hidden"') + '>← Anterior</button><button id="pular">Pular exercício →</button></div></div>' + medalhas();
+    boneca = Personagem.criar(document.getElementById("boneca"), { cenario: true });
+    boneca.pose(ex.pose, { garrafa: ex.garrafa && !e.semGarrafa }); boneca.expressao(pr.s ? "esforco" : "feliz"); boneca.destacar(true);
+
+    document.getElementById("serie-ok").onclick = function () {
+      S.xp += XP_SERIE; pr.s++;
+      var v = document.getElementById("xp-voa"); v.classList.remove("vai"); void v.offsetWidth; v.classList.add("vai");
+      var acabouEx = pr.s >= tot;
+      if (acabouEx) { pr.i++; pr.s = 0; }
+      salvar();
+      if (acabouEx && pr.i >= lista.length) { delete S.prog[d]; return concluir(d, XP_DIA); }
+      var prox = acabouEx ? "Próximo: " + EX[lista[pr.i].id].nome : (T.CIRC_DIA[d] ? "Próxima rodada de " : "Próxima série de ") + ex.nome;
+      setTimeout(function () { descansar(desc, prox, render); }, 500);
+    };
+    document.getElementById("pular").onclick = function () { pr.i++; pr.s = 0; salvar(); if (pr.i >= lista.length) { delete S.prog[d]; return concluir(d, XP_DIA); } render(); };
+    document.getElementById("ant").onclick = function () { if (pr.i) { pr.i--; pr.s = 0; salvar(); render(); } };
+  }
+
+  function espelho(d, cab) {
+    var pr = S.prog[d] || (S.prog[d] = { t: {} }), nota = S.notas[d] != null ? S.notas[d] : 5;
+    var antes = [7, 14].filter(function (x) { return x < d && S.notas[x] != null; }).map(function (x) { return "dia " + x + ": " + S.notas[x]; }).join(" · ");
+    var tarefas = [["along", "Alongamento · 5 min", "Tríceps atrás da cabeça, peitoral na porta, braço cruzado e círculos lentos."],
+      ["teste", "Teste do Tchauzinho", "Acene 10 vezes no espelho. Quanto o braço balança?"],
+      ["foto", "Foto de progresso", "Mesma roupa, luz e pose: frente, lado e costas."]];
+    var todas = tarefas.every(function (t) { return pr.t[t[0]]; });
+    app.innerHTML = painel() + cab + '<div class="palco"><div id="boneca"></div><span class="tag">+' + XP_ESPELHO + ' XP ao concluir</span></div>' +
+      '<div class="tarefas">' + tarefas.map(function (t) {
+        return '<button class="tarefa' + (pr.t[t[0]] ? " ok" : "") + '" data-tarefa="' + t[0] + '"><span class="chk">' + (pr.t[t[0]] ? "✓" : "") + "</span><span><b>" + t[1] + "</b><small>" + t[2] + "</small>" +
+          (t[0] === "teste" ? '<span class="nota"><input type="range" id="nota" min="0" max="10" value="' + nota + '" aria-label="Nota do teste"><output id="nota-out">' + nota + "</output></span>" + (antes ? "<small>Antes · " + antes + "</small>" : "") : "") + "</span></button>";
+      }).join("") + "</div>" +
+      '<button class="btn ouro" id="esp-ok" style="margin-top:12px"' + (todas ? "" : " disabled") + ">" + (todas ? "Concluir Dia do Espelho · +" + XP_ESPELHO + " XP" : "Marque as 3 tarefas para concluir") + "</button>" + medalhas();
+    boneca = Personagem.criar(document.getElementById("boneca"), { cenario: true }); boneca.pose("acenar"); boneca.expressao("sorrisao");
+    var r = document.getElementById("nota"), o = document.getElementById("nota-out");
+    r.addEventListener("click", function (ev) { ev.stopPropagation(); });
+    r.addEventListener("input", function () { o.textContent = r.value; S.notas[d] = +r.value; salvar(); });
+    app.querySelectorAll("[data-tarefa]").forEach(function (b) {
+      b.addEventListener("click", function () { pr.t[b.dataset.tarefa] = !pr.t[b.dataset.tarefa]; if (b.dataset.tarefa === "teste" && S.notas[d] == null) S.notas[d] = +r.value; salvar(); render(); });
+    });
+    document.getElementById("esp-ok").onclick = function () { delete S.prog[d]; concluir(d, XP_ESPELHO); };
+  }
+
+  /* ---------- Conclusão, medalhas e confete ---------- */
+  function concluir(d, bonus) {
+    var nvAntes = nivel().i;
+    S.feitos[d] = Date.now(); S.xp += bonus;
+    S.melhor = Math.max(S.melhor, sequencia());
+    var novas = MEDALHAS.filter(function (m) { return !S.medalhas[m.id] && m.ok(S); });
+    novas.forEach(function (m) { S.medalhas[m.id] = Date.now(); });
+    salvar();
+    var nv = nivel(), subiu = nv.i > nvAntes;
+    var festa = document.getElementById("festa");
+    festa.innerHTML = '<div class="festa-card" role="dialog" aria-label="Dia concluído"><div class="emoji">' + (d === 21 ? "👑" : T.espelho(d) ? "🪞" : "🎉") + "</div><h2>" + (d === 21 ? "Você chegou à passarela!" : "Dia " + d + " concluído!") + "</h2>" +
+      '<div class="ganhos"><span class="chip">+' + bonus + ' XP bônus</span><span class="chip neutro">🔥 ' + sequencia() + " seguidos</span>" + (subiu ? '<span class="chip">⬆ Nível ' + nv.i + " · " + nv.n[1] + "</span>" : "") + "</div>" +
+      (novas.length ? "<p>Medalha nova: <b>" + novas.map(function (m) { return m.ic + " " + m.nome; }).join(", ") + "</b></p>" : "") +
+      '<p class="frase">“' + T.FRASES[d - 1] + '”</p><button class="btn" id="festa-ok">' + (d < 21 ? "Ver o dia " + (d + 1) + " →" : "Ver minhas medalhas") + "</button></div>";
+    festa.hidden = false; confete();
+    document.getElementById("festa-ok").onclick = function () { festa.hidden = true; if (d < 21) sel = d + 1; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  }
+
+  function confete() {
+    var cv = document.getElementById("confete"); cv.hidden = false;
+    var cx = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, cores = ["#e59aa6", "#b08d57", "#6e2a35", "#ecdcbc", "#f8e3e5"];
+    var ps = Array.from({ length: 110 }, function () { return { x: W / 2, y: H * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 4, r: Math.random() * 6 + 3, c: cores[Math.random() * 5 | 0], a: Math.random() * 6 }; });
+    var t0 = performance.now();
+    (function q(t) {
+      cx.clearRect(0, 0, W, H);
+      ps.forEach(function (p) { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); cx.restore(); });
+      if (t - t0 < 2600) requestAnimationFrame(q); else cv.hidden = true;
+    })(t0);
+  }
+
+  /* ---------- Descanso ---------- */
+  var timer = null;
+  function descansar(s, prox, depois) {
+    var box = document.getElementById("descanso"), n = document.getElementById("desc-n"), arco = document.getElementById("anel-arco");
+    document.getElementById("desc-prox").textContent = prox;
+    box.hidden = false; clearInterval(timer);
+    var fim = Date.now() + s * 1000;
+    function tick() {
+      var r = Math.max(0, (fim - Date.now()) / 1000);
+      n.textContent = Math.ceil(r); arco.setAttribute("stroke-dashoffset", 176 * (1 - r / s));
+      if (r <= 0) acaba();
+    }
+    function acaba() { clearInterval(timer); box.hidden = true; depois(); }
+    document.getElementById("desc-pular").onclick = acaba;
+    tick(); timer = setInterval(tick, 200);
+  }
+
+  bolBox.addEventListener("click", function (ev) { var b = ev.target.closest("[data-dia]"); if (b) { sel = +b.dataset.dia; render(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+  app.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-ir],[data-refazer]"); if (!b) return;
+    if (b.dataset.ir) { sel = +b.dataset.ir; render(); }
+    else { var d = +b.dataset.refazer; delete S.feitos[d]; for (var k = d + 1; k <= 21; k++) delete S.feitos[k]; salvar(); render(); }
+  });
+
+  render();
+})();
+</script>
