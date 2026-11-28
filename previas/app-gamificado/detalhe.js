@@ -290,8 +290,9 @@
   var CENAS = { pulsinho: { svg: pulsinho, animar: animarPulsinho } };
 
   window.Detalhe = {
-    tem: function (id) { return !!CENAS[id]; },
+    tem: function (id) { return !!CENAS[id] || !!(window.Aulas && Aulas.tem(id)); },
     criar: function (el, id) {
+      if (!CENAS[id]) return Aulas.criar(el, id);
       el.innerHTML = CENAS[id].svg() +
         '<div class="det-ctrl">' +
           '<button type="button" data-c="ant" aria-label="Passo anterior">◀</button>' +
