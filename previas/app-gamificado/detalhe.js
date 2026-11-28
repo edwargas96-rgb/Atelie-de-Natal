@@ -70,6 +70,8 @@
           '<g class="r2" opacity=".10" transform="translate(206,162)">' + bracoSVG("rb2") + "</g>" +
           '<g class="r1" opacity=".18" transform="translate(206,162)">' + bracoSVG("rb1") + "</g>" +
         "</g>" +
+        // o outro braço, atrás do corpo (faz o mesmo movimento)
+        '<g id="braco2" transform="translate(186,158)" style="filter:brightness(.8) saturate(.92)">' + bracoSVG("b2") + "</g>" +
         // corpo
         '<g id="corpo" filter="url(#dSombra)">' +
           '<path d="M148,334 Q148,300 160,288 L254,288 Q270,304 268,334 L268,420 L148,420 Z" fill="url(#dLeg)"/>' +
@@ -125,6 +127,9 @@
         '<g id="errado"><g transform="translate(206,162) rotate(22)" opacity=".55">' + bracoSVG("be") + '</g>' +
           '<g transform="translate(118,250)"><circle r="20" fill="#c43b3b"/><path d="M-8,-8 L8,8 M8,-8 L-8,8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>' +
           '<rect x="58" y="276" width="122" height="24" rx="12" fill="#c43b3b"/><text x="119" y="293" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="12" fill="#fff">cotovelo dobrado</text></g>' +
+        '<g id="rot-b2" font-family="Inter, Arial, sans-serif"><line id="rot-b2-l" x1="0" y1="0" x2="0" y2="0" stroke="' + C.vinho + '" stroke-width="2"/>' +
+          '<rect id="rot-b2-r" x="0" y="0" width="128" height="24" rx="12" fill="#fffaf5" stroke="' + C.vinho + '" stroke-width="1.5"/>' +
+          '<text id="rot-b2-t" x="0" y="0" text-anchor="middle" font-weight="800" font-size="12" fill="' + C.vinho + '">e o outro braço junto</text></g>' +
         '<g font-family="Inter, Arial, sans-serif" font-weight="700" font-size="13">' +
           '<g id="rot-tri"><line x1="92" y1="196" x2="182" y2="214" stroke="' + C.vinho + '" stroke-width="2"/><circle cx="182" cy="214" r="4" fill="' + C.vinho + '"/>' +
             '<rect x="20" y="182" width="76" height="26" rx="13" fill="' + C.vinho + '"/><text x="58" y="200" text-anchor="middle" fill="#fff8ef">tríceps</text></g>' +
@@ -147,12 +152,12 @@
 
   /* ---------- Animação em passos (cada passo explica uma parte do movimento) ---------- */
   var PASSOS = [
-    { d: 3.0, t1: "Em pé, braços esticados do lado do corpo", t2: "Ombros relaxados, longe das orelhas." },
-    { d: 3.2, t1: "Vire a palma da mão pra trás", t2: "Os dedos ficam apontando pro chão." },
-    { d: 3.2, t1: "Leve o braço esticado um pouco pra trás", t2: "Só até sentir a parte de trás do braço apertar." },
-    { d: 10.0, t1: "Agora pulsinhos curtos: vai e volta", t2: "Movimento pequeno, de 2 a 3 cm. Conte 15." },
+    { d: 3.0, t1: "Em pé, os dois braços esticados", t2: "Do lado do corpo, ombros relaxados." },
+    { d: 3.2, t1: "Vire as duas palmas pra trás", t2: "Os dedos ficam apontando pro chão." },
+    { d: 3.2, t1: "Leve os dois braços um pouco pra trás", t2: "Esticados, até sentir atrás do braço apertar." },
+    { d: 10.0, t1: "Pulsinhos curtos com os dois juntos", t2: "Vai e volta 2 a 3 cm. Conte 15." },
     { d: 3.4, t1: "Cuidado: não dobre o cotovelo", t2: "E não incline o corpo pra frente." },
-    { d: 3.0, t1: "Volte devagar e solte o ar", t2: "Isso é 1 série. Descanse e repita." }
+    { d: 3.0, t1: "Volte os dois devagar e solte o ar", t2: "Isso é 1 série. Descanse e repita." }
   ];
   var TOTAL = PASSOS.reduce(function (s, p) { return s + p.d; }, 0);
   var ANG = 18, PULSOS = 15;
@@ -160,7 +165,8 @@
   function animarPulsinho(svg) {
     var $ = function (s) { return svg.querySelector(s); };
     function segs(g) { return { u: g.querySelector(".seg-u"), f: g.querySelector(".seg-f"), m: g.querySelector(".seg-m"), tri: g.querySelector(".tri-brilho"), forma: g.querySelector(".tri-forma") }; }
-    var P = segs(svg.querySelector(".bp")), R1 = segs(svg.querySelector(".rb1")), R2 = segs(svg.querySelector(".rb2")), E = segs(svg.querySelector(".be"));
+    var P = segs(svg.querySelector(".bp")), R1 = segs(svg.querySelector(".rb1")), R2 = segs(svg.querySelector(".rb2")), E = segs(svg.querySelector(".be")), B2 = segs(svg.querySelector(".b2"));
+    var rotB2 = svg.querySelector("#rot-b2"), rotB2l = svg.querySelector("#rot-b2-l"), rotB2r = svg.querySelector("#rot-b2-r"), rotB2t = svg.querySelector("#rot-b2-t");
     var r1 = svg.querySelector(".rb1").parentNode, r2 = svg.querySelector(".rb2").parentNode;
     var corpo = $("#tronco"), cab = $("#cabeca"), coque = $("#coque"), olho = $("#olho"), boca = $("#boca"), sobr = $("#sobr"), boch = $("#boch"), ombro = $("#ombro");
     var arco = $("#arco"), arcoG = $("#arco-g"), arcoT = $("#arco-t"), amp = $("#amp"), palma = $("#palma"), errado = $("#errado"), rotTri = $("#rot-tri"), seta = $("#seta");
@@ -224,6 +230,8 @@
       pose(P, a, fr, mr, A.esf, A.giro);
       var a1 = hist[Math.max(0, hist.length - 4)], a2 = hist[0];
       pose(R1, a1, fr * .8, mr * .8, 0); pose(R2, a2, fr * .6, mr * .6, 0);
+      pose(B2, a, fr, mr, A.esf, A.giro);
+      B2.tri.setAttribute("opacity", (A.i === 3 ? .3 + .6 * A.esf : A.i >= 2 && A.i <= 4 ? .4 : .1).toFixed(2));
       r1.setAttribute("opacity", Math.min(.22, Math.abs(a - a1) * .05).toFixed(3));
       r2.setAttribute("opacity", Math.min(.14, Math.abs(a - a2) * .025).toFixed(3));
       P.tri.setAttribute("opacity", (A.i === 3 ? .35 + .65 * A.esf : A.i >= 2 && A.i <= 4 ? .45 : .12).toFixed(2));
@@ -254,6 +262,16 @@
       mostra(seta, A.i === 2);
       mostra(amp, A.i === 3); amp.setAttribute("transform", "translate(" + (mao(ANG + 4)[0] - 40).toFixed(1) + "," + (mao(ANG + 4)[1] - 6).toFixed(1) + ")");
       mostra(rotTri, A.i === 3);
+      // etiqueta "e o outro braço junto" presa à mão de trás
+      var verB2 = A.i >= 2 && A.i <= 3 && a > 6;
+      mostra(rotB2, verB2);
+      if (verB2) {
+        var rr = a * Math.PI / 180, hx = 186 - Math.sin(rr) * 200, hy = 158 + Math.cos(rr) * 200;
+        var lx = 84, ly = 118;
+        rotB2l.setAttribute("x1", hx.toFixed(1)); rotB2l.setAttribute("y1", hy.toFixed(1)); rotB2l.setAttribute("x2", lx); rotB2l.setAttribute("y2", ly + 12);
+        rotB2r.setAttribute("x", lx - 64); rotB2r.setAttribute("y", ly);
+        rotB2t.setAttribute("x", lx); rotB2t.setAttribute("y", ly + 16);
+      }
       mostra(errado, A.i === 4 && Math.floor(t * 2) % 2 === 0 ? 1 : A.i === 4 ? .6 : 0);
       if (A.i === 4) errado.setAttribute("opacity", (.55 + .45 * Math.abs(Math.sin(t * 3))).toFixed(2));
       mostra(cont, A.i === 3);
