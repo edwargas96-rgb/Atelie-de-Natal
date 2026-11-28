@@ -169,7 +169,7 @@ window.ROTEIRO = [
     sobre: "Aula 1 · O músculo dormindo",
     titulo: "Veja o que acontece com a parte de trás do seu braço",
     anim: "mecanismo",
-    src: "assets/aula1-musculo-dormindo.mp4", poster: "assets/aula1-capa.jpg",
+    src: "assets/aula1-musculo-dormindo.mp4", poster: "assets/aula1-capa.webp",
     rotulo: "VÍDEO: animação do tríceps adormecido acordando (15–30s). Personagem do app.",
     botao: "Continuar"
   },
@@ -226,7 +226,7 @@ window.ROTEIRO = [
     titulo: "Esse é o primeiro exercício do método",
     sub: "Viu? Dá pra fazer em pé ou sentada, na sala de casa.",
     anim: "aula",
-    src: "assets/dia1-pulsinhos.mp4", poster: "assets/dia1-capa.jpg",
+    src: "assets/dia1-pulsinhos.mp4", poster: "assets/dia1-capa.webp",
     rotulo: "VÍDEO: trecho real da aula do Dia 1 (6s em loop), personagem do app.",
     botao: "Continuar"
   },
@@ -235,9 +235,9 @@ window.ROTEIRO = [
     sobre: "Quem já está na turma",
     titulo: "Mulheres como você",
     itens: [
-      { foto: "assets/depo-rosangela.jpg", quem: "Rosângela, 49 anos", data: "12 de novembro", texto: "Hoje completei uma semana! Até separei uma garrafinha só pro treino 😂 Tô feliz de ter conseguido encaixar as aulas na minha rotina." },
-      { foto: "assets/depo-patricia.jpg", quem: "Patrícia, 42 anos", data: "19 de novembro", texto: "Vou começar amanhã! Já deixei a garrafinha na mesa pra lembrar. Tô animada pra fazer a primeira aula em casa." },
-      { foto: "assets/depo-marcia.jpg", quem: "Márcia, 56 anos", data: "26 de novembro", texto: "Garrafinha pronta por aqui 😊 Amanhã começo o Dia 1. Tô animada pra testar a aula e ver como é." }
+      { foto: "assets/depo-rosangela.webp", quem: "Rosângela, 49 anos", data: "12 de novembro", texto: "Hoje completei uma semana! Até separei uma garrafinha só pro treino 😂 Tô feliz de ter conseguido encaixar as aulas na minha rotina." },
+      { foto: "assets/depo-patricia.webp", quem: "Patrícia, 42 anos", data: "19 de novembro", texto: "Vou começar amanhã! Já deixei a garrafinha na mesa pra lembrar. Tô animada pra fazer a primeira aula em casa." },
+      { foto: "assets/depo-marcia.webp", quem: "Márcia, 56 anos", data: "26 de novembro", texto: "Garrafinha pronta por aqui 😊 Amanhã começo o Dia 1. Tô animada pra testar a aula e ver como é." }
     ],
     botao: "Continuar"
   },
@@ -319,7 +319,7 @@ window.ROTEIRO = [
   {
     tipo: "carregando",
     titulo: "{nome}, estamos montando o seu diagnóstico…",
-    video: "assets/vsl.mp4", poster: "assets/vsl-capa.jpg",
+    video: "assets/vsl.mp4", poster: "assets/vsl-capa.webp",
     ctaEm: 44,                       // segundo do vídeo em que o diagnóstico termina e o botão aparece
     botao: "Quero minha vaga",
     etapas: [

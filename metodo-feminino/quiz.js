@@ -22,7 +22,7 @@
   }
 
   function slotImagem(s) {
-    if (s.foto) return '<div class="foto"><img src="' + s.foto + '" alt="' + esc(s.fotoAlt || "") + '" width="1448" height="1086" fetchpriority="high"></div>';
+    if (s.foto) return '<div class="foto"><img decoding="async" src="' + s.foto + '" alt="' + esc(s.fotoAlt || "") + '" width="1448" height="1086" fetchpriority="high"></div>';
     if (!s.img) return "";
     return '<div class="img-slot">' + window.Ilustra(s.img) + '<span class="etiqueta">' + esc(s.imgDesc || "IMAGEM") + "</span></div>";
   }
@@ -207,6 +207,10 @@
   function render() {
     var s = R[estado.i];
     app.innerHTML = telas[s.tipo](s);
+    // adianta a imagem da próxima tela para a troca ser instantânea
+    var prox = R[estado.i + 1];
+    if (prox && prox.foto && !prox._pre) { var im = new Image(); im.decoding = "async"; im.src = prox.foto; prox._pre = 1; }
+    if (s.tipo === "unica" && s.chave === "data" && !window.__vslPre) { window.__vslPre = 1; var lk = document.createElement("link"); lk.rel = "prefetch"; lk.href = "assets/vsl.mp4"; document.head.appendChild(lk); }
     progresso();
     track("QuizEtapa", { etapa: estado.i, tipo: s.tipo });
 
