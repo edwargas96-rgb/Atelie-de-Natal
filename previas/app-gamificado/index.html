@@ -68,9 +68,13 @@
   .palco { position: relative; border-radius: 22px; overflow: hidden; background: var(--verde); aspect-ratio: 1 / 1; max-height: 46vh; width: 100%; }
   .palco > #boneca { position: absolute; inset: 0; display: grid; place-items: center; }
   .palco svg { height: 116%; width: auto; max-width: none; display: block; transform: translateY(4%); }
-  .palco.det { margin-bottom: 30px; aspect-ratio: auto; max-height: none; }
+  .palco.det { margin-bottom: 30px; padding-bottom: 0; aspect-ratio: auto; max-height: none; }
   .palco.det > #boneca { position: static; display: block; }
   .palco.det svg.detalhe { height: auto; }
+  .det-ctrl { display: flex; gap: 6px; padding: 8px 10px 10px; background: var(--verde); flex-wrap: wrap; }
+  .det-ctrl button { border: 0; background: var(--cartao); color: var(--tinta); border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 13px; box-shadow: 0 2px 6px rgba(74,44,36,.1); }
+  .det-ctrl .lado { margin-left: auto; background: var(--vinho); color: #fff8ef; }
+  svg.detalhe.espelho #cena text { transform-box: fill-box; transform-origin: center; transform: scaleX(-1); }
   .palco svg.detalhe { width: 100%; height: 100%; transform: none; }
   .palco .tag { position: absolute; left: 10px; top: 10px; background: rgba(42,29,31,.82); color: #fff8ef; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; }
   .palco .xp-voa { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); font-weight: 800; color: var(--vinho); font-size: 26px; text-shadow: 0 2px 0 #fff; opacity: 0; pointer-events: none; }

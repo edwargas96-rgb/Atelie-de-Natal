@@ -62,7 +62,7 @@
       // cenário
       '<rect width="400" height="400" fill="' + C.parede + '"/><rect width="400" height="400" fill="url(#dLuz)"/>' +
       '<rect x="0" y="300" width="400" height="100" fill="' + C.piso + '"/><rect x="0" y="296" width="400" height="5" fill="#C9DBC4"/>' +
-      '<g transform="translate(22,-36) scale(.86)">' +
+      '<g id="cena"><g transform="translate(22,-36) scale(.86)">' +
         '<rect x="300" y="40" width="70" height="88" rx="6" fill="#F7F1EA" stroke="' + C.ouro + '" stroke-width="4"/>' +
         '<path d="M318,104 Q335,70 352,104" fill="none" stroke="#E59AA6" stroke-width="5" stroke-linecap="round"/>' +
         // rastro do movimento (cópias atrasadas do braço)
@@ -131,13 +131,15 @@
         "</g>" +
         '<g id="contador"><rect x="292" y="148" width="96" height="40" rx="20" fill="' + C.tinta + '"/>' +
           '<text id="cont-t" x="340" y="174" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="16" fill="#fff8ef"></text></g>' +
-      "</g>" +
+      "</g></g>" +
       // ---- legenda do passo (fora do zoom) ----
       '<g id="legenda" font-family="Inter, Arial, sans-serif">' +
         '<rect x="8" y="318" width="384" height="74" rx="16" fill="' + C.tinta + '" opacity=".92"/>' +
-        '<circle cx="40" cy="355" r="20" fill="' + C.ouro + '"/><text id="leg-n" x="40" y="361" text-anchor="middle" font-weight="800" font-size="17" fill="#fff">1</text>' +
-        '<text id="leg-1" x="70" y="350" font-weight="800" font-size="14.5" fill="#fff8ef"></text>' +
-        '<text id="leg-2" x="70" y="370" font-weight="500" font-size="12.5" fill="#f3d9dd"></text>' +
+        '<rect x="16" y="327" width="70" height="56" rx="12" fill="' + C.ouro + '"/>' +
+        '<text x="51" y="346" text-anchor="middle" font-weight="800" font-size="10.5" letter-spacing="1.5" fill="#fff8ef">PASSO</text>' +
+        '<text id="leg-n" x="51" y="374" text-anchor="middle" font-weight="800" font-size="24" fill="#fff">1</text>' +
+        '<text id="leg-1" x="96" y="353" font-weight="800" font-size="13.5" fill="#fff8ef"></text>' +
+        '<text id="leg-2" x="96" y="372" font-weight="500" font-size="11.8" fill="#f3d9dd"></text>' +
         '<g id="leg-dots"></g>' +
       "</g>" +
     "</svg>";
@@ -166,9 +168,15 @@
     var reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
     E.f.setAttribute("transform", "translate(0,112) rotate(-38)");
 
-    dots.innerHTML = PASSOS.map(function (_, i) { return '<circle cx="' + (300 + i * 13) + '" cy="333" r="4" fill="#fff8ef" opacity=".3"/>'; }).join("");
+    dots.innerHTML = PASSOS.map(function (_, i) { return '<circle cx="' + (316 + i * 12) + '" cy="331" r="3.6" fill="#fff8ef" opacity=".3"/>'; }).join("");
     var dotEls = dots.querySelectorAll("circle");
 
+    var tv = 0, pausado = false, ctrl = svg.__ctrl = {};
+    function inicio(i) { var x = 0; for (var k = 0; k < i; k++) x += PASSOS[k].d; return x; }
+    ctrl.ir = function (i) { tv = inicio((i + PASSOS.length) % PASSOS.length) + .01; };
+    ctrl.passo = function () { return estado(tv % TOTAL).i; };
+    ctrl.pausar = function (v) { pausado = v; };
+    ctrl.pausado = function () { return pausado; };
     var hist = [], f = 0, fv = 0, m = 0, mv = 0, cq = 0, cqv = 0, passoAnt = -1, nAnt = -1, t0 = performance.now(), tAnt = t0;
     function suave(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
     function mostra(el, on) { el.setAttribute("opacity", on ? 1 : 0); }
@@ -205,7 +213,8 @@
     (function q(agora) {
       if (!document.body.contains(svg)) return;
       var dt = Math.min(.05, (agora - tAnt) / 1000); tAnt = agora;
-      var t = (agora - t0) / 1000, A = estado(t % TOTAL), a = A.a;
+      if (!pausado) tv += dt;
+      var t = (agora - t0) / 1000, A = estado(tv % TOTAL), a = A.a;
 
       hist.push(a); if (hist.length > 12) hist.shift();
       var vel = hist.length > 1 ? (hist[hist.length - 1] - hist[hist.length - 2]) / Math.max(dt, .001) : 0;
@@ -251,7 +260,7 @@
       if (A.n !== nAnt) { contT.textContent = "pulso " + A.n + "/" + PULSOS; nAnt = A.n; }
 
       if (A.i !== passoAnt) {
-        legN.textContent = A.i + 1; leg1.textContent = PASSOS[A.i].t1; leg2.textContent = PASSOS[A.i].t2;
+        legN.textContent = (A.i + 1) + "/" + PASSOS.length; leg1.textContent = PASSOS[A.i].t1; leg2.textContent = PASSOS[A.i].t2;
         dotEls.forEach(function (d, k) { d.setAttribute("opacity", k === A.i ? 1 : k < A.i ? .65 : .3); });
         passoAnt = A.i;
       }
@@ -265,8 +274,29 @@
   window.Detalhe = {
     tem: function (id) { return !!CENAS[id]; },
     criar: function (el, id) {
-      el.innerHTML = CENAS[id].svg();
-      CENAS[id].animar(el.querySelector("svg"));
+      el.innerHTML = CENAS[id].svg() +
+        '<div class="det-ctrl">' +
+          '<button type="button" data-c="ant" aria-label="Passo anterior">◀</button>' +
+          '<button type="button" data-c="pausa" aria-label="Pausar">❚❚</button>' +
+          '<button type="button" data-c="prox" aria-label="Próximo passo">▶</button>' +
+          '<button type="button" data-c="lado" class="lado">⇆ Lado esquerdo</button>' +
+        "</div>";
+      var svg = el.querySelector("svg");
+      CENAS[id].animar(svg);
+      var c = svg.__ctrl, bPausa = el.querySelector('[data-c="pausa"]'), bLado = el.querySelector('[data-c="lado"]'), cena = svg.querySelector("#cena");
+      el.querySelector(".det-ctrl").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-c]"); if (!b) return;
+        var k = b.dataset.c;
+        if (k === "ant") c.ir(c.passo() - 1);
+        if (k === "prox") c.ir(c.passo() + 1);
+        if (k === "pausa") { c.pausar(!c.pausado()); bPausa.textContent = c.pausado() ? "▶︎ Continuar" : "❚❚"; bPausa.setAttribute("aria-label", c.pausado() ? "Continuar" : "Pausar"); }
+        if (k === "lado") {
+          var esp = !svg.classList.contains("espelho");
+          svg.classList.toggle("espelho", esp);
+          cena.setAttribute("transform", esp ? "translate(400,0) scale(-1,1)" : "");
+          bLado.textContent = esp ? "⇆ Lado direito" : "⇆ Lado esquerdo"; bLado.setAttribute("aria-label", "Trocar o lado mostrado");
+        }
+      });
     }
   };
 })();
