@@ -196,7 +196,7 @@
       '<div class="data-alvo">' + dataTxt + "</div>" +
       '<div class="oferta"><p class="sobre">Método Feminino · 21 dias</p><h3>O método de bastidor, adaptado para você</h3><ul>' +
       "<li>21 dias de treino guiado, de 10 a 20 min por dia</li><li>Vídeo-aula animada de cada exercício</li><li>Versão leve de todos os movimentos</li>" +
-      "<li>Bônus: Teste do Tchauzinho</li><li>Bônus: Calendário imprimível</li><li>Bônus: Guia Firme sem ficar bombada</li><li>Bônus: Cardápio simples</li></ul>" +
+      "<li>Bônus: Calendário dos 21 dias</li><li>Bônus: Bastidores do Desfile (5 min antes da foto)</li><li>Bônus: Playlist de Passarela</li><li>Bônus: Checklist da Pele Firme</li></ul>" +
       '<p class="preco-de">De ' + C.precoDe + '</p><p class="preco"><small>R$</small> ' + C.preco + '</p><p class="nota">pagamento único · acesso imediato</p><p class="vagas-aviso">⏳ Vagas limitadas nesta turma</p>' +
       '<a class="btn btn-ouro" id="cta" href="' + C.checkout + '">Quero minha vaga</a>' +
       '<p class="garantia"><span class="pendente">Pendente</span> Texto da garantia</p></div>' +
