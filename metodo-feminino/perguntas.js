@@ -12,7 +12,8 @@
    chave       = nome da resposta usada no resultado personalizado
 */
 window.CONFIG = {
-  checkout: "https://pay.cakto.com.br/a2eq5tj", // checkout Cakto
+  checkout: "https://pay.cakto.com.br/32wqok7_1387605", // checkout Cakto
+  cupom: "MEAMO",                     // cupom aplicado automático no checkout (97 → 37)
   precoDe: "R$ 97",
   preco: "37",
   chanceFeedback: 0.5

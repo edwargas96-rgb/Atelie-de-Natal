@@ -206,16 +206,29 @@
         }).join("") + '</div></div></div>' +
       '<div class="plano"><h3>Seu plano de 21 dias</h3><ul>' + plano.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul></div>" +
       '<div class="data-alvo">' + dataTxt + "</div>" +
+      '<div class="cupom"><span class="cupom-ic">🎁</span><p class="sobre">Um presente pra você</p>' +
+        '<h3>Parabéns' + (estado.nome ? ', ' + esc(estado.nome) : '') + '!</h3>' +
+        '<p>Você chegou até aqui porque decidiu cuidar de você, e isso já é o primeiro passo. Poucas mulheres param para olhar para si mesmas com esse carinho.</p>' +
+        '<p>Por isso, liberamos um cupom especial só pra quem fez o diagnóstico completo:</p>' +
+        '<div class="cupom-ticket"><small>SEU CUPOM</small><b>' + C.cupom + '</b><span>de R$ 97 por R$ 37</span></div>' +
+        '<p class="cupom-ok">✓ Já aplicado automaticamente no seu checkout</p></div>' +
       '<div class="oferta"><p class="sobre">Método Feminino · 21 dias</p><h3>O método de bastidor, adaptado para você</h3><ul>' +
       "<li>21 dias de treino guiado, de 10 a 20 min por dia</li><li>Vídeo-aula animada de cada exercício</li><li>Versão leve de todos os movimentos</li>" +
       "<li>Bônus: Calendário dos 21 dias</li><li>Bônus: Bastidores do Desfile (5 min antes da foto)</li><li>Bônus: Playlist de Passarela</li><li>Bônus: Checklist da Pele Firme</li></ul>" +
       '<p class="preco-de">De ' + C.precoDe + '</p><p class="preco"><small>R$</small> ' + C.preco + '</p><p class="nota">pagamento único · acesso imediato</p><p class="vagas-aviso">⏳ Vagas limitadas nesta turma</p>' +
-      '<a class="btn btn-ouro" id="cta" href="' + C.checkout + '">Quero minha vaga</a>' +
+      '<a class="btn btn-ouro" id="cta" href="' + linkCheckout() + '">Quero minha vaga com desconto</a>' +
       '<p class="garantia"><span class="pendente">Pendente</span> Texto da garantia</p></div>' +
       "</section>";
   }
 
   /* ---------- Render ---------- */
+  // checkout com o cupom já aplicado + UTMs do anúncio
+  function linkCheckout() {
+    var u = C.checkout, ps = [];
+    if (C.cupom) ps.push("coupon=" + encodeURIComponent(C.cupom));
+    if (location.search) ps.push(location.search.slice(1));
+    return ps.length ? u + (u.indexOf("?") > -1 ? "&" : "?") + ps.join("&") : u;
+  }
   function render() {
     var s = R[estado.i];
     app.innerHTML = telas[s.tipo](s);
@@ -253,7 +266,7 @@
       var cta = document.getElementById("cta");
       cta.addEventListener("click", function () { track("InitiateCheckout"); });
       // repassa UTMs da página para o checkout
-      if (location.search && C.checkout.indexOf("http") === 0) cta.href = C.checkout + (C.checkout.indexOf("?") > -1 ? "&" : "?") + location.search.slice(1);
+      cta.href = linkCheckout();
     }
   }
 

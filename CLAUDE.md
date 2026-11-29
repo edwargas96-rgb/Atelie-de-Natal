@@ -4,7 +4,7 @@ Produto low-ticket (R$37) de 21 dias para firmar o braço ("tchauzinho") de mulh
 
 ## Onde está cada coisa
 - `metodo-feminino/` — site publicado no Vercel (projeto `metodo-feminino`, team `team_tV5UuN7z8piN8EbvfoNHPFue`). Publicar com `create_deployment` (gitSource github edwargas96-rgb/Atelie-de-Natal, branch `claude/clever-ride-xng7b6`, sha do último commit, target production).
-  - `index.html`, `perguntas.js` (roteiro e CONFIG do quiz; checkout = https://pay.cakto.com.br/a2eq5tj), `quiz.js`, `style.css` — quiz 4P's com VSL no carregamento, resultado com IMC, carrossel de bônus girando e sugestão do order bump ("Complete seu plano").
+  - `index.html`, `perguntas.js` (roteiro e CONFIG do quiz; checkout = https://pay.cakto.com.br/32wqok7_1387605 com cupom MEAMO (97→37) aplicado via ?coupon=), `quiz.js`, `style.css` — quiz 4P's com VSL no carregamento, resultado com IMC, carrossel de bônus girando e sugestão do order bump ("Complete seu plano").
   - `demo/` — demo do app dentro do quiz (Dia 1 aberto, dias 2–21 e bônus borrados com cadeado). Evento Pixel `DemoApp`.
   - `personagem/` — página que gera o vídeo `assets/aula1-musculo-dormindo.mp4`.
   - `app/` — ÁREA DA ALUNA (https://metodo-feminino.vercel.app/app/): `login.html` (código por e-mail), `index.html` (app gamificado com abas Treino/Bônus/Perfil), `aulas.js` (aulas passo a passo), `personagem.js` (boneca de frente), `nuvem.js` (Supabase), `bonus.html?b=` (4 bônus), `treinos/dia-01..21.mp4`, `boneca/` (peças recortadas da boneca).
