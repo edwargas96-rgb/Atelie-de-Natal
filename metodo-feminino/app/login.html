@@ -22,25 +22,65 @@ button{width:100%;margin-top:8px;padding:16px;border:0;border-radius:999px;backg
 button:active{transform:scale(.99)}
 .ajuda{text-align:center;font-size:13px;color:var(--tinta2);margin-top:18px}
 .ajuda a{color:var(--vinho);font-weight:600}
+[hidden]{display:none!important}.erro{color:#b3261e;text-align:center;font-size:14px;min-height:20px;margin-top:12px}button:disabled{opacity:.7}
 footer{text-align:center;font-size:12px;color:var(--tinta2);padding:0 24px 24px}
 </style></head><body>
 <div class="topo"><span class="marca">MÉTODO FEMININO</span><div class="boneca" role="img" aria-label="Personagem do Método Feminino"></div></div>
 <main>
-  <h1>Bem-vinda de volta</h1>
+  <h1>Bem-vinda</h1>
   <p class="sub">Seus 21 dias para braços firmes estão te esperando.</p>
   <form id="f" novalidate>
-    <div class="campo"><label for="email">E-mail da compra</label><input id="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com"></div>
-    <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="••••••••"></div>
-    <button type="submit">Entrar</button>
+    <div class="campo"><label for="email">E-mail da compra</label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com"></div>
+    <button type="submit" id="b1">Receber código de acesso</button>
   </form>
-  <p class="ajuda">Esqueceu a senha? <a href="#" onclick="alert('Em breve você vai receber um código no seu e-mail.');return false">Receber código</a></p>
+  <form id="f2" novalidate hidden>
+    <p class="sub" id="aviso2" style="margin-bottom:16px"></p>
+    <div class="campo"><label for="cod">Código</label><input id="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000" style="text-align:center;font-size:24px;letter-spacing:.4em"></div>
+    <button type="submit" id="b2">Entrar</button>
+    <p class="ajuda"><a href="#" id="trocar">Usar outro e-mail</a> · <a href="#" id="reenviar">Reenviar código</a></p>
+  </form>
+  <p class="erro" id="erro" role="alert"></p>
 </main>
-<footer>Use o mesmo e-mail que você usou na compra.</footer>
+<footer>Use o mesmo e-mail que você usou na compra. Dúvidas? Responda o e-mail da sua compra.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="nuvem.js"></script>
 <script>
-document.getElementById("f").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var em = document.getElementById("email").value.trim(), nome = em.split("@")[0].replace(/[._\d]+/g, " ").trim().split(" ")[0] || "";
-  try { localStorage.setItem("mf-logado", "1"); if (nome) localStorage.setItem("mf-nome", nome.charAt(0).toUpperCase() + nome.slice(1)); } catch (x) {}
-  location.href = "./";
-});
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, email = "";
+  function erro(t) { $("erro").textContent = t || ""; }
+  function carregando(b, on, txt) { b.disabled = on; b.textContent = on ? "Aguarde..." : txt; }
+  function pedir() {
+    erro(""); email = $("email").value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return erro("Digite um e-mail válido.");
+    carregando($("b1"), true);
+    MF.sb.rpc("aluna_ativa", { p_email: email }).then(function (r) {
+      if (!r.data) { carregando($("b1"), false, "Receber código de acesso"); return erro("Não encontramos uma compra com esse e-mail. Confira se é o mesmo e-mail que você usou na Cakto."); }
+      return MF.sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }).then(function (o) {
+        carregando($("b1"), false, "Receber código de acesso");
+        if (o.error) return erro(/rate|seconds/i.test(o.error.message) ? "Aguarde um minutinho antes de pedir outro código." : "Não conseguimos enviar o código agora. Tente de novo em instantes.");
+        $("f").hidden = true; $("f2").hidden = false;
+        $("aviso2").innerHTML = "Enviamos um código para <b>" + email + "</b>. Confira também o spam e a aba Promoções.";
+        $("cod").focus();
+      });
+    });
+  }
+  function entrar() {
+    erro(""); var cod = $("cod").value.replace(/\D/g, "");
+    if (cod.length < 6) return erro("Digite o código que chegou no seu e-mail.");
+    carregando($("b2"), true);
+    MF.sb.auth.verifyOtp({ email: email, token: cod, type: "email" }).then(function (r) {
+      if (r.error || !r.data.user) { carregando($("b2"), false, "Entrar"); return erro("Código errado ou vencido. Confira ou peça um novo."); }
+      return MF.sb.from("alunas").select("nome").maybeSingle().then(function (a) {
+        var nome = (a.data && a.data.nome ? a.data.nome : email.split("@")[0]).split(/[ ._]/)[0];
+        try { localStorage.setItem("mf-logado", "1"); localStorage.setItem("mf-nome", nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase()); } catch (x) {}
+        return MF.puxarProgresso(r.data.user.id);
+      }).then(function () { location.href = "./"; });
+    });
+  }
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); pedir(); });
+  $("f2").addEventListener("submit", function (e) { e.preventDefault(); entrar(); });
+  $("trocar").onclick = function (e) { e.preventDefault(); $("f2").hidden = true; $("f").hidden = false; erro(""); };
+  $("reenviar").onclick = function (e) { e.preventDefault(); $("f2").hidden = true; $("f").hidden = false; pedir(); };
+  MF.sb.auth.getSession().then(function (r) { if (r.data.session) { try { localStorage.setItem("mf-logado", "1"); } catch (x) {} location.replace("./"); } });
+})();
 </script></body></html>
