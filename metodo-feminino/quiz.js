@@ -215,9 +215,9 @@
       '<div class="oferta"><p class="sobre">Método Feminino · 21 dias</p><h3>O método de bastidor, adaptado para você</h3><ul>' +
       "<li>21 dias de treino guiado, de 10 a 20 min por dia</li><li>Vídeo-aula animada de cada exercício</li><li>Versão leve de todos os movimentos</li>" +
       "<li>Bônus: Calendário dos 21 dias</li><li>Bônus: Bastidores do Desfile (5 min antes da foto)</li><li>Bônus: Playlist de Passarela</li><li>Bônus: Checklist da Pele Firme</li></ul>" +
-      '<p class="preco-de">De ' + C.precoDe + '</p><p class="preco"><small>R$</small> ' + C.preco + '</p><p class="nota">pagamento único · acesso imediato</p><p class="vagas-aviso">⏳ Vagas limitadas nesta turma</p>' +
+      '<p class="preco-de">De ' + C.precoDe + '</p><p class="preco"><small>R$</small> ' + C.preco + '</p><p class="nota">com o cupom ' + C.cupom + ' · pagamento único · acesso imediato</p><p class="vagas-aviso">⏳ Vagas limitadas nesta turma</p>' +
       '<a class="btn btn-ouro" id="cta" href="' + linkCheckout() + '">Quero minha vaga com desconto</a>' +
-      '<p class="garantia"><span class="pendente">Pendente</span> Texto da garantia</p></div>' +
+      '<div class="garantia"><span class="selo">7<small>dias</small></span><div><b>Garantia incondicional de 7 dias</b><p>Faça os primeiros treinos, use o app e sinta o braço acordar. Se por qualquer motivo achar que não é pra você, é só pedir o reembolso em até 7 dias e devolvemos 100% do valor. Sem perguntas e sem burocracia. O risco é todo nosso.</p></div></div></div>' +
       "</section>";
   }
 
