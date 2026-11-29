@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Método Feminino">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="preload" href="boneca/l-tronco.webp" as="image"><link rel="preload" href="boneca/l-cabeca.webp" as="image"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Método Feminino">
 <script>try{if(!localStorage.getItem("mf-logado"))location.replace("login.html")}catch(e){}</script>
 <title>Método Feminino App</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
 <style>
   /* Layout: app de celular. Faixa de bolinhas dos 21 dias no topo, painel de XP/sequência, treino guiado um exercício por vez. Visual único (claro) da marca do quiz. */
   :root {
@@ -199,8 +199,6 @@
 <div class="festa" id="festa" hidden></div>
 <canvas id="confete" hidden></canvas>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="nuvem.js" charset="utf-8"></script>
 <script src="personagem.js" charset="utf-8"></script>
 <script src="dados.js" charset="utf-8"></script>
 <script src="detalhe.js" charset="utf-8"></script>
@@ -438,7 +436,7 @@
   /* instalar na tela inicial */
   var pedidoInstalar = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); pedidoInstalar = e; });
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  if ("serviceWorker" in navigator) addEventListener("load", function () { setTimeout(function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }, 1500); });
   function emApp() { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
   function instalar() {
     if (pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar.userChoice.finally(function () { pedidoInstalar = null; }); return; }
@@ -454,7 +452,11 @@
   document.body.insertAdjacentHTML("beforeend", '<nav class="abas"><button data-aba="treino">🏋️‍♀️<span>Treino</span></button><button data-aba="receitas">🥗<span>Receitas</span></button><button data-aba="bonus">🎁<span>Bônus</span></button><button data-aba="perfil">👑<span>Perfil</span></button></nav>');
   document.querySelector(".abas").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) aba(b.dataset.aba); });
   aba("treino");
-  if (window.MF) MF.conferir();
+  // login/nuvem carregam depois da tela pronta: o treino aparece antes
+  function carrega(src) { return new Promise(function (ok, erro) { var sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = erro; document.head.appendChild(sc); }); }
+  setTimeout(function () {
+    carrega("supabase.js").then(function () { return carrega("nuvem.js"); }).then(function () { if (!window.MF) return; MF.conferir(); if (RECEITAS === null) receitas(); }).catch(function () {});
+  }, 0);
 
   function confete() {
     var cv = document.getElementById("confete"); cv.hidden = false;

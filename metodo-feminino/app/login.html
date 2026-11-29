@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Método Feminino"><meta name="theme-color" content="#f7f1ea">
 <title>Entrar · Método Feminino</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
 <style>
 :root{--fundo:#f7f1ea;--card:#fffaf5;--vinho:#6e2a35;--rose:#e59aa6;--ouro:#b08d57;--tinta:#2a1d1f;--tinta2:#6b5a57;--linha:#eadfd3}
 *{box-sizing:border-box}
@@ -42,8 +42,9 @@ footer{text-align:center;font-size:12px;color:var(--tinta2);padding:0 24px 24px}
   <p class="erro" id="erro" role="alert"></p>
 </main>
 <footer>Use o mesmo e-mail que você usou na compra. Dúvidas? Responda o e-mail da sua compra.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
 <script src="nuvem.js"></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", function () { setTimeout(function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }, 1500); });</script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, email = "";
