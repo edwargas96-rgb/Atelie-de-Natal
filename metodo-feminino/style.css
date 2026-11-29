@@ -324,3 +324,16 @@ body { background: radial-gradient(120% 60% at 50% 0%, #fbe9ea 0%, var(--fundo) 
 .bc-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
 .bc-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--linha); transition: background .3s, width .3s; }
 .bc-dots i.on { background: var(--vinho); width: 18px; border-radius: 4px; }
+
+/* carrossel contínuo */
+.bc-janela { overflow: hidden; margin: 0 -16px; }
+.bc-janela .bc-trilho { display: flex; gap: 12px; width: max-content; overflow: visible; padding: 4px 0 8px; scroll-snap-type: none; animation: rodar 22s linear infinite; }
+.bc-janela .bc-trilho img { flex: 0 0 auto; width: 170px; }
+.bc-janela .bc-trilho.pausa { animation-play-state: paused; }
+@keyframes rodar { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .bc-janela .bc-trilho { animation-duration: 60s; } }
+.combina { display: grid; grid-template-columns: 40px 1fr; gap: 10px; margin-top: 12px; padding: 12px; border-radius: 14px; background: #fbf2e4; border: 1px dashed var(--ouro); }
+.combina-ic { width: 40px; height: 40px; border-radius: 50%; background: #fffaf5; display: grid; place-items: center; font-size: 20px; }
+.combina small { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); font-weight: 700; }
+.combina b { display: block; font-family: var(--serif); font-size: 19px; color: var(--vinho); margin: 1px 0 3px; }
+.combina p { margin: 0; font-size: 13.5px; color: var(--tinta-2); }

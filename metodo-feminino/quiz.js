@@ -145,8 +145,11 @@
     var faixa = v < 18.5 ? ["Abaixo do ideal", "#c9a24b"] : v < 25 ? ["Faixa saudável", "#6f9a62"] : v < 30 ? ["Acima do ideal", "#d08a3c"] : ["Bem acima do ideal", "#c45a5a"];
     var dica = v < 25
       ? "No seu caso, a flacidez vem mais do <strong>músculo dormindo</strong> do que de gordura. O treino tem efeito direto no contorno do braço."
-      : "No seu caso, a flacidez é uma soma de <strong>músculo dormindo + gordura</strong>. Por isso o plano combina o treino com o <strong>cardápio simples</strong> (bônus), para um déficit calórico leve.";
-    return { v: v, txt: v.toFixed(1).replace(".", ","), faixa: faixa, dica: dica, pos: Math.max(2, Math.min(98, (v - 15) / 25 * 100)) };
+      : "No seu caso, a flacidez é uma soma de <strong>músculo dormindo + gordura</strong>. Por isso o treino rende mais junto com uma alimentação leve.";
+    var combina = v < 25
+      ? { ic: "🧘‍♀️", t: "Desafio Costas e Postura", d: "Com o seu perfil, ombros alinhados e costas firmes deixam o braço ainda mais bonito na foto. Ele aparece como <strong>“Complete seu plano”</strong> na próxima etapa." }
+      : { ic: "🥗", t: "Receitas Método Feminino", d: "Para o seu perfil, o plano fica completo com receitas simples que ajudam num déficit calórico leve, sem dieta maluca. Elas aparecem como <strong>“Complete seu plano”</strong> na próxima etapa." };
+    return { v: v, txt: v.toFixed(1).replace(".", ","), faixa: faixa, dica: dica, combina: combina, pos: Math.max(2, Math.min(98, (v - 15) / 25 * 100)) };
   }
   var ROTINA = { sedentaria: "Sedentária", leve: "Leve", moderada: "Moderada", ativa: "Ativa" };
   var SONO = { pouco: "Menos de 6h", medio: "6 a 7h", bom: "8h ou mais" };
@@ -190,11 +193,12 @@
         '<div><span>Rotina</span><b>' + (ROTINA[r.rotina] || "-") + '</b></div><div><span>Sono</span><b>' + (SONO[r.sono] || "-") + "</b></div></div>" +
         '<div class="imc"><div class="imc-topo"><span>Seu IMC</span><b>' + imc.txt + '</b><em style="color:' + imc.faixa[1] + '">' + imc.faixa[0] + "</em></div>" +
         '<div class="imc-escala"><i style="left:' + imc.pos + '%"></i></div><div class="imc-legenda"><span>18,5</span><span>25</span><span>30</span></div></div>' +
-        '<p class="ficha-dica">' + imc.dica + '</p><p class="ficha-obs">O IMC é uma referência geral da OMS e não substitui avaliação médica.</p></div>' : "") +
-      '<div class="bonus-car"><p class="sobre">Seus 4 bônus</p><div class="bc-trilho" id="bc-trilho">' +
+        '<p class="ficha-dica">' + imc.dica + '</p>' +
+        '<div class="combina"><span class="combina-ic">' + imc.combina.ic + '</span><div><small>Seu plano combina com</small><b>' + imc.combina.t + '</b><p>' + imc.combina.d + '</p></div></div>' + '<p class="ficha-obs">O IMC é uma referência geral da OMS e não substitui avaliação médica.</p></div>' : "") +
+      '<div class="bonus-car"><p class="sobre">Seus 4 bônus</p><div class="bc-janela"><div class="bc-trilho" id="bc-trilho">' +
         [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Bastidores do Desfile"], ["3-playlist", "Playlist de Passarela"], ["4-pele-firme", "Checklist da Pele Firme"]].map(function (b) {
-          return '<img src="assets/bonus/bonus-' + b[0] + '.webp" alt="Bônus: ' + b[1] + '" width="720" height="900" loading="lazy" decoding="async">';
-        }).join("") + '</div><div class="bc-dots" id="bc-dots"><i class="on"></i><i></i><i></i><i></i></div></div>' +
+          return '<img src="assets/bonus/bonus-' + b[0] + '.webp" alt="Bônus: ' + b[1] + '" width="720" height="900" decoding="async">';
+        }).join("") + '</div></div></div>' +
       '<div class="plano"><h3>Seu plano de 21 dias</h3><ul>' + plano.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul></div>" +
       '<div class="data-alvo">' + dataTxt + "</div>" +
       '<div class="oferta"><p class="sobre">Método Feminino · 21 dias</p><h3>O método de bastidor, adaptado para você</h3><ul>' +
@@ -231,12 +235,11 @@
     }
     if (s.tipo === "carregando") carregar(s);
     if (s.tipo === "resultado") {
-      // capas dos bônus passando sozinhas (pausa quando a pessoa arrasta)
-      var tr = document.getElementById("bc-trilho"), dts = document.querySelectorAll("#bc-dots i"), ib = 0, mexendo = 0;
-      function vai(i) { var im = tr.children[i]; tr.scrollTo({ left: im.offsetLeft - (tr.clientWidth - im.clientWidth) / 2, behavior: "smooth" }); }
-      tr.addEventListener("scroll", function () { var w = tr.children[0].clientWidth + 12; ib = Math.round(tr.scrollLeft / w); dts.forEach(function (d, k) { d.classList.toggle("on", k === ib); }); });
-      tr.addEventListener("touchstart", function () { mexendo = Date.now(); }, { passive: true });
-      var timer = setInterval(function () { if (!document.body.contains(tr)) return clearInterval(timer); if (Date.now() - mexendo < 4000) return; vai((ib + 1) % tr.children.length); }, 2600);
+      // capas dos bônus girando sem parar; pausa enquanto a pessoa encosta o dedo
+      var tr = document.getElementById("bc-trilho");
+      tr.innerHTML += tr.innerHTML;
+      tr.addEventListener("touchstart", function () { tr.classList.add("pausa"); }, { passive: true });
+      tr.addEventListener("touchend", function () { tr.classList.remove("pausa"); });
       track("QuizResultado", estado.resp);
       var cta = document.getElementById("cta");
       cta.addEventListener("click", function () { track("InitiateCheckout"); });
