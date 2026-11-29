@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<script>try{if(!localStorage.getItem("mf-logado"))location.replace("login.html")}catch(e){}</script>
 <title>Método Feminino App</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,6 +154,15 @@
   .bonus-item img { width: 100%; border-radius: 14px; display: block; aspect-ratio: 4/5; object-fit: cover; box-shadow: 0 4px 14px rgba(110,42,53,.12); }
   .vip { background: linear-gradient(135deg, #fbe3e6, #f3e3c8); border-radius: 18px; padding: 16px; }
   .vip p { margin: 0 0 12px; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body:not([data-aba="treino"]) .aba-treino, body:not([data-aba="bonus"]) .aba-bonus, body:not([data-aba="perfil"]) .aba-perfil { display: none !important; }
+  body:not([data-aba="treino"]) .bolinhas { display: none; }
+  .ola { padding: 18px 2px 6px; } .ola b { font-family: var(--serif); font-size: 28px; color: var(--vinho); } .ola span { display: block; color: var(--tinta-2); font-size: 14px; }
+  .abas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: flex; background: rgba(255,250,245,.96); backdrop-filter: blur(10px); border-top: 1px solid #eadfd3; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .abas button { flex: 1; border: 0; background: none; font-size: 20px; padding: 6px 0; border-radius: 14px; color: var(--tinta-2); }
+  .abas button span { display: block; font: 600 11px var(--sans); letter-spacing: .03em; margin-top: 2px; }
+  .abas button.on { background: var(--rose-claro); color: var(--vinho); }
+  .sair { display: block; margin: 22px auto 8px; border: 0; background: none; color: var(--tinta-2); text-decoration: underline; font: 500 14px var(--sans); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 
@@ -347,8 +357,34 @@
       return '<a class="bonus-item" href="bonus.html?b=' + b[0] + '"><img src="../assets/bonus/bonus-' + b[0] + '.webp" alt="' + b[1] + '" loading="lazy"></a>';
     }).join("") + "</div></div>" +
       '<div class="secao vip"><h2>👑 Grupo VIP</h2><p>Acompanhamento no grupo, desafios extras todo mês e receitas novas. <b>R$ 14,90/mês</b>, cancele quando quiser.</p>' +
-      '<a class="btn" href="' + (window.VIP_LINK || "#") + '">Quero entrar no VIP</a></div>');
+      '<a class="btn" style="text-decoration:none;text-align:center" href="' + (window.VIP_LINK || "#") + '">Quero entrar no VIP</a></div>');
+    organiza();
   }
+  /* abas: Treino · Bônus · Perfil */
+  var NOME = ""; try { NOME = localStorage.getItem("mf-nome") || ""; } catch (e) {}
+  function organiza() {
+    var kids = Array.prototype.slice.call(app.children);
+    kids.forEach(function (el) {
+      var h = el.querySelector && el.querySelector("h2"), t = h ? h.textContent : "";
+      if (el.classList.contains("painel") || /medalhas/i.test(t) || el.classList.contains("vip")) el.classList.add("aba-perfil");
+      else if (/bônus/i.test(t)) el.classList.add("aba-bonus");
+      else el.classList.add("aba-treino");
+    });
+    app.insertAdjacentHTML("afterbegin", '<div class="ola aba-treino"><b>Olá' + (NOME ? ", " + NOME : "") + '</b> 👋<span>Seu treino de hoje leva poucos minutos.</span></div>' +
+      '<div class="ola aba-bonus"><b>Seus bônus</b><span>Toque em um bônus para abrir.</span></div>' +
+      '<div class="ola aba-perfil"><b>Seu progresso</b><span>Nível, medalhas e sequência.</span></div>');
+    app.insertAdjacentHTML("beforeend", '<button class="sair aba-perfil" id="sair">Sair da conta</button>');
+    document.getElementById("sair").onclick = function () { try { localStorage.removeItem("mf-logado"); } catch (e) {} location.href = "login.html"; };
+    var b = app.querySelector(".secao.aba-bonus h2"); if (b) b.remove();
+  }
+  function aba(n) {
+    document.body.dataset.aba = n;
+    document.querySelectorAll(".abas button").forEach(function (x) { x.classList.toggle("on", x.dataset.aba === n); });
+    window.scrollTo(0, 0);
+  }
+  document.body.insertAdjacentHTML("beforeend", '<nav class="abas"><button data-aba="treino">🏋️‍♀️<span>Treino</span></button><button data-aba="bonus">🎁<span>Bônus</span></button><button data-aba="perfil">👑<span>Perfil</span></button></nav>');
+  document.querySelector(".abas").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) aba(b.dataset.aba); });
+  aba("treino");
 
   function confete() {
     var cv = document.getElementById("confete"); cv.hidden = false;
