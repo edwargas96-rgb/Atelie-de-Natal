@@ -191,7 +191,10 @@
         '<div class="imc"><div class="imc-topo"><span>Seu IMC</span><b>' + imc.txt + '</b><em style="color:' + imc.faixa[1] + '">' + imc.faixa[0] + "</em></div>" +
         '<div class="imc-escala"><i style="left:' + imc.pos + '%"></i></div><div class="imc-legenda"><span>18,5</span><span>25</span><span>30</span></div></div>' +
         '<p class="ficha-dica">' + imc.dica + '</p><p class="ficha-obs">O IMC é uma referência geral da OMS e não substitui avaliação médica.</p></div>' : "") +
-      '<div class="foto"><img src="assets/foto-resultado.webp" alt="Mulher confiante de regata na sala" width="1448" height="1086"></div>' +
+      '<div class="bonus-car"><p class="sobre">Seus 4 bônus</p><div class="bc-trilho" id="bc-trilho">' +
+        [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Bastidores do Desfile"], ["3-playlist", "Playlist de Passarela"], ["4-pele-firme", "Checklist da Pele Firme"]].map(function (b) {
+          return '<img src="assets/bonus/bonus-' + b[0] + '.webp" alt="Bônus: ' + b[1] + '" width="720" height="900" loading="lazy" decoding="async">';
+        }).join("") + '</div><div class="bc-dots" id="bc-dots"><i class="on"></i><i></i><i></i><i></i></div></div>' +
       '<div class="plano"><h3>Seu plano de 21 dias</h3><ul>' + plano.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul></div>" +
       '<div class="data-alvo">' + dataTxt + "</div>" +
       '<div class="oferta"><p class="sobre">Método Feminino · 21 dias</p><h3>O método de bastidor, adaptado para você</h3><ul>' +
@@ -228,6 +231,12 @@
     }
     if (s.tipo === "carregando") carregar(s);
     if (s.tipo === "resultado") {
+      // capas dos bônus passando sozinhas (pausa quando a pessoa arrasta)
+      var tr = document.getElementById("bc-trilho"), dts = document.querySelectorAll("#bc-dots i"), ib = 0, mexendo = 0;
+      function vai(i) { var im = tr.children[i]; tr.scrollTo({ left: im.offsetLeft - (tr.clientWidth - im.clientWidth) / 2, behavior: "smooth" }); }
+      tr.addEventListener("scroll", function () { var w = tr.children[0].clientWidth + 12; ib = Math.round(tr.scrollLeft / w); dts.forEach(function (d, k) { d.classList.toggle("on", k === ib); }); });
+      tr.addEventListener("touchstart", function () { mexendo = Date.now(); }, { passive: true });
+      var timer = setInterval(function () { if (!document.body.contains(tr)) return clearInterval(timer); if (Date.now() - mexendo < 4000) return; vai((ib + 1) % tr.children.length); }, 2600);
       track("QuizResultado", estado.resp);
       var cta = document.getElementById("cta");
       cta.addEventListener("click", function () { track("InitiateCheckout"); });

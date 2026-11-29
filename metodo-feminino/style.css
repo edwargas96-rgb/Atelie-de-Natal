@@ -314,3 +314,13 @@ body { background: radial-gradient(120% 60% at 50% 0%, #fbe9ea 0%, var(--fundo) 
 .depo-foto img, .depo-foto svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .depo .quem { margin: 0 0 4px; font-style: normal; }
 .depo .quem b { color: var(--tinta); font-size: 13px; }
+
+/* Carrossel das capas dos bônus no resultado */
+.bonus-car { margin: 0 0 16px; }
+.bonus-car .sobre { margin-bottom: 8px; }
+.bc-trilho { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 15% 6px; scrollbar-width: none; }
+.bc-trilho::-webkit-scrollbar { display: none; }
+.bc-trilho img { flex: 0 0 70%; width: 70%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; scroll-snap-align: center; box-shadow: var(--sombra); }
+.bc-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.bc-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--linha); transition: background .3s, width .3s; }
+.bc-dots i.on { background: var(--vinho); width: 18px; border-radius: 4px; }
