@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bônus · Método Feminino</title>
+<style>
+:root{--fundo:#f7f1ea;--vinho:#6e2a35;--rose:#e59aa6;--ouro:#b08d57;--tinta:#2a1d1f;--card:#fffaf5}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+a.volta{color:var(--vinho);font-weight:600;text-decoration:none}
+.capa{width:100%;border-radius:18px;margin:12px 0;box-shadow:0 8px 24px rgba(110,42,53,.15)}
+h1{font:600 30px Georgia,serif;color:var(--vinho);margin:8px 0}
+h2{font:600 20px Georgia,serif;color:var(--vinho);margin:22px 0 8px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 4px 14px rgba(110,42,53,.07)}
+.card b{color:var(--vinho)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;border-bottom:1px solid #eadfd3;vertical-align:top}td:first-child{font-weight:700;color:var(--vinho);white-space:nowrap}
+label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eadfd3}input{accent-color:var(--vinho);width:20px;height:20px;margin-top:2px;flex:none}
+ol{padding-left:20px}li{margin:6px 0}
+.musica a{color:var(--vinho)}
+@media print{a.volta{display:none}}
+</style></head><body><main id="m"></main>
+<script src="dados.js" charset="utf-8"></script>
+<script>
+(function () {
+  var b = new URLSearchParams(location.search).get("b") || "1-calendario", T = window.TREINO, h = "";
+  var titulos = { "1-calendario": "Calendário dos 21 Dias", "2-bastidores": "Bastidores do Desfile", "3-playlist": "Playlist de Passarela", "4-pele-firme": "Checklist da Pele Firme" };
+  h += '<a class="volta" href="./">← Voltar ao app</a><img class="capa" src="../assets/bonus/bonus-' + b + '.webp" alt=""><h1>' + titulos[b] + "</h1>";
+  if (b === "1-calendario") {
+    h += "<p>Imprima ou deixe aberto no celular. Marque cada dia feito.</p>";
+    for (var f = 1; f <= 3; f++) {
+      h += "<h2>Fase " + f + " · " + T.F[f].nome + "</h2><div class=card><table>";
+      for (var d = 1; d <= 21; d++) if (T.fase(d) === f) {
+        var o = T.espelho(d) ? "🪞 Dia do Espelho: alongamento, teste do tchauzinho e foto" :
+          T.listaDoDia(d).map(function (e) { return T.EX[e.id].nome + " (" + e.series + " × " + e.reps + ")"; }).join(" · ");
+        h += '<tr><td><label style="border:0;padding:0"><input type="checkbox" data-k="cal' + d + '"> Dia ' + d + "</label></td><td>" + o + "</td></tr>";
+      }
+      h += "</table></div>";
+    }
+  } else if (b === "2-bastidores") {
+    h += "<p>O que fazemos nos 5 minutos antes de entrar na foto. Funciona em qualquer evento, festa ou foto de família.</p>";
+    [["Ative o tríceps", "15 pulsinhos pra trás de cada lado, 2 minutos antes. O músculo fica levemente contraído e o braço parece mais firme."],
+     ["Braço longe do corpo", "Nunca encoste o braço no tronco: ele \"espalha\" e parece maior. Deixe um espacinho, a mão na cintura ou segurando algo."],
+     ["Cotovelo levemente dobrado", "Braço esticado e reto pesa na foto. Dobre um pouquinho e vire o cotovelo pra trás."],
+     ["Corpo 3/4", "Vire o corpo uns 45° para a câmera e deixe o braço de trás mais escondido."],
+     ["Ombros pra baixo e pra trás", "Pescoço longo, queixo levemente pra frente e pra baixo."],
+     ["Câmera na altura dos olhos", "Foto de baixo pra cima aumenta o braço. Peça para quem fotografa levantar um pouco o celular."],
+     ["Respire e solte", "Solte o ar logo antes do clique. Rosto relaxado, sorriso de verdade."]
+    ].forEach(function (x, i) { h += "<div class=card><b>" + (i + 1) + ". " + x[0] + "</b><br>" + x[1] + "</div>"; });
+  } else if (b === "3-playlist") {
+    h += "<p>Músicas com o ritmo certo pra treinar: animadas, mas sem pressa. Toque no nome para abrir no Spotify.</p><div class='card musica'><ol>";
+    [["Dua Lipa", "Levitating"], ["Beyoncé", "Break My Soul"], ["Anitta", "Envolver"], ["Lady Gaga", "Rain On Me"], ["Ivete Sangalo", "Sorte Grande"], ["Madonna", "Vogue"],
+     ["Pabllo Vittar", "Zap Zum"], ["Kylie Minogue", "Padam Padam"], ["Ludmilla", "Maldivas"], ["Rihanna", "Only Girl (In the World)"], ["Ana Castela", "Nosso Quadro"], ["Taylor Swift", "Shake It Off"],
+     ["Marina Sena", "Por Supuesto"], ["Whitney Houston", "I Wanna Dance with Somebody"], ["Gloria Gaynor", "I Will Survive"]
+    ].forEach(function (m) { h += '<li><a href="https://open.spotify.com/search/' + encodeURIComponent(m[1] + " " + m[0]) + '" target="_blank" rel="noopener"><b>' + m[1] + "</b></a> · " + m[0] + "</li>"; });
+    h += "</ol></div>";
+  } else {
+    h += "<p>Hábitos simples que ajudam a pele do braço a acompanhar o músculo. Marque o que você fez hoje.</p><div class=card>";
+    ["Bebi pelo menos 2 litros de água", "Comi proteína em pelo menos 2 refeições (ovo, frango, peixe, feijão, iogurte)", "Passei hidratante no braço logo depois do banho, com a pele ainda úmida",
+     "Usei protetor solar no braço quando saí", "Fiz esfoliação suave (só 1 ou 2 vezes por semana)", "Banho morno, não muito quente", "Dormi 7 horas ou mais", "Fiz o treino do dia"
+    ].forEach(function (t, i) { h += '<label><input type="checkbox" data-k="pele' + i + '">' + t + "</label>"; });
+    h += "</div><p style='font-size:13px;opacity:.7'>As marcações zeram todo dia.</p>";
+  }
+  document.getElementById("m").innerHTML = h;
+  var hoje = new Date().toDateString();
+  document.querySelectorAll("input[data-k]").forEach(function (c) {
+    var k = "mf-" + c.dataset.k + (c.dataset.k.indexOf("pele") === 0 ? hoje : "");
+    try { c.checked = localStorage.getItem(k) === "1"; } catch (e) {}
+    c.onchange = function () { try { localStorage.setItem(k, c.checked ? "1" : "0"); } catch (e) {} };
+  });
+})();
+</script></body></html>
