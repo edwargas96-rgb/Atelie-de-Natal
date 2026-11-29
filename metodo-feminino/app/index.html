@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Método Feminino">
 <script>try{if(!localStorage.getItem("mf-logado"))location.replace("login.html")}catch(e){}</script>
 <title>Método Feminino App</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -128,7 +128,7 @@
   .med.off { opacity: .4; filter: grayscale(1); }
 
   /* Descanso e comemoração */
-  .descanso { position: fixed; inset: auto 0 0 0; z-index: 8; background: var(--tinta); color: #fff8ef; padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .descanso { position: fixed; inset: auto 0 0 0; z-index: 30; background: var(--tinta); color: #fff8ef; padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .descanso-in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; }
   .anel { width: 64px; height: 64px; position: relative; }
   .anel svg { transform: rotate(-90deg); }
@@ -162,6 +162,11 @@
   .abas button { flex: 1; border: 0; background: none; font-size: 20px; padding: 6px 0; border-radius: 14px; color: var(--tinta-2); }
   .abas button span { display: block; font: 600 11px var(--sans); letter-spacing: .03em; margin-top: 2px; }
   .abas button.on { background: var(--rose-claro); color: var(--vinho); }
+  .ex-card { margin-bottom: 12px; }
+  .ex-acoes { margin-top: 12px; }
+  .instalar { display: flex; gap: 12px; align-items: center; background: #fffaf5; border-radius: 18px; padding: 14px 16px; margin-top: 16px; box-shadow: 0 4px 14px rgba(110,42,53,.08); }
+  .instalar b { display: block; color: var(--vinho); } .instalar small { color: var(--tinta-2); }
+  .instalar button { margin-left: auto; border: 0; border-radius: 999px; background: var(--vinho); color: #fff8ef; font: 700 13px var(--sans); padding: 10px 14px; white-space: nowrap; }
   .sair { display: block; margin: 22px auto 8px; border: 0; background: none; color: var(--tinta-2); text-decoration: underline; font: 500 14px var(--sans); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -275,11 +280,12 @@
     var desc = d === 20 ? 15 : FF.desc;
     app.innerHTML = painel() + cab +
       '<div class="missoes" aria-label="Exercício ' + (pr.i + 1) + " de " + lista.length + '">' + missoes + "</div>" +
-      '<div class="palco"><div id="boneca"></div><span class="tag">Exercício ' + (pr.i + 1) + " de " + lista.length + '</span><span class="xp-voa" id="xp-voa">+' + XP_SERIE + " XP</span></div>" +
       '<div class="ex-card"><h2>' + ex.nome + '</h2><div class="ex-meta"><span class="chip">' + e.reps + ' reps</span><span class="chip neutro">' + (T.CIRC_DIA[d] ? "3 rodadas" : tot + " séries") + '</span><span class="chip neutro">' + desc + "s descanso</span></div>" +
       '<div class="series"><span>' + (T.CIRC_DIA[d] ? "Rodadas" : "Séries") + "</span>" + bolS + "</div>" +
       "<p>" + ex.como + "</p>" +
-      "<details><summary>Versão leve e dica</summary><p style=\"margin-top:6px\"><b>Leve:</b> " + ex.leve + '</p><p style="margin-top:4px"><b>Dica:</b> ' + ex.dica + "</p></details>" +
+      "<details><summary>Versão leve e dica</summary><p style=\"margin-top:6px\"><b>Leve:</b> " + ex.leve + '</p><p style="margin-top:4px"><b>Dica:</b> ' + ex.dica + "</p></details></div>" +
+      '<div class="palco"><div id="boneca"></div><span class="tag">Exercício ' + (pr.i + 1) + " de " + lista.length + '</span><span class="xp-voa" id="xp-voa">+' + XP_SERIE + " XP</span></div>" +
+      '<div class="ex-acoes">' +
       '<button class="btn ouro" id="serie-ok">✓ Fiz a ' + (T.CIRC_DIA[d] ? "rodada " : "série ") + (pr.s + 1) + " · +" + XP_SERIE + " XP</button>" +
       '<div class="links"><button id="ant"' + (pr.i ? "" : ' style="visibility:hidden"') + '>← Anterior</button><button id="pular">Pular exercício →</button></div></div>' + medalhas();
     if (window.Detalhe && Detalhe.tem(e.id)) { Detalhe.criar(document.getElementById("boneca"), e.id); document.querySelector(".palco").classList.add("det"); }
@@ -375,9 +381,22 @@
     app.insertAdjacentHTML("afterbegin", '<div class="ola aba-treino"><b>Olá' + (NOME ? ", " + NOME : "") + '</b> 👋<span>Seu treino de hoje leva poucos minutos.</span></div>' +
       '<div class="ola aba-bonus"><b>Seus bônus</b><span>Toque em um bônus para abrir.</span></div>' +
       '<div class="ola aba-perfil"><b>Seu progresso</b><span>Nível, medalhas e sequência.</span></div>');
+    if (!emApp()) app.insertAdjacentHTML("beforeend", '<div class="instalar aba-perfil"><span style="font-size:30px">📲</span><div><b>Baixar o app</b><small>Coloque o Método Feminino na tela do seu celular, como um aplicativo.</small></div><button id="instalar">Adicionar</button></div>');
     app.insertAdjacentHTML("beforeend", '<button class="sair aba-perfil" id="sair">Sair da conta</button>');
+    var bi = document.getElementById("instalar"); if (bi) bi.onclick = instalar;
     document.getElementById("sair").onclick = function () { if (window.MF) MF.sair(); else location.href = "login.html"; };
     var b = app.querySelector(".secao.aba-bonus h2"); if (b) b.remove();
+  }
+  /* instalar na tela inicial */
+  var pedidoInstalar = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); pedidoInstalar = e; });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  function emApp() { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
+  function instalar() {
+    if (pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar.userChoice.finally(function () { pedidoInstalar = null; }); return; }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    alert(ios ? "No iPhone: toque no botão Compartilhar (o quadrado com a seta para cima, embaixo da tela) e depois em \"Adicionar à Tela de Início\"."
+              : "No Android: toque nos 3 pontinhos ⋮ do navegador (no canto da tela) e depois em \"Adicionar à tela inicial\" ou \"Instalar app\".");
   }
   function aba(n) {
     document.body.dataset.aba = n;

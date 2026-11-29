@@ -3,6 +3,7 @@
   var URL_SB = "https://wzsydnijxuxmcgcchjri.supabase.co";
   var CHAVE_PUB = "sb_publishable_7S-9fRdEJxfV-X5CJEOEgw_m_fQIbmt";
   var CHAVE_APP = "mf-app-gamificado";
+  if (!window.supabase) return;
   var sb = window.supabase.createClient(URL_SB, CHAVE_PUB, { auth: { persistSession: true, autoRefreshToken: true } });
 
   function puxarProgresso(uid) {

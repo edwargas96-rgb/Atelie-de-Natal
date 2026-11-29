@@ -1,3 +1,6 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Método Feminino">
+<script>try{if(!localStorage.getItem("mf-logado"))location.replace("login.html")}catch(e){}</script>
 <title>Método Feminino App</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,7 +128,7 @@
   .med.off { opacity: .4; filter: grayscale(1); }
 
   /* Descanso e comemoração */
-  .descanso { position: fixed; inset: auto 0 0 0; z-index: 8; background: var(--tinta); color: #fff8ef; padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .descanso { position: fixed; inset: auto 0 0 0; z-index: 30; background: var(--tinta); color: #fff8ef; padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .descanso-in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; }
   .anel { width: 64px; height: 64px; position: relative; }
   .anel svg { transform: rotate(-90deg); }
@@ -144,6 +147,27 @@
   .festa-card .frase { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--vinho); }
   canvas#confete { position: fixed; inset: 0; z-index: 21; pointer-events: none; width: 100%; height: 100%; }
 
+  .video-dia { margin: 0 0 14px; background: #fffaf5; border-radius: 16px; padding: 12px 14px; box-shadow: 0 4px 14px rgba(110,42,53,.08); }
+  .video-dia summary { cursor: pointer; font-weight: 600; color: var(--vinho); }
+  .video-dia video { width: 100%; margin-top: 10px; border-radius: 12px; background: #000; aspect-ratio: 9/16; max-height: 70vh; }
+  .bonus-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bonus-item img { width: 100%; border-radius: 14px; display: block; aspect-ratio: 4/5; object-fit: cover; box-shadow: 0 4px 14px rgba(110,42,53,.12); }
+  .vip { background: linear-gradient(135deg, #fbe3e6, #f3e3c8); border-radius: 18px; padding: 16px; }
+  .vip p { margin: 0 0 12px; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body:not([data-aba="treino"]) .aba-treino, body:not([data-aba="bonus"]) .aba-bonus, body:not([data-aba="perfil"]) .aba-perfil { display: none !important; }
+  body:not([data-aba="treino"]) .bolinhas { display: none; }
+  .ola { padding: 18px 2px 6px; } .ola b { font-family: var(--serif); font-size: 28px; color: var(--vinho); } .ola span { display: block; color: var(--tinta-2); font-size: 14px; }
+  .abas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: flex; background: rgba(255,250,245,.96); backdrop-filter: blur(10px); border-top: 1px solid #eadfd3; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .abas button { flex: 1; border: 0; background: none; font-size: 20px; padding: 6px 0; border-radius: 14px; color: var(--tinta-2); }
+  .abas button span { display: block; font: 600 11px var(--sans); letter-spacing: .03em; margin-top: 2px; }
+  .abas button.on { background: var(--rose-claro); color: var(--vinho); }
+  .ex-card { margin-bottom: 12px; }
+  .ex-acoes { margin-top: 12px; }
+  .instalar { display: flex; gap: 12px; align-items: center; background: #fffaf5; border-radius: 18px; padding: 14px 16px; margin-top: 16px; box-shadow: 0 4px 14px rgba(110,42,53,.08); }
+  .instalar b { display: block; color: var(--vinho); } .instalar small { color: var(--tinta-2); }
+  .instalar button { margin-left: auto; border: 0; border-radius: 999px; background: var(--vinho); color: #fff8ef; font: 700 13px var(--sans); padding: 10px 14px; white-space: nowrap; }
+  .sair { display: block; margin: 22px auto 8px; border: 0; background: none; color: var(--tinta-2); text-decoration: underline; font: 500 14px var(--sans); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 
@@ -162,10 +186,12 @@
 <div class="festa" id="festa" hidden></div>
 <canvas id="confete" hidden></canvas>
 
-<script src="personagem.js"></script>
-<script src="dados.js"></script>
-<script src="detalhe.js"></script>
-<script src="aulas.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="nuvem.js" charset="utf-8"></script>
+<script src="personagem.js" charset="utf-8"></script>
+<script src="dados.js" charset="utf-8"></script>
+<script src="detalhe.js" charset="utf-8"></script>
+<script src="aulas.js" charset="utf-8"></script>
 <script>
 (function () {
   var T = window.TREINO, EX = T.EX, F = T.F;
@@ -186,7 +212,7 @@
   var CHAVE = "mf-app-gamificado";
   var S = { feitos: {}, xp: 0, notas: {}, prog: {}, melhor: 0, medalhas: {} };
   try { var g = JSON.parse(localStorage.getItem(CHAVE) || "null"); if (g) S = Object.assign(S, g); } catch (e) {}
-  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} if (window.MF) MF.salvarNuvem(S); }
 
   function hoje() { for (var d = 1; d <= 21; d++) if (!S.feitos[d]) return d; return 21; }
   function liberado(d) { return d === 1 || !!S.feitos[d - 1]; }
@@ -229,7 +255,7 @@
   }
 
   /* ---------- Tela do dia ---------- */
-  function render() {
+  function render0() {
     bolinhas();
     var d = sel, f = T.fase(d), FF = F[f];
     var cab = '<div class="dia-cab"><div><small>Fase ' + f + " · " + FF.nome + "</small><h1>" + (T.espelho(d) ? "Dia do <em>Espelho</em>" : "Dia <em>" + d + "</em>") + '</h1></div><div class="tempo">⏱ ~' + (T.espelho(d) ? 10 : FF.min) + " min<br>" + (f === 1 ? "sem peso" : "💧 garrafinha") + "</div></div>";
@@ -254,11 +280,12 @@
     var desc = d === 20 ? 15 : FF.desc;
     app.innerHTML = painel() + cab +
       '<div class="missoes" aria-label="Exercício ' + (pr.i + 1) + " de " + lista.length + '">' + missoes + "</div>" +
-      '<div class="palco"><div id="boneca"></div><span class="tag">Exercício ' + (pr.i + 1) + " de " + lista.length + '</span><span class="xp-voa" id="xp-voa">+' + XP_SERIE + " XP</span></div>" +
       '<div class="ex-card"><h2>' + ex.nome + '</h2><div class="ex-meta"><span class="chip">' + e.reps + ' reps</span><span class="chip neutro">' + (T.CIRC_DIA[d] ? "3 rodadas" : tot + " séries") + '</span><span class="chip neutro">' + desc + "s descanso</span></div>" +
       '<div class="series"><span>' + (T.CIRC_DIA[d] ? "Rodadas" : "Séries") + "</span>" + bolS + "</div>" +
       "<p>" + ex.como + "</p>" +
-      "<details><summary>Versão leve e dica</summary><p style=\"margin-top:6px\"><b>Leve:</b> " + ex.leve + '</p><p style="margin-top:4px"><b>Dica:</b> ' + ex.dica + "</p></details>" +
+      "<details><summary>Versão leve e dica</summary><p style=\"margin-top:6px\"><b>Leve:</b> " + ex.leve + '</p><p style="margin-top:4px"><b>Dica:</b> ' + ex.dica + "</p></details></div>" +
+      '<div class="palco"><div id="boneca"></div><span class="tag">Exercício ' + (pr.i + 1) + " de " + lista.length + '</span><span class="xp-voa" id="xp-voa">+' + XP_SERIE + " XP</span></div>" +
+      '<div class="ex-acoes">' +
       '<button class="btn ouro" id="serie-ok">✓ Fiz a ' + (T.CIRC_DIA[d] ? "rodada " : "série ") + (pr.s + 1) + " · +" + XP_SERIE + " XP</button>" +
       '<div class="links"><button id="ant"' + (pr.i ? "" : ' style="visibility:hidden"') + '>← Anterior</button><button id="pular">Pular exercício →</button></div></div>' + medalhas();
     if (window.Detalhe && Detalhe.tem(e.id)) { Detalhe.criar(document.getElementById("boneca"), e.id); document.querySelector(".palco").classList.add("det"); }
@@ -321,6 +348,65 @@
     festa.hidden = false; confete();
     document.getElementById("festa-ok").onclick = function () { festa.hidden = true; if (d < 21) sel = d + 1; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
   }
+
+
+  /* vídeo do treino do dia, bônus e grupo VIP (entram em todas as telas do dia) */
+  var BONUS = [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Bastidores do Desfile"], ["3-playlist", "Playlist de Passarela"], ["4-pele-firme", "Checklist da Pele Firme"]];
+  function render() {
+    render0();
+    var cab = app.querySelector(".dia-cab");
+    if (cab && liberado(sel)) {
+      var v = document.createElement("details"); v.className = "video-dia";
+      v.innerHTML = "<summary>▶ Ver o treino do dia inteiro em vídeo</summary>" +
+        '<video src="treinos/dia-' + String(sel).padStart(2, "0") + '.mp4" controls playsinline preload="none"></video>';
+      cab.after(v);
+    }
+    app.insertAdjacentHTML("beforeend", '<div class="secao"><h2>Seus bônus</h2><div class="bonus-grade">' + BONUS.map(function (b) {
+      return '<a class="bonus-item" href="bonus.html?b=' + b[0] + '"><img src="../assets/bonus/bonus-' + b[0] + '.webp" alt="' + b[1] + '" loading="lazy"></a>';
+    }).join("") + "</div></div>" +
+      '<div class="secao vip"><h2>👑 Grupo VIP</h2><p>Acompanhamento no grupo, desafios extras todo mês e receitas novas. <b>R$ 14,90/mês</b>, cancele quando quiser.</p>' +
+      '<a class="btn" style="text-decoration:none;text-align:center" href="' + (window.VIP_LINK || "#") + '">Quero entrar no VIP</a></div>');
+    organiza();
+  }
+  /* abas: Treino · Bônus · Perfil */
+  var NOME = ""; try { NOME = localStorage.getItem("mf-nome") || ""; } catch (e) {}
+  function organiza() {
+    var kids = Array.prototype.slice.call(app.children);
+    kids.forEach(function (el) {
+      var h = el.querySelector && el.querySelector("h2"), t = h ? h.textContent : "";
+      if (el.classList.contains("painel") || /medalhas/i.test(t) || el.classList.contains("vip")) el.classList.add("aba-perfil");
+      else if (/bônus/i.test(t)) el.classList.add("aba-bonus");
+      else el.classList.add("aba-treino");
+    });
+    app.insertAdjacentHTML("afterbegin", '<div class="ola aba-treino"><b>Olá' + (NOME ? ", " + NOME : "") + '</b> 👋<span>Seu treino de hoje leva poucos minutos.</span></div>' +
+      '<div class="ola aba-bonus"><b>Seus bônus</b><span>Toque em um bônus para abrir.</span></div>' +
+      '<div class="ola aba-perfil"><b>Seu progresso</b><span>Nível, medalhas e sequência.</span></div>');
+    if (!emApp()) app.insertAdjacentHTML("beforeend", '<div class="instalar aba-perfil"><span style="font-size:30px">📲</span><div><b>Baixar o app</b><small>Coloque o Método Feminino na tela do seu celular, como um aplicativo.</small></div><button id="instalar">Adicionar</button></div>');
+    app.insertAdjacentHTML("beforeend", '<button class="sair aba-perfil" id="sair">Sair da conta</button>');
+    var bi = document.getElementById("instalar"); if (bi) bi.onclick = instalar;
+    document.getElementById("sair").onclick = function () { if (window.MF) MF.sair(); else location.href = "login.html"; };
+    var b = app.querySelector(".secao.aba-bonus h2"); if (b) b.remove();
+  }
+  /* instalar na tela inicial */
+  var pedidoInstalar = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); pedidoInstalar = e; });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  function emApp() { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
+  function instalar() {
+    if (pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar.userChoice.finally(function () { pedidoInstalar = null; }); return; }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    alert(ios ? "No iPhone: toque no botão Compartilhar (o quadrado com a seta para cima, embaixo da tela) e depois em \"Adicionar à Tela de Início\"."
+              : "No Android: toque nos 3 pontinhos ⋮ do navegador (no canto da tela) e depois em \"Adicionar à tela inicial\" ou \"Instalar app\".");
+  }
+  function aba(n) {
+    document.body.dataset.aba = n;
+    document.querySelectorAll(".abas button").forEach(function (x) { x.classList.toggle("on", x.dataset.aba === n); });
+    window.scrollTo(0, 0);
+  }
+  document.body.insertAdjacentHTML("beforeend", '<nav class="abas"><button data-aba="treino">🏋️‍♀️<span>Treino</span></button><button data-aba="bonus">🎁<span>Bônus</span></button><button data-aba="perfil">👑<span>Perfil</span></button></nav>');
+  document.querySelector(".abas").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) aba(b.dataset.aba); });
+  aba("treino");
+  if (window.MF) MF.conferir();
 
   function confete() {
     var cv = document.getElementById("confete"); cv.hidden = false;
