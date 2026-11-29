@@ -350,6 +350,7 @@
     var $ = function (s) { return el.querySelector(s); };
     var cont = $(".aula-cont"), xErro = $(".aula-x"), leg = $(".aula-leg"), ln = $(".ln"), l1 = $(".l1"), l2 = $(".l2"), dots = el.querySelectorAll(".aula-dots i");
     var tv = 0, pausado = false, passoAnt = -1, nAnt = -1, tAnt = performance.now(), espelho = false;
+    el.__pular = function () { for (var k = 0, s2 = 0; k < P.length && !P[k].acao; k++) s2 += P[k].d; tv = s2; };
     function inicio(i) { var s = 0; for (var k = 0; k < i; k++) s += P[k].d; return s; }
     function qual(t) { var s = 0; for (var i = 0; i < P.length; i++) { if (t < s + P[i].d) return { i: i, x: t - s, k: (t - s) / P[i].d }; s += P[i].d; } return { i: 0, x: 0, k: 0 }; }
 

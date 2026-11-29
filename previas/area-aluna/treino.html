@@ -33,23 +33,26 @@
   .tela .lista div { background: #fffaf5; border: .15vh solid #e8dacb; border-radius: 1.4vh; padding: 1.1vh 3vw; font: 600 1.9vh Inter, Arial, sans-serif; display: flex; justify-content: space-between; gap: 2vw; }
   .tela .lista div span { color: #6e2a35; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .frase { font: italic 600 3.6vh/1.25 Georgia, serif !important; color: #6e2a35 !important; }
+#aula-box{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center}#aula-box svg{transform:none}#aula-box .det-ctrl{display:none!important}#aula-box .aula-palco{height:100%}
 </style>
 </head>
 <body>
 <div class="q">
   <div class="marca">MÉTODO FEMININO</div>
   <div class="topo"><span class="chip fase" id="chip-fase"></span><span class="chip" id="chip-dia"></span><span class="chip" id="chip-peso"></span></div>
-  <div class="palco"><div id="boneca-box"></div><span class="contador" id="contador"></span><span class="barra-ex" id="barra"></span></div>
+  <div class="palco"><div id="boneca-box"></div><div id="aula-box" hidden></div><span class="contador" id="contador"></span><span class="barra-ex" id="barra"></span></div>
   <div class="card"><h2 id="ex-nome"></h2><div class="metricas" id="ex-met"></div><p class="dica" id="ex-dica"></p></div>
   <div class="tela" id="abertura"></div>
   <div class="tela sai" id="fim"></div>
 </div>
 <script src="personagem.js"></script>
+<script src="aulas.js"></script>
 <script src="dados.js"></script>
 <script>
   var T = window.TREINO, u = new URLSearchParams(location.search), d = +(u.get("dia") || 1);
   var f = T.fase(d), F = T.F[f], POR_EX = 6500, ABRE = 3500, FECHA = 3500;
-  var p = Personagem.criar(document.getElementById("boneca-box"));
+  var box = document.getElementById("boneca-box"), aula = document.getElementById("aula-box");
+  var p = Personagem.criar(box);
   var $ = function (id) { return document.getElementById(id); };
   $("chip-fase").textContent = "Fase " + f + " · " + F.nome;
   $("chip-dia").textContent = "Dia " + d;
@@ -67,7 +70,7 @@
     passos = T.listaDoDia(d).map(function (e) {
       var ex = T.EX[e.id];
       var met = T.CIRC_DIA[d] ? [["Rodadas", "3"], ["Reps", e.reps], ["Pausa", (d === 20 ? 15 : F.desc) + "s"]] : [["Séries", e.series.split(" ")[0]], ["Reps", e.reps], ["Descanso", F.desc + "s"]];
-      return { nome: ex.nome, pose: ex.pose, garrafa: ex.garrafa && !e.semGarrafa, met: met, dica: "Dica: " + ex.dica };
+      return { id: e.id, nome: ex.nome, pose: ex.pose, garrafa: ex.garrafa && !e.semGarrafa, met: met, dica: "Dica: " + ex.dica };
     });
   }
 
@@ -81,6 +84,9 @@
 
   function mostra(i) {
     var s = passos[i];
+    if (s.id && window.Aulas && Aulas.tem(s.id)) {
+      box.hidden = true; aula.hidden = false; Aulas.criar(aula, s.id); if (aula.__pular) aula.__pular();
+    } else { box.hidden = false; aula.hidden = true; }
     p.pose(s.pose, { garrafa: !!s.garrafa });
     p.expressao(s.expr || (i % 2 ? "esforco" : "feliz"));
     p.destacar(s.pose !== "acenar" && s.pose !== "comemorar");
@@ -96,7 +102,7 @@
     mostra(0);
     setTimeout(function () { $("abertura").classList.add("sai"); }, ABRE);
     passos.forEach(function (s, i) { if (i) setTimeout(function () { mostra(i); }, ABRE + i * POR_EX); });
-    setTimeout(function () { $("fim").classList.remove("sai"); p.pose("comemorar"); }, ABRE + passos.length * POR_EX);
+    setTimeout(function () { $("fim").classList.remove("sai"); box.hidden = false; aula.hidden = true; p.pose("comemorar"); }, ABRE + passos.length * POR_EX);
   }
   window.DURACAO = ABRE + passos.length * POR_EX + FECHA;
   setTimeout(rodar, 300);
