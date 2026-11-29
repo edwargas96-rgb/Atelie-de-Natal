@@ -297,7 +297,7 @@
       ".aula-palco>.aula-svg,.aula-palco>.aula-frente{position:absolute;inset:0;width:100%;height:100%}" +
       ".aula-frente{display:grid;place-items:center}.aula-frente svg{height:112%;width:auto;max-width:none;transform:translateY(4%)}" +
       ".aula-frente.deitada{background:#EBE1D2}.aula-frente.deitada::before{content:'';position:absolute;inset:14% 6%;border-radius:22px;background:#f3c9cf}" +
-      ".aula-frente.deitada svg{position:relative;height:auto;width:118%;transform:rotate(-90deg)}" +
+      ".aula-frente.deitada svg{position:relative;height:auto;width:64%;transform:rotate(-90deg)}" +
       ".aula-frente.espelho svg{transform:translateY(4%) scaleX(-1)}.aula-frente.deitada.espelho svg{transform:rotate(-90deg) scaleY(-1)}" +
       ".aula-cont{position:absolute;right:10px;top:10px;background:#2a1d1f;color:#fff8ef;border-radius:999px;padding:7px 13px;font:800 14px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}" +
       ".aula-x{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#c43b3b;color:#fff;font:800 26px Inter,Arial,sans-serif;display:grid;place-items:center;box-shadow:0 6px 16px rgba(196,59,59,.35)}" +

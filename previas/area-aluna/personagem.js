@@ -21,10 +21,10 @@
 
   // Pivôs e comprimentos derivados do JSON
   var BR = { // braço direito da personagem (lado esquerdo de quem olha)
-    ombro: [427, 446], u: 128, f: 112, base: { u: 122.3, f: 2.1, m: 0 }
+    ombro: [427, 446], u: 184, f: 172, base: { u: 101, f: 2.1, m: 0 }
   };
   var BL = { // braço esquerdo da personagem (lado direito de quem olha)
-    ombro: [592, 446], u: 128, f: 112, base: { u: 56.3, f: 1.0, m: 0 }
+    ombro: [592, 446], u: 184, f: 172, base: { u: 79, f: 1.0, m: 0 }
   };
 
   function capsula(L, w1, w2) {
@@ -64,12 +64,12 @@
   }
   function braco(id, B, espelho) {
     var fl = espelho ? 1 : -1;
-    return '<g id="' + id + '"><g class="seg-u">' + peca("braco", B.u, 1.75, fl) +
-      '<ellipse class="triceps" cx="' + (B.u * .55) + '" cy="0" rx="' + (B.u * .42) + '" ry="34" fill="url(#gBrilho)" opacity="0" style="mix-blend-mode:multiply"/>' +
-      '<g class="seg-f" transform="translate(' + B.u + ',0)">' + peca("antebraco", B.f, 1.6, fl) +
+    return '<g id="' + id + '"><g class="seg-u">' + peca("braco", B.u, 1.9, fl) +
+      '<ellipse class="triceps" cx="' + (B.u * .55) + '" cy="0" rx="' + (B.u * .42) + '" ry="20" fill="url(#gBrilho)" opacity="0" style="mix-blend-mode:multiply"/>' +
+      '<g class="seg-f" transform="translate(' + B.u + ',0)">' + peca("antebraco", B.f, 1.9, fl) +
       '<g class="seg-m" transform="translate(' + B.f + ',0)">' +
       '<g class="garrafa" opacity="0" transform="translate(48,0) rotate(90)"><rect x="-24" y="-80" width="48" height="120" rx="16" fill="#d9eff6" stroke="#8cbccd" stroke-width="4"/><rect x="-24" y="-26" width="48" height="30" fill="#e59aa6"/><rect x="-14" y="-104" width="28" height="24" rx="6" fill="#7a2e3b"/></g>' +
-      peca("mao", 0, 1.6, fl) + '</g></g></g></g>';
+      peca("mao", 0, 1.9, fl) + '</g></g></g></g>';
   }
   function corpo() {
     return '<g>' + '<g transform="translate(440,880)">' + peca("coxa", 300, 2.2, 1, 1) + '<g transform="translate(0,300)"><g transform="translate(0,206)">' + peca("tenis", 0, 2.2, 1, 1) + "</g>" + peca("canela", 206, 2.2, 1, 1) + "</g></g>" +'<g transform="translate(580,880)">' + peca("coxa", 300, 2.2, -1, 1) + '<g transform="translate(0,300)"><g transform="translate(0,206)">' + peca("tenis", 0, 2.2, -1, 1) + "</g>" + peca("canela", 206, 2.2, -1, 1) + "</g></g>" + "</g>" +
@@ -100,7 +100,7 @@
   var POSES = {
     repouso: function (t) {
       var r = Math.sin(t * 1.6) * 1.5;
-      return { r: [122.3 + r, 2.1, 0], l: [56.3 - r, 1, 0] };
+      return { r: [101 + r, 2.1, 0], l: [79 - r, 1, 0] };
     },
     acenar: function (t) {
       var o = Math.sin(t * 9);
@@ -208,7 +208,7 @@
   function criar(alvo, opcoes) {
     opcoes = opcoes || {};
     var svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "-40 -300 1104 1840");
+    svg.setAttribute("viewBox", "-40 40 1104 1560");
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", "Personagem do Método Feminino");
     svg.innerHTML = defs() + (opcoes.cenario === false ? "" : cenario()) + '<g id="boneca">' + corpo() + braco("braco-d", BR, false) + braco("braco-e", BL, true) + cabeca() + "</g>";
@@ -228,7 +228,7 @@
     }
     var olhos = [q("#olho-d"), q("#olho-e")], olhoFechado = q("#olho-e-fechado");
 
-    var atual = { r: [122.3, 2.1, 0], l: [56.3, 1, 0] };
+    var atual = { r: [101, 2.1, 0], l: [79, 1, 0] };
     var estado = { pose: "repouso", expr: "feliz", destaque: false, t0: performance.now(), piscaEm: 1500 };
 
     var sobe = 0;
@@ -273,7 +273,7 @@
 
       // brilho do tríceps
       var br = estado.destaque ? .75 + .25 * Math.sin(agora / 260) : 0;
-      D.tri.setAttribute("opacity", br); E.tri.setAttribute("opacity", br);
+      D.tri.setAttribute("opacity", br * .45); E.tri.setAttribute("opacity", br * .45);
       if (rabo) rabo.setAttribute("transform", "rotate(" + (Math.sin(agora / 420) * 14) + " 985 885)");
       requestAnimationFrame(quadro);
     }
