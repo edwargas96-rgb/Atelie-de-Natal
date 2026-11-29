@@ -36,55 +36,58 @@
   }
   function mao() {
     var dedos = "";
-    [[-9, 34, 6.2], [-3, 38, 6.4], [3, 37, 6.2], [9, 32, 5.6]].forEach(function (d) {
-      dedos += '<path d="M' + (d[0] - d[2] / 2) + ",14 L" + (d[0] - d[2] / 2) + "," + d[1] + " A" + d[2] / 2 + "," + d[2] / 2 + " 0 0 0 " + (d[0] + d[2] / 2) + "," + d[1] + " L" + (d[0] + d[2] / 2) + ',14 Z" fill="' + C.pele + '"/>' +
-        '<ellipse cx="' + (d[0] - 1.2) + '" cy="' + (d[1] - 1) + '" rx="1.8" ry="2.6" fill="' + C.unha + '" opacity=".9"/>';
+    [[-6, 36, 3.8], [-2, 40, 4], [2, 39, 3.8], [6, 34, 3.4]].forEach(function (d) {
+      dedos += '<path d="M' + (d[0] - d[2] / 2) + ",16 L" + (d[0] - d[2] / 2) + "," + d[1] + " A" + d[2] / 2 + "," + d[2] / 2 + " 0 0 0 " + (d[0] + d[2] / 2) + "," + d[1] + " L" + (d[0] + d[2] / 2) + ',16 Z" fill="' + C.pele + '"/>' +
+        '<ellipse cx="' + (d[0] - .6) + '" cy="' + (d[1] - .6) + '" rx="1.2" ry="1.8" fill="' + C.unha + '"/>';
     });
-    return '<path d="M-13,-2 C-15,6 -14,16 -12,22 L12,22 C14,14 14,4 11,-2 Z" fill="url(#aPeleV)"/>' + dedos +
-      '<path d="M10,2 C20,6 22,16 18,24 C16,28 12,26 12,22 C13,16 12,10 8,8 Z" fill="' + C.peleSombra + '"/>' +
-      '<g class="gar" opacity="0"><rect x="-36" y="8" width="72" height="22" rx="10" fill="#cfe6ef" stroke="#9cc3d3" stroke-width="2.5"/><rect x="36" y="12" width="10" height="14" rx="3" fill="#E59AA6"/></g>';
+    return '<path d="M-8,-2 C-9,6 -8.5,14 -7.5,20 L7.5,20 C8.5,13 8.5,5 7,-2 Z" fill="url(#aPeleV)"/>' + dedos +
+      '<path d="M6,2 C13,6 14,14 11,20 C9,23 7,21 7,18 C8,13 7,9 5,7 Z" fill="' + C.peleSombra + '"/>' +
+      '<g class="gar" opacity="0"><rect x="-26" y="10" width="52" height="16" rx="8" fill="#cfe6ef" stroke="#9cc3d3" stroke-width="2"/><rect x="26" y="13" width="8" height="10" rx="2.5" fill="#E59AA6"/></g>';
   }
   function braco(cls) {
     return '<g class="' + cls + '"><g class="seg-u">' +
-      '<path d="M-22,-6 C-26,22 -24,58 -19,86 C-17,100 -15,110 -14,116 L14,116 C15,104 17,86 19,62 C21,36 22,12 20,-6 C14,-22 -16,-22 -22,-6 Z" fill="url(#aPeleV)"/>' +
-      '<path class="tri-forma" d="M-21,18 C-27,40 -26,70 -18,96 C-12,80 -11,46 -14,22 Z" fill="' + C.peleSombra + '" opacity=".55"/>' +
-      '<path class="tri" d="M-21,18 C-27,40 -26,70 -18,96 C-12,80 -11,46 -14,22 Z" fill="url(#aBrilho)" opacity="0"/>' +
-      '<path d="M16,14 C20,34 19,58 15,80" stroke="' + C.peleLuz + '" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>' +
+      // braço fino: deltoide suave em cima, curva do tríceps atrás, afina até o cotovelo
+      '<path d="M-14,-4 C-18,16 -17,50 -12,84 C-10,98 -9,106 -8,112 L8,112 C9,100 11,84 12,64 C14,40 14,16 12,-4 C7,-13 -9,-13 -14,-4 Z" fill="url(#aPeleV)"/>' +
+      '<path class="tri-forma" d="M-14,14 C-18,34 -17,62 -11,92 C-8.5,74 -8.5,44 -10.5,18 Z" fill="' + C.peleSombra + '" opacity=".5"/>' +
+      '<path class="tri" d="M-14,14 C-18,34 -17,62 -11,92 C-8.5,74 -8.5,44 -10.5,18 Z" fill="url(#aBrilho)" opacity="0"/>' +
+      '<path d="M9,12 C12,32 11,58 8,80" stroke="' + C.peleLuz + '" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>' +
       '<g class="seg-f" transform="translate(0,112)">' +
-        '<ellipse rx="15" ry="13" fill="' + C.pele + '"/>' +
-        '<path d="M-15,-2 C-16,30 -14,64 -11,92 L11,92 C14,64 16,30 15,-2 Z" fill="url(#aPeleV)"/>' +
-        '<path d="M10,6 Q4,10 10,16" stroke="' + C.peleFunda + '" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>' +
+        '<ellipse rx="8.5" ry="8" fill="' + C.pele + '"/>' +
+        '<path d="M-9,-2 C-10.5,24 -8.5,56 -5.5,92 L5.5,92 C8,56 10.5,24 9,-2 Z" fill="url(#aPeleV)"/>' +
+        '<path d="M5,4 Q2,7 5,11" stroke="' + C.peleFunda + '" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".6"/>' +
         '<g class="seg-m" transform="translate(0,92)">' + mao() + "</g>" +
       "</g></g></g>";
   }
   function perna(cls) {
     return '<g class="' + cls + '"><g class="coxa">' +
-      '<path d="' + capsula(0, COXA, 58, 42) + '" fill="url(#aLeg)"/>' +
+      '<path d="M-21,0 C-24,46 -18,108 -11,148 L11,148 C16,108 22,46 20,0 Z" fill="url(#aLeg)"/>' +
       '<g class="joelho" transform="translate(0,' + COXA + ')">' +
-        '<ellipse rx="21" ry="20" fill="' + C.legging + '"/>' +
-        '<path d="' + capsula(0, 132, 42, 30) + '" fill="url(#aLeg)"/>' +
-        '<rect x="-12" y="126" width="24" height="16" fill="' + C.peleSombra + '"/>' +
-        '<g transform="translate(0,140)"><path d="M-18,-4 Q-20,16 -8,20 L46,20 Q54,10 42,0 Q20,-10 -18,-4 Z" fill="' + C.tenis + '"/><rect x="-18" y="16" width="70" height="7" rx="3.5" fill="' + C.sola + '"/></g>' +
+        '<ellipse rx="11.5" ry="11" fill="' + C.legging + '"/>' +
+        '<path d="M-11.5,0 C-15,36 -12,88 -5.5,128 L5.5,128 C8,96 12.5,44 11.5,0 Z" fill="url(#aLeg)"/>' +
+        '<rect x="-5" y="124" width="10" height="16" rx="3" fill="' + C.peleSombra + '"/>' +
+        '<g transform="translate(0,140)"><path d="M-9,-3 Q-11,11 -4,14 L38,14 Q44,7 35,0 Q18,-6 -9,-3 Z" fill="' + C.tenis + '"/><rect x="-10" y="11" width="52" height="5" rx="2.5" fill="' + C.sola + '"/></g>' +
       "</g></g></g>";
   }
-  // tronco e cabeça nas coordenadas do desenho original (quadril em 206,292; ombro em 206,162)
+  // tronco e cabeça nas coordenadas do desenho base (quadril em 206,292; ombro em 206,162)
   function tronco() {
-    return '<path d="M168,148 Q205,134 238,150 Q266,178 260,216 Q254,248 258,292 L154,292 Q150,240 158,200 Q163,166 168,148 Z" fill="url(#aTop)"/>' +
-      '<path d="M238,150 Q266,178 260,216" fill="none" stroke="' + C.topSombra + '" stroke-width="3" opacity=".55"/>' +
-      '<path d="M172,214 Q200,226 248,218 M168,252 Q206,262 252,256" stroke="' + C.topSombra + '" stroke-width="2" fill="none" opacity=".35"/>' +
-      '<path d="M214,140 Q236,140 244,156 Q232,168 216,160 Z" fill="url(#aPele)"/>' +
-      '<path d="M204,120 L204,150 Q216,158 230,150 L228,120 Z" fill="' + C.peleSombra + '"/>' +
+    return '<path d="M180,150 Q206,139 230,150 Q250,170 246,204 Q238,240 244,292 L168,292 Q162,246 168,206 Q170,172 180,150 Z" fill="url(#aTop)"/>' +
+      '<path d="M230,150 Q250,170 246,204" fill="none" stroke="' + C.topSombra + '" stroke-width="2.5" opacity=".55"/>' +
+      '<path d="M172,226 Q206,236 240,228" stroke="' + C.topSombra + '" stroke-width="1.6" fill="none" opacity=".35"/>' +
+      '<path d="M214,143 Q230,143 237,156 Q228,165 216,160 Z" fill="url(#aPele)"/>' +
+      '<path d="M208,112 L207,150 Q215,156 225,150 L223,112 Z" fill="' + C.peleSombra + '"/>' +
       '<g class="cabeca">' +
-        '<circle cx="166" cy="76" r="25" fill="' + C.cabelo + '"/><path d="M150,70 Q164,58 182,66 M152,84 Q166,94 184,84" stroke="' + C.cabeloLuz + '" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>' +
-        '<ellipse cx="214" cy="88" rx="40" ry="46" fill="url(#aPele)"/>' +
-        '<path d="M250,80 Q264,96 251,106 Q248,100 250,80 Z" fill="' + C.pele + '"/>' +
-        '<path d="M176,86 C168,42 214,26 246,46 C258,54 260,66 255,72 C238,58 212,56 194,74 C188,82 184,92 176,86 Z" fill="' + C.cabelo + '"/>' +
-        '<path d="M200,44 C222,36 240,42 250,54" stroke="' + C.cabeloLuz + '" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>' +
-        '<ellipse cx="200" cy="94" rx="8" ry="11" fill="' + C.peleSombra + '"/><circle cx="201" cy="108" r="2.6" fill="' + C.ouro + '"/>' +
-        '<g class="olho"><ellipse cx="234" cy="84" rx="4.6" ry="5.8" fill="' + C.olho + '"/><circle cx="235.6" cy="82" r="1.4" fill="#fff" opacity=".85"/></g>' +
-        '<path class="sobr" d="M225,71 Q236,66 247,71" stroke="' + C.cabelo + '" stroke-width="3.6" fill="none" stroke-linecap="round"/>' +
-        '<path class="boca" d="M238,113 Q245,118 251,112" stroke="' + C.boca + '" stroke-width="3.6" fill="none" stroke-linecap="round"/>' +
-        '<ellipse class="boch" cx="236" cy="102" rx="9" ry="5.5" fill="#EE8F84" opacity=".35"/>' +
+        '<path d="M190,100 C184,112 192,124 206,120 L204,98 Z" fill="' + C.cabelo + '"/>' +
+        '<circle cx="183" cy="68" r="15" fill="' + C.cabelo + '"/><path d="M172,64 Q183,56 194,62" stroke="' + C.cabeloLuz + '" stroke-width="2.2" fill="none" opacity=".7" stroke-linecap="round"/>' +
+        '<ellipse cx="216" cy="86" rx="28" ry="33" fill="url(#aPele)"/>' +
+        '<path d="M240,74 Q251,90 243,98 Q241,92 240,74 Z" fill="' + C.pele + '"/>' +
+        '<path d="M188,92 C182,58 210,44 236,52 C246,56 250,64 248,70 C232,62 214,64 202,78 C198,86 196,94 188,92 Z" fill="' + C.cabelo + '"/>' +
+        '<path d="M204,52 C220,47 234,50 242,58" stroke="' + C.cabeloLuz + '" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/>' +
+        '<ellipse cx="205" cy="90" rx="5" ry="7" fill="' + C.peleSombra + '"/><circle cx="205.5" cy="100" r="1.8" fill="' + C.ouro + '"/>' +
+        '<g class="olho"><ellipse cx="235" cy="84" rx="2.6" ry="3.3" fill="' + C.olho + '"/></g>' +
+        '<path d="M231,80.5 Q235.5,78.5 240,81" stroke="' + C.olho + '" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+        '<path class="sobr" d="M230,74 Q237,71 244,74" stroke="' + C.cabelo + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+        '<path class="boca" d="M240,106 Q245,109 249,104" stroke="' + C.boca + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+        '<ellipse class="boch" cx="234" cy="97" rx="6" ry="3.6" fill="#EE8F84" opacity=".35"/>' +
       "</g>";
   }
   function defs() {
@@ -131,14 +134,14 @@
         (ex.props || []).map(function (p) { return PROPS[p[0]](p[1]); }).join("") +
         '<g class="fig">' +
           '<g class="pF" style="filter:brightness(.78)">' + perna("pernaF") + "</g>" +
-          '<path d="M-58,42 Q-58,8 -46,-4 L48,-4 Q64,12 62,42 Q60,60 0,62 Q-58,60 -58,42 Z" fill="url(#aLeg)"/>' +
+          '<path d="M-42,40 Q-44,8 -36,-4 L38,-4 Q50,12 46,40 Q44,56 0,58 Q-42,56 -42,40 Z" fill="url(#aLeg)"/>' +
           '<g class="pN">' + perna("pernaN") + "</g>" +
           '<g class="tronco"><g transform="translate(-206,-292)">' +
             '<g transform="translate(186,158)" style="filter:brightness(.8) saturate(.92)">' + braco("bF") + "</g>" +
             tronco() +
             '<g transform="translate(206,162)" class="bN-wrap">' + braco("bN") + "</g>" +
-            '<ellipse cx="206" cy="166" rx="25" ry="21" fill="url(#aPele)"/>' +
-            '<path d="M192,150 Q206,140 222,146" stroke="' + C.topSombra + '" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+            '<ellipse cx="206" cy="164" rx="15" ry="13" fill="url(#aPele)"/>' +
+            '<path d="M197,151 Q207,144 218,148" stroke="' + C.topSombra + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
           "</g></g>" +
         "</g></g>" +
         // trilha do movimento: caminho da parte que se mexe, com início e fim marcados
@@ -166,6 +169,18 @@
   function mixB(b1, b2, k) { return { a: mix(b1.a, b2.a, k), f: mix(b1.f, b2.f, k), h: mix(b1.h || 0, b2.h || 0, k) }; }
 
   var AULAS = {
+    pulsinho: {
+      nome: "Pulsinhos pra trás", vista: "perfil", cam: [44, 4, .62], zoom: "auto", reps: 15,
+      trilha: { parte: "mao", per: .67, rotulos: ["INÍCIO", "PULSA ATÉ AQUI"], lados: [1, 1], alturas: [-36, 10] },
+      passos: [
+        { d: 3, t1: "Em pé, os dois braços esticados", t2: "Do lado do corpo, ombros relaxados.", p: function () { return base(); } },
+        { d: 3, t1: "Vire as duas palmas pra trás", t2: "Os dedos apontam pro chão.", p: function (x, k) { return base({ bN: { a: 0, f: 0, h: -12 * Math.sin(Math.min(1, k * 1.5) * Math.PI) } }); } },
+        { d: 3, t1: "Leve os dois braços um pouco pra trás", t2: "Esticados, até sentir atrás do braço apertar.", p: function (x, k) { return base({ incl: -2 * suave(k), bN: { a: 18 * suave(k / .8), f: 0, h: 0 } }); } },
+        { d: 10, acao: true, per: .67, t1: "Pulsinhos curtos com os dois juntos", t2: "Vai e volta 2 a 3 cm. Conte 15.", p: function (x) { var o = onda(x, .67); return base({ incl: -2, bN: { a: 18 + 9 * o, f: 0, h: 0 }, esf: o }); } },
+        { d: 3, erro: "cotovelo", t1: "Cuidado: não dobre o cotovelo", t2: "E não incline o corpo pra frente.", p: function () { return base({ incl: 8, bN: { a: 18, f: -35, h: 0 } }); } },
+        { d: 3, t1: "Volte os dois devagar e solte o ar", t2: "Isso é 1 série. Descanse e repita.", p: function (x, k) { return base({ bN: { a: 18 * (1 - suave(k / .8)), f: 0, h: 0 } }); } }
+      ]
+    },
     tchauinv: {
       nome: "Tchauzinho invertido", vista: "perfil", cam: [44, 4, .62], props: [["quadro"]], reps: 15,
       passos: [
@@ -448,8 +463,8 @@
         var ciclo = (agora % 3600) / 3600, pisca = ciclo > .96 ? Math.sin((ciclo - .96) / .04 * Math.PI) : 0;
         rig.olho.setAttribute("transform", "translate(0," + (84 * pisca * .85).toFixed(2) + ") scale(1," + (1 - pisca * .85).toFixed(3) + ")");
         var e = p.esf;
-        rig.boca.setAttribute("d", "M" + (238 + e * 3) + ",113 Q245," + (118 - e * 6).toFixed(1) + " " + (251 - e * 2) + "," + (112 + e).toFixed(1));
-        rig.sobr.setAttribute("d", "M225," + (71 - e * 1.5).toFixed(1) + " Q236," + (66 + e * 2).toFixed(1) + " 247," + (71 + e * 1.5).toFixed(1));
+        rig.boca.setAttribute("d", "M" + (240 + e * 2) + ",106 Q245," + (109 - e * 4).toFixed(1) + " " + (249 - e) + "," + (104 + e).toFixed(1));
+        rig.sobr.setAttribute("d", "M230," + (74 - e).toFixed(1) + " Q237," + (71 + e * 1.5).toFixed(1) + " 244," + (74 + e).toFixed(1));
         rig.boch.setAttribute("opacity", (.3 + .25 * e).toFixed(2));
         // X de erro e rótulo do tríceps
         if (ps.erro) { var pe = pontoMundo(p, ps.erro); var ee = 1 / (ex.zoom || ex.cam)[2]; rig.erro.setAttribute("transform", "translate(" + (pe[0] - 46 * ee).toFixed(1) + "," + (pe[1] - 6 * ee).toFixed(1) + ") scale(" + ee.toFixed(2) + ")"); rig.erro.setAttribute("opacity", (.6 + .4 * Math.abs(Math.sin(agora / 300))).toFixed(2)); }

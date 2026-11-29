@@ -58,14 +58,14 @@
     var s = espelho ? -1 : 1; // polegar sempre para "frente"
     return '<g id="' + id + '" filter="url(#massinha)">' +
       '<g class="seg-u">' +
-        '<path d="' + capsula(B.u, 100, 80) + '" fill="url(#gPele)"/>' +
+        '<path d="' + capsula(B.u, 70, 54) + '" fill="url(#gPele)"/>' +
         '<ellipse class="triceps" cx="' + (B.u * .55) + '" cy="0" rx="' + (B.u * .42) + '" ry="42" fill="url(#gBrilho)" opacity="0" style="mix-blend-mode:multiply"/>' +
         '<g class="seg-f" transform="translate(' + B.u + ',0)">' +
-          '<circle r="40" fill="' + C.pele + '"/>' +
-          '<path d="' + capsula(B.f, 78, 60) + '" fill="url(#gPele)"/>' +
+          '<circle r="27" fill="' + C.pele + '"/>' +
+          '<path d="' + capsula(B.f, 52, 38) + '" fill="url(#gPele)"/>' +
           '<path d="M-6,-30 Q4,0 -6,30" fill="none" stroke="' + C.peleSombra + '" stroke-width="5" stroke-linecap="round" opacity=".55"/>' +
           '<g class="seg-m" transform="translate(' + B.f + ',0)">' +
-            '<ellipse cx="50" cy="0" rx="60" ry="44" fill="url(#gPele)"/>' +
+            '<ellipse cx="42" cy="0" rx="44" ry="30" fill="url(#gPele)"/>' +
             '<ellipse cx="34" cy="' + (-40 * s) + '" rx="30" ry="15" transform="rotate(' + (-25 * s) + ' 34 ' + (-40 * s) + ')" fill="' + C.pele + '"/>' +
             '<path d="M40,' + (-14 * s) + ' Q70,' + (-10 * s) + ' 92,' + (-4 * s) + '" stroke="' + C.peleSombra + '" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>' +
             '<g class="garrafa" opacity="0" transform="translate(48,0) rotate(90)">' +
@@ -319,7 +319,7 @@
       var resp = Math.sin(agora / 700) * 3;
       tronco.setAttribute("transform", "translate(0," + resp * .6 + ")");
       var inclina = estado.pose === "acenar" ? Math.sin(agora / 300) * 3 : Math.sin(agora / 1100) * 1.5;
-      cab.setAttribute("transform", "translate(0," + resp + ") rotate(" + inclina + " 512 330)");
+      cab.setAttribute("transform", "translate(0," + resp + ") rotate(" + inclina + " 512 330) translate(512,345) scale(.8) translate(-512,-345)");
 
       // piscar
       var ciclo = agora % 3800;
