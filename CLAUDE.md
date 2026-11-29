@@ -21,6 +21,7 @@ Produto low-ticket (R$37) de 21 dias para firmar o braço ("tchauzinho") de mulh
 - Tabelas: `alunas` (email, nome, status ativa/bloqueada, pedido), `progresso` (user_id, dados jsonb — RLS só a própria aluna ativa), `webhook_log`, `config` (chave `cakto_token`, sem acesso público).
 - Funções: `aluna_ativa(email)` (login checa antes de mandar código), `sou_aluna()`.
 - Edge function `cakto-webhook` (verify_jwt false, token na URL `?t=`). Já testada com os 3 eventos da Cakto (aprovada libera; refund/chargeback bloqueiam). URL já cadastrada na Cakto.
+- Receitas (order bump, checkout avulso https://pay.cakto.com.br/36wc937_1389648): webhook grava `acessos(email, produto)`; produto com "receita" no nome → `receitas`, senão `metodo` (+ `alunas`). Reembolso das receitas não bloqueia o login. Tabela `receitas(dia, arquivo)` só lê quem tem `tem_receitas()`. Imagens em `app/receitas/` (r01-<hash>.webp completas, previa-01.webp borradas).
 - Login: `signInWithOtp` + `verifyOtp` (código de 6 dígitos). Progresso sincroniza na nuvem via `nuvem.js`.
 
 ## Pendências
