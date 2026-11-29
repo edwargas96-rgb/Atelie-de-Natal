@@ -100,6 +100,11 @@
         '<button class="video-play" data-ac="play" aria-label="Assistir">▶</button></div>') +
         '<button class="btn" data-ac="ok">' + s.botao + "</button></section>";
     },
+    app: function (s) {
+      return '<section class="tela"><p class="sobre">' + s.sobre + "</p><h2>" + txt(s.titulo) + "</h2>" + (s.sub ? '<p class="sub">' + s.sub + "</p>" : "") +
+        '<div class="celular"><iframe src="demo/index.html" title="Demonstração do app" loading="eager"></iframe><span class="cel-selo" id="cel-selo">👆 Toque para explorar</span></div>' +
+        '<button class="btn" data-ac="ok">' + s.botao + "</button></section>";
+    },
     depoimentos: function (s) {
       return '<section class="tela"><p class="sobre">' + s.sobre + "</p><h2>" + s.titulo + '</h2><div class="depos">' +
         s.itens.map(function (d) {
@@ -234,6 +239,10 @@
       setTimeout(function () { n.focus(); }, 300);
     }
     if (s.tipo === "carregando") carregar(s);
+    if (s.tipo === "app" && !window.__demoOuve) {
+      window.__demoOuve = 1;
+      window.addEventListener("message", function (e) { if (e.data === "demo-app-toque") { track("DemoApp"); var sl = document.getElementById("cel-selo"); if (sl) sl.hidden = true; } });
+    }
     if (s.tipo === "resultado") {
       // capas dos bônus girando sem parar; pausa enquanto a pessoa encosta o dedo
       var tr = document.getElementById("bc-trilho");

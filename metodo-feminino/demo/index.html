@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Método Feminino</title>
+<style>
+:root{--fundo:#f7f1ea;--vinho:#7a2e3b;--rose:#e59aa6;--ouro:#b08d57;--tinta:#3a2a2a;--card:#fffaf5}
+*{box-sizing:border-box}html,body{margin:0;background:var(--fundo);color:var(--tinta);font:14px/1.35 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.tela{padding:14px 14px 22px}
+.topo{display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--rose) url(boneca/f-cabeca.webp) center 20%/120% no-repeat;border:2px solid #fff}
+.topo b{display:block;font:600 17px Georgia,serif;color:var(--vinho)}.topo small{opacity:.7}
+.xp{margin:12px 0 4px;height:10px;border-radius:6px;background:#eadfd3;overflow:hidden}.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--vinho));transition:width .8s}
+.xpt{display:flex;justify-content:space-between;font-size:12px;opacity:.75}
+h3{font:600 16px Georgia,serif;color:var(--vinho);margin:18px 0 10px}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.dia{aspect-ratio:1;border-radius:50%;border:0;display:grid;place-items:center;font:600 13px Inter,sans-serif;position:relative;background:#eadfd3;color:#8a7a70;padding:0}
+.dia.on{background:var(--vinho);color:#fff;box-shadow:0 0 0 4px #7a2e3b33;animation:pulsa 1.6s infinite}
+.dia.ok{background:var(--ouro);color:#fff;animation:none}
+.dia.lock span{filter:blur(2.5px)}.dia.lock::after{content:"🔒";position:absolute;font-size:11px;right:-2px;bottom:-2px}
+@keyframes pulsa{50%{box-shadow:0 0 0 8px #7a2e3b11}}
+.bonus{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bn{position:relative;border-radius:12px;overflow:hidden;border:0;padding:0;aspect-ratio:4/5;background:#eadfd3}
+.bn img{width:100%;height:100%;object-fit:cover;filter:blur(5px) saturate(.8);transform:scale(1.1)}
+.bn em{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:600 11px Inter,sans-serif;color:#fff;background:#3a2a2a55;font-style:normal;padding:6px}
+.bn em b{font-size:22px;display:block}
+.medalhas{display:flex;gap:8px}.med{flex:1;background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;filter:grayscale(1);opacity:.55}
+.med.ok{filter:none;opacity:1}.med b{font-size:22px;display:block}
+.voltar{border:0;background:none;color:var(--vinho);font:600 14px Inter,sans-serif;padding:0 0 8px}
+.feito{width:100%;margin-top:10px;border:0;border-radius:14px;padding:14px;background:var(--vinho);color:#fff;font:600 15px Inter,sans-serif}
+.feito:disabled{background:var(--ouro)}
+.toast{position:fixed;left:12px;right:12px;bottom:14px;background:var(--tinta);color:#fff;border-radius:12px;padding:11px 12px;text-align:center;font-size:13px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.conf{position:fixed;width:8px;height:12px;top:-12px;border-radius:2px;animation:cai 1.4s ease-in forwards;pointer-events:none}
+@keyframes cai{to{transform:translateY(110vh) rotate(540deg)}}
+</style></head><body>
+<div class="tela" id="inicio">
+  <div class="topo"><span class="avatar"></span><div><b>Seu app</b><small id="nivel">Nível 1 · Iniciante</small></div></div>
+  <div class="xp"><i id="xpbar"></i></div><div class="xpt"><span id="xptxt">0 XP</span><span>100 XP p/ nível 2</span></div>
+  <h3>Sua jornada de 21 dias</h3>
+  <div class="dias" id="dias"></div>
+  <h3>Medalhas</h3>
+  <div class="medalhas"><div class="med" id="m1"><b>🏅</b>1ª série</div><div class="med"><b>🔥</b>7 dias</div><div class="med"><b>👑</b>21 dias</div></div>
+  <h3>Seus bônus</h3>
+  <div class="bonus" id="bonus"></div>
+</div>
+<div class="tela" id="aula" hidden>
+  <button class="voltar" id="voltar">← Voltar</button>
+  <div id="aula-box"></div>
+  <button class="feito" id="feito">Fiz a série · +10 XP</button>
+</div>
+<div class="toast" id="toast"></div>
+<script src="personagem.js"></script>
+<script src="aulas.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, xp = 0, avisou = 0;
+  function avisa() { if (!avisou) { avisou = 1; try { parent.postMessage("demo-app-toque", "*"); } catch (e) {} } }
+  function toast(t) { var e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove("on"); }, 1800); }
+  var h = "";
+  for (var d = 1; d <= 21; d++) h += '<button class="dia ' + (d === 1 ? "on" : "lock") + '" data-d="' + d + '"><span>' + d + "</span></button>";
+  $("dias").innerHTML = h;
+  $("bonus").innerHTML = ["1-calendario", "2-bastidores", "3-playlist", "4-pele-firme"].map(function (b) {
+    return '<button class="bn"><img src="../assets/bonus/bonus-' + b + '.webp" alt="" loading="lazy"><em><b>🔒</b>Liberado após a inscrição</em></button>';
+  }).join("");
+  document.addEventListener("click", function (ev) {
+    avisa();
+    var t = ev.target.closest("button"); if (!t) return;
+    if (t.classList.contains("lock")) toast("🔒 Dia " + t.dataset.d + " disponível após a inscrição");
+    else if (t.classList.contains("bn")) toast("🔒 Bônus liberado após a inscrição");
+    else if (t.dataset.d === "1") { $("inicio").hidden = true; $("aula").hidden = false; if (!$("aula-box").firstChild) Aulas.criar($("aula-box"), "pulsinho"); }
+  });
+  $("voltar").onclick = function () { $("aula").hidden = true; $("inicio").hidden = false; };
+  $("feito").onclick = function () {
+    if (xp) return; xp = 10; this.disabled = true; this.textContent = "✓ Série feita! +10 XP";
+    $("xpbar").style.width = "10%"; $("xptxt").textContent = "10 XP"; $("m1").classList.add("ok");
+    document.querySelector('.dia[data-d="1"]').classList.replace("on", "ok");
+    for (var i = 0; i < 26; i++) { var c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "%"; c.style.background = ["#7a2e3b", "#e59aa6", "#b08d57"][i % 3]; c.style.animationDelay = Math.random() * .4 + "s"; document.body.appendChild(c); setTimeout(c.remove.bind(c), 2000); }
+    toast("🏅 Medalha: primeira série!");
+    setTimeout(function () { $("voltar").click(); }, 1600);
+  };
+})();
+</script></body></html>

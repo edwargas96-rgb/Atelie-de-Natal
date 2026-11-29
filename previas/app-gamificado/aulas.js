@@ -44,51 +44,34 @@
       '<path d="M6,2 C13,6 14,14 11,20 C9,23 7,21 7,18 C8,13 7,9 5,7 Z" fill="' + C.peleSombra + '"/>' +
       '<g class="gar" opacity="0"><rect x="-26" y="10" width="52" height="16" rx="8" fill="#cfe6ef" stroke="#9cc3d3" stroke-width="2"/><rect x="26" y="13" width="8" height="10" rx="2.5" fill="#E59AA6"/></g>';
   }
+  /* peças recortadas da boneca (imagens em boneca/): pivô de cima a, de baixo b */
+  var PEC = {
+    braco: { a: [42.5, 19], b: [25, 138.5], w: 70, h: 155 }, antebraco: { a: [26.5, 17], b: [34, 129.5], w: 52, h: 147 },
+    mao: { a: [22.5, 13], w: 58, h: 85 }, coxa: { a: [75, 22], b: [49.5, 192.5], w: 104, h: 210 },
+    canela: { a: [41, 17.5], b: [30, 179], w: 66, h: 194 }, tenis: { a: [28, 15], w: 99, h: 69 }
+  };
+  // imagem com o osso apontando para baixo a partir do pivô, com comprimento L e largura escalada por sw
+  function peca(nome, L, sw) {
+    var p = PEC[nome], r = 0, sy = sw;
+    if (p.b) { var dx = p.b[0] - p.a[0], dy = p.b[1] - p.a[1]; r = -ang(dx, dy); sy = L / Math.hypot(dx, dy); }
+    return '<image href="boneca/l-' + nome + '.webp" width="' + p.w + '" height="' + p.h + '" transform="scale(' + sw + ',' + sy.toFixed(3) + ') rotate(' + r.toFixed(2) + ') translate(' + (-p.a[0]) + ',' + (-p.a[1]) + ')"/>';
+  }
   function braco(cls) {
-    return '<g class="' + cls + '"><g class="seg-u">' +
-      // braço fino: deltoide suave em cima, curva do tríceps atrás, afina até o cotovelo
-      '<path d="M-14,-4 C-18,16 -17,50 -12,84 C-10,98 -9,106 -8,112 L8,112 C9,100 11,84 12,64 C14,40 14,16 12,-4 C7,-13 -9,-13 -14,-4 Z" fill="url(#aPeleV)"/>' +
-      '<path class="tri-forma" d="M-14,14 C-18,34 -17,62 -11,92 C-8.5,74 -8.5,44 -10.5,18 Z" fill="' + C.peleSombra + '" opacity=".5"/>' +
-      '<path class="tri" d="M-14,14 C-18,34 -17,62 -11,92 C-8.5,74 -8.5,44 -10.5,18 Z" fill="url(#aBrilho)" opacity="0"/>' +
-      '<path d="M9,12 C12,32 11,58 8,80" stroke="' + C.peleLuz + '" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>' +
-      '<g class="seg-f" transform="translate(0,112)">' +
-        '<ellipse rx="8.5" ry="8" fill="' + C.pele + '"/>' +
-        '<path d="M-9,-2 C-10.5,24 -8.5,56 -5.5,92 L5.5,92 C8,56 10.5,24 9,-2 Z" fill="url(#aPeleV)"/>' +
-        '<path d="M5,4 Q2,7 5,11" stroke="' + C.peleFunda + '" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".6"/>' +
-        '<g class="seg-m" transform="translate(0,92)">' + mao() + "</g>" +
+    return '<g class="' + cls + '"><g class="seg-u">' + peca("braco", 112, .5) +
+      '<path class="tri-forma" d=""/><path class="tri" d="" opacity="0"/>' +
+      '<g class="seg-f" transform="translate(0,112)">' + peca("antebraco", 92, .5) +
+        '<g class="seg-m" transform="translate(0,92)"><g class="gar" opacity="0"><g transform="translate(0,22) rotate(90)"><use href="#aGarrafa"/></g></g>' + peca("mao", 0, .5) + "</g>" +
       "</g></g></g>";
   }
   function perna(cls) {
-    return '<g class="' + cls + '"><g class="coxa">' +
-      '<path d="M-21,0 C-24,46 -18,108 -11,148 L11,148 C16,108 22,46 20,0 Z" fill="url(#aLeg)"/>' +
-      '<g class="joelho" transform="translate(0,' + COXA + ')">' +
-        '<ellipse rx="11.5" ry="11" fill="' + C.legging + '"/>' +
-        '<path d="M-11.5,0 C-15,36 -12,88 -5.5,128 L5.5,128 C8,96 12.5,44 11.5,0 Z" fill="url(#aLeg)"/>' +
-        '<rect x="-5" y="124" width="10" height="16" rx="3" fill="' + C.peleSombra + '"/>' +
-        '<g transform="translate(0,140)"><path d="M-9,-3 Q-11,11 -4,14 L38,14 Q44,7 35,0 Q18,-6 -9,-3 Z" fill="' + C.tenis + '"/><rect x="-10" y="11" width="52" height="5" rx="2.5" fill="' + C.sola + '"/></g>' +
-      "</g></g></g>";
+    return '<g class="' + cls + '"><g class="coxa">' + peca("coxa", COXA, .44) +
+      '<g class="joelho" transform="translate(0,' + COXA + ')"><g transform="translate(0,140)">' + peca("tenis", 0, .44) + "</g>" + peca("canela", 140, .44) + "</g></g></g>";
   }
   // tronco e cabeça nas coordenadas do desenho base (quadril em 206,292; ombro em 206,162)
   function tronco() {
-    return '<path d="M180,150 Q206,139 230,150 Q250,170 246,204 Q238,240 244,292 L168,292 Q162,246 168,206 Q170,172 180,150 Z" fill="url(#aTop)"/>' +
-      '<path d="M230,150 Q250,170 246,204" fill="none" stroke="' + C.topSombra + '" stroke-width="2.5" opacity=".55"/>' +
-      '<path d="M172,226 Q206,236 240,228" stroke="' + C.topSombra + '" stroke-width="1.6" fill="none" opacity=".35"/>' +
-      '<path d="M214,143 Q230,143 237,156 Q228,165 216,160 Z" fill="url(#aPele)"/>' +
-      '<path d="M208,112 L207,150 Q215,156 225,150 L223,112 Z" fill="' + C.peleSombra + '"/>' +
-      '<g class="cabeca">' +
-        '<path d="M190,100 C184,112 192,124 206,120 L204,98 Z" fill="' + C.cabelo + '"/>' +
-        '<circle cx="183" cy="68" r="15" fill="' + C.cabelo + '"/><path d="M172,64 Q183,56 194,62" stroke="' + C.cabeloLuz + '" stroke-width="2.2" fill="none" opacity=".7" stroke-linecap="round"/>' +
-        '<ellipse cx="216" cy="86" rx="28" ry="33" fill="url(#aPele)"/>' +
-        '<path d="M240,74 Q251,90 243,98 Q241,92 240,74 Z" fill="' + C.pele + '"/>' +
-        '<path d="M188,92 C182,58 210,44 236,52 C246,56 250,64 248,70 C232,62 214,64 202,78 C198,86 196,94 188,92 Z" fill="' + C.cabelo + '"/>' +
-        '<path d="M204,52 C220,47 234,50 242,58" stroke="' + C.cabeloLuz + '" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/>' +
-        '<ellipse cx="205" cy="90" rx="5" ry="7" fill="' + C.peleSombra + '"/><circle cx="205.5" cy="100" r="1.8" fill="' + C.ouro + '"/>' +
-        '<g class="olho"><ellipse cx="235" cy="84" rx="2.6" ry="3.3" fill="' + C.olho + '"/></g>' +
-        '<path d="M231,80.5 Q235.5,78.5 240,81" stroke="' + C.olho + '" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
-        '<path class="sobr" d="M230,74 Q237,71 244,74" stroke="' + C.cabelo + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-        '<path class="boca" d="M240,106 Q245,109 249,104" stroke="' + C.boca + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
-        '<ellipse class="boch" cx="234" cy="97" rx="6" ry="3.6" fill="#EE8F84" opacity=".35"/>' +
-      "</g>";
+    return '<image href="boneca/l-tronco.webp" width="130" height="294" transform="translate(206,162) scale(.54) translate(-58.5,-31)"/>' +
+      '<g class="cabeca"><image href="boneca/l-cabeca.webp" width="164" height="194" transform="translate(222,152) scale(.5) translate(-84.5,-180)"/>' +
+      '<g class="olho"></g><path class="sobr" d=""/><path class="boca" d=""/><path class="boch" d=""/></g>';
   }
   function defs() {
     return "<defs>" +
@@ -100,6 +83,7 @@
       '<marker id="aSeta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + C.vinho + '"/></marker>' +
       '<filter id="aContorno" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="' + C.vinho + '"/><feComposite in2="d" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '<radialGradient id="aLuz" cx=".7" cy=".15" r=".9"><stop offset="0" stop-color="#fff6e6" stop-opacity=".7"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/></radialGradient>' +
+      '<g id="aGarrafa"><rect x="-13" y="-46" width="26" height="75" rx="10" fill="#d9eff6" stroke="#8cbccd" stroke-width="2"/><rect x="-13" y="-10" width="26" height="17" fill="#e59aa6"/><rect x="-7" y="-60" width="14" height="11" rx="3" fill="#7a2e3b"/></g>' +
       "</defs>";
   }
 
@@ -134,14 +118,12 @@
         (ex.props || []).map(function (p) { return PROPS[p[0]](p[1]); }).join("") +
         '<g class="fig">' +
           '<g class="pF" style="filter:brightness(.78)">' + perna("pernaF") + "</g>" +
-          '<path d="M-42,40 Q-44,8 -36,-4 L38,-4 Q50,12 46,40 Q44,56 0,58 Q-42,56 -42,40 Z" fill="url(#aLeg)"/>' +
+          
           '<g class="pN">' + perna("pernaN") + "</g>" +
           '<g class="tronco"><g transform="translate(-206,-292)">' +
             '<g transform="translate(186,158)" style="filter:brightness(.8) saturate(.92)">' + braco("bF") + "</g>" +
             tronco() +
             '<g transform="translate(206,162)" class="bN-wrap">' + braco("bN") + "</g>" +
-            '<ellipse cx="206" cy="164" rx="15" ry="13" fill="url(#aPele)"/>' +
-            '<path d="M197,151 Q207,144 218,148" stroke="' + C.topSombra + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
           "</g></g>" +
         "</g></g>" +
         // trilha do movimento: caminho da parte que se mexe, com início e fim marcados

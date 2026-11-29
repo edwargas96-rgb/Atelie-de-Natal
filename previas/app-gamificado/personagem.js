@@ -21,10 +21,10 @@
 
   // Pivôs e comprimentos derivados do JSON
   var BR = { // braço direito da personagem (lado esquerdo de quem olha)
-    ombro: [388, 433], u: 174, f: 207, base: { u: 122.3, f: 2.1, m: 0 }
+    ombro: [427, 446], u: 180, f: 170, base: { u: 122.3, f: 2.1, m: 0 }
   };
   var BL = { // braço esquerdo da personagem (lado direito de quem olha)
-    ombro: [631, 433], u: 177, f: 203, base: { u: 56.3, f: 1.0, m: 0 }
+    ombro: [592, 446], u: 180, f: 170, base: { u: 56.3, f: 1.0, m: 0 }
   };
 
   function capsula(L, w1, w2) {
@@ -54,87 +54,31 @@
     return '<linearGradient id="' + id + '" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset=".45" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/></linearGradient>';
   }
 
-  function braco(id, B, espelho) {
-    var s = espelho ? -1 : 1; // polegar sempre para "frente"
-    return '<g id="' + id + '" filter="url(#massinha)">' +
-      '<g class="seg-u">' +
-        '<path d="' + capsula(B.u, 70, 54) + '" fill="url(#gPele)"/>' +
-        '<ellipse class="triceps" cx="' + (B.u * .55) + '" cy="0" rx="' + (B.u * .42) + '" ry="42" fill="url(#gBrilho)" opacity="0" style="mix-blend-mode:multiply"/>' +
-        '<g class="seg-f" transform="translate(' + B.u + ',0)">' +
-          '<circle r="27" fill="' + C.pele + '"/>' +
-          '<path d="' + capsula(B.f, 52, 38) + '" fill="url(#gPele)"/>' +
-          '<path d="M-6,-30 Q4,0 -6,30" fill="none" stroke="' + C.peleSombra + '" stroke-width="5" stroke-linecap="round" opacity=".55"/>' +
-          '<g class="seg-m" transform="translate(' + B.f + ',0)">' +
-            '<ellipse cx="42" cy="0" rx="44" ry="30" fill="url(#gPele)"/>' +
-            '<ellipse cx="34" cy="' + (-40 * s) + '" rx="30" ry="15" transform="rotate(' + (-25 * s) + ' 34 ' + (-40 * s) + ')" fill="' + C.pele + '"/>' +
-            '<path d="M40,' + (-14 * s) + ' Q70,' + (-10 * s) + ' 92,' + (-4 * s) + '" stroke="' + C.peleSombra + '" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>' +
-            '<g class="garrafa" opacity="0" transform="translate(48,0) rotate(90)">' +
-              '<rect x="-24" y="-80" width="48" height="120" rx="16" fill="#cfe6ef" stroke="#9cc3d3" stroke-width="4"/>' +
-              '<rect x="-14" y="-98" width="28" height="22" rx="6" fill="' + C.destaque + '"/>' +
-            '</g>' +
-          '</g>' +
-        '</g>' +
-      '</g>' +
-    '</g>';
+  var FP = { braco: { a: [62, 15], b: [16, 100], w: 79, h: 113 }, antebraco: { a: [54, 15], b: [14, 98], w: 72, h: 110 }, mao: { a: [32, 13], w: 55, h: 75 },
+    coxa: { a: [44.5, 13], b: [39.5, 158], w: 85, h: 169 }, canela: { a: [29.5, 9], b: [26.5, 105.5], w: 54, h: 114 }, tenis: { a: [26.5, 6.5], w: 54, h: 41 } };
+  // peça com o osso ao longo de +x (braços) ou +y (pernas), comprimento L
+  function peca(nome, L, sw, flip, vert) {
+    var p = FP[nome], r = 0, sy = sw;
+    if (p.b) { var dx = p.b[0] - p.a[0], dy = p.b[1] - p.a[1]; r = -Math.atan2(-dx, dy) * 180 / Math.PI; sy = L / Math.hypot(dx, dy); }
+    return '<image href="boneca/f-' + nome + '.webp" width="' + p.w + '" height="' + p.h + '" transform="scale(' + (vert ? flip : 1) + ',' + (vert ? 1 : flip) + ') rotate(' + (vert ? 0 : -90) + ') scale(' + sw + ',' + sy.toFixed(3) + ') rotate(' + r.toFixed(2) + ') translate(' + (-p.a[0]) + ',' + (-p.a[1]) + ')"/>';
   }
-
+  function braco(id, B, espelho) {
+    var fl = espelho ? 1 : -1;
+    return '<g id="' + id + '"><g class="seg-u">' + peca("braco", B.u, 1.9, fl) +
+      '<ellipse class="triceps" cx="' + (B.u * .55) + '" cy="0" rx="' + (B.u * .42) + '" ry="34" fill="url(#gBrilho)" opacity="0" style="mix-blend-mode:multiply"/>' +
+      '<g class="seg-f" transform="translate(' + B.u + ',0)">' + peca("antebraco", B.f, 1.9, fl) +
+      '<g class="seg-m" transform="translate(' + B.f + ',0)">' +
+      '<g class="garrafa" opacity="0" transform="translate(48,0) rotate(90)"><rect x="-24" y="-80" width="48" height="120" rx="16" fill="#d9eff6" stroke="#8cbccd" stroke-width="4"/><rect x="-24" y="-26" width="48" height="30" fill="#e59aa6"/><rect x="-14" y="-104" width="28" height="24" rx="6" fill="#7a2e3b"/></g>' +
+      peca("mao", 0, 1.9, fl) + '</g></g></g></g>';
+  }
   function corpo() {
-    return '' +
-      // cabelo de trás + coque
-      '<g filter="url(#massinha)">' +
-      '<path d="M372,300 C318,230 330,80 470,42 C575,14 672,70 670,200 C668,262 648,305 616,330 L600,250 L420,250 Z" fill="url(#gCab)"/>' +
-      '<circle cx="392" cy="320" r="60" fill="url(#gCab)"/>' +
-      '<path d="M360,322 Q392,300 430,330" stroke="#48241A" stroke-width="5" fill="none" opacity=".6"/>' +
-      '</g>' +
-      // pernas
-      '<g filter="url(#massinha)">' +
-      '<rect x="372" y="1350" width="80" height="60" fill="url(#gPele)"/>' +
-      '<rect x="572" y="1350" width="80" height="60" fill="url(#gPele)"/>' +
-      '<path d="M372,688 Q512,722 652,686 Q705,790 700,860 Q692,990 652,1075 L656,1366 L572,1366 L546,1084 L514,842 L480,1084 L454,1366 L368,1366 L372,1075 Q326,990 322,860 Q320,780 372,688Z" fill="url(#gLeg)"/>' +
-      '<path d="M512,840 L514,720" stroke="' + C.leggingSombra + '" stroke-width="5" opacity=".6"/>' +
-      '<path d="M372,1075 Q420,1092 470,1078 M552,1078 Q604,1092 652,1075" stroke="' + C.leggingSombra + '" stroke-width="5" fill="none" opacity=".55"/>' +
-      // tênis
-      '<path d="M330,1470 Q338,1398 400,1395 Q462,1398 470,1470 Z" fill="url(#gTenis)"/>' +
-      '<rect x="328" y="1462" width="146" height="34" rx="16" fill="' + C.sola + '"/>' +
-      '<path d="M556,1470 Q564,1398 626,1395 Q688,1398 696,1470 Z" fill="url(#gTenis)"/>' +
-      '<rect x="552" y="1462" width="146" height="34" rx="16" fill="' + C.sola + '"/>' +
-      '</g>' +
-      // tronco
-      '<g id="tronco" filter="url(#massinha)">' +
-      '<path d="M398,388 Q512,362 628,388 L642,470 L382,470 Z" fill="url(#gPele)"/>' +
-      '<path d="M405,384 L446,378 Q512,462 578,378 L620,384 Q644,452 634,520 Q616,580 652,690 Q512,722 370,692 Q406,580 390,520 Q380,452 405,384Z" fill="url(#gTop)"/>' +
-      '<path d="M446,378 Q512,462 578,378" fill="none" stroke="' + C.topSombra + '" stroke-width="4" opacity=".6"/>' +
-      '</g>';
+    return '<g>' + '<g transform="translate(440,880)">' + peca("coxa", 300, 2.2, 1, 1) + '<g transform="translate(0,300)"><g transform="translate(0,206)">' + peca("tenis", 0, 2.2, 1, 1) + "</g>" + peca("canela", 206, 2.2, 1, 1) + "</g></g>" +'<g transform="translate(580,880)">' + peca("coxa", 300, 2.2, -1, 1) + '<g transform="translate(0,300)"><g transform="translate(0,206)">' + peca("tenis", 0, 2.2, -1, 1) + "</g>" + peca("canela", 206, 2.2, -1, 1) + "</g></g>" + "</g>" +
+      '<g id="tronco"><ellipse cx="510" cy="462" rx="70" ry="44" fill="#E0965F"/><image href="boneca/f-tronco.webp" width="143" height="218" transform="translate(509.5,440) scale(2.2) translate(-71.75,-7)"/></g>';
   }
 
   function cabeca() {
-    return '<g id="cabeca">' +
-      '<g filter="url(#massinha)">' +
-      // pescoço
-      '<path d="M470,318 L470,372 Q512,394 555,372 L555,318 Z" fill="' + C.peleSombra + '"/>' +
-      // orelhas
-      '<ellipse cx="398" cy="246" rx="24" ry="30" fill="url(#gPele)"/>' +
-      '<ellipse cx="628" cy="246" rx="24" ry="30" fill="url(#gPele)"/>' +
-      // rosto
-      '<ellipse cx="512" cy="228" rx="114" ry="124" fill="url(#gPele)"/>' +
-      // franja lateral
-      '<path d="M398,232 C392,140 452,84 532,82 C600,82 640,130 634,196 C612,150 572,122 520,124 C474,128 452,168 440,206 C430,226 412,236 398,232Z" fill="url(#gCab)"/>' +
-      '<path d="M470,110 C500,96 560,96 598,122" stroke="' + C.cabeloLuz + '" stroke-width="6" fill="none" opacity=".7" stroke-linecap="round"/>' +
-      '</g>' +
-      // bochechas
-      '<ellipse id="boch-d" cx="448" cy="262" rx="22" ry="12" fill="' + C.bochecha + '" opacity=".28"/>' +
-      '<ellipse id="boch-e" cx="576" cy="262" rx="22" ry="12" fill="' + C.bochecha + '" opacity=".28"/>' +
-      // sobrancelhas
-      '<path id="sob-d" d="M440,170 Q466,154 492,168" stroke="' + C.cabelo + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-      '<path id="sob-e" d="M532,168 Q558,154 584,170" stroke="' + C.cabelo + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-      // olhos
-      '<g id="olho-d"><ellipse cx="467" cy="206" rx="12" ry="14" fill="' + C.olho + '"/><circle cx="471" cy="201" r="3.5" fill="#fff" opacity=".8"/></g>' +
-      '<g id="olho-e"><ellipse cx="557" cy="206" rx="12" ry="14" fill="' + C.olho + '"/><circle cx="561" cy="201" r="3.5" fill="#fff" opacity=".8"/></g>' +
-      '<path id="olho-e-fechado" d="M543,208 Q557,218 571,208" stroke="' + C.olho + '" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/>' +
-      // vincos e boca
-      '<path d="M456,252 Q446,266 458,282 M568,252 Q578,266 566,282" stroke="' + C.vinco + '" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>' +
-      '<path id="boca" d="" fill="' + C.boca + '"/>' +
-      '</g>';
+    return '<g id="cabeca"><image href="boneca/f-cabeca.webp" width="144" height="159" transform="translate(512,456) scale(2.3) translate(-77.5,-153.5)"/>' +
+      '<g id="olho-d"></g><g id="olho-e"></g><g id="olho-e-fechado" opacity="0"></g><path id="boca" d="" fill="none"/><path id="sob-d" d="" fill="none"/><path id="sob-e" d="" fill="none"/><g id="boch-d"></g><g id="boch-e"></g></g>';
   }
 
   var BOCAS = {

@@ -221,14 +221,11 @@ window.ROTEIRO = [
     fb: "Sem carga pesada não tem como ficar bombada. O peso aqui é só uma garrafinha d'água."
   },
   {
-    tipo: "video",
-    sobre: "Dia 1 · Pulsinhos pra trás",
-    titulo: "Esse é o primeiro exercício do método",
-    sub: "Viu? Dá pra fazer em pé ou sentada, na sala de casa.",
-    anim: "aula",
-    src: "assets/dia1-pulsinhos.mp4", poster: "assets/dia1-capa.webp",
-    rotulo: "VÍDEO: trecho real da aula do Dia 1 (6s em loop), personagem do app.",
-    botao: "Continuar"
+    tipo: "app",
+    sobre: "Seu app por dentro",
+    titulo: "Toque e veja como vai ser o seu Dia 1",
+    sub: "Abra o Dia 1, faça a aula e ganhe seus primeiros pontos.",
+    botao: "Continuar meu diagnóstico"
   },
   {
     tipo: "depoimentos",
