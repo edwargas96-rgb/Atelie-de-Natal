@@ -10,7 +10,7 @@
     legging: "#82323F", leggingLuz: "#943E4C", olho: "#3A2118", boca: "#C8505A", tenis: "#F4E3CF", sola: "#DCC3A3",
     parede: "#DCEBD8", piso: "#EBE1D2", ouro: "#B08D57", vinho: "#6e2a35", destaque: "#E0405E", tinta: "#2a1d1f", erro: "#c43b3b"
   };
-  var L1 = 112, L2 = 112, TRONCO = 130, COXA = 148, CANELA = 150;
+  var L1 = 80, LF = 66, L2 = 86, TRONCO = 130, COXA = 148, CANELA = 150;
 
   /* ---------- utilidades de ângulo (0° = para baixo; positivo = para trás/esquerda) ---------- */
   var RAD = Math.PI / 180;
@@ -57,10 +57,10 @@
     return '<image href="boneca/l-' + nome + '.webp" width="' + p.w + '" height="' + p.h + '" transform="scale(' + sw + ',' + sy.toFixed(3) + ') rotate(' + r.toFixed(2) + ') translate(' + (-p.a[0]) + ',' + (-p.a[1]) + ')"/>';
   }
   function braco(cls) {
-    return '<g class="' + cls + '"><g class="seg-u">' + peca("braco", 112, .5) +
+    return '<g class="' + cls + '"><g class="seg-u">' + peca("braco", L1, .5) +
       '<path class="tri-forma" d=""/><path class="tri" d="" opacity="0"/>' +
-      '<g class="seg-f" transform="translate(0,112)">' + peca("antebraco", 92, .5) +
-        '<g class="seg-m" transform="translate(0,92)"><g class="gar" opacity="0"><g transform="translate(0,22) rotate(90)"><use href="#aGarrafa"/></g></g>' + peca("mao", 0, .5) + "</g>" +
+      '<g class="seg-f" transform="translate(0,' + L1 + ')">' + peca("antebraco", LF, .5) +
+        '<g class="seg-m" transform="translate(0,' + LF + ')"><g class="gar" opacity="0"><g transform="translate(0,22) rotate(90)"><use href="#aGarrafa"/></g></g>' + peca("mao", 0, .5) + "</g>" +
       "</g></g></g>";
   }
   function perna(cls) {
@@ -209,7 +209,7 @@
         var F = [200, 600], R0 = 12;
         function pe(R) { var v = rot([0, -298], R); return [F[0] + v[0], F[1] + v[1]]; }
         var q0 = pe(R0), S0 = ombro(base({ X: q0[0], Y: q0[1], R: R0 }));
-        ex.H = [S0[0] + 214, S0[1] + 18]; ex.pe = pe; ex.props = [["parede", ex.H[0] + 12]];
+        ex.H = [S0[0] + (L1 + L2) * .93, S0[1] + 14]; ex.pe = pe; ex.props = [["parede", ex.H[0] + 12]];
       },
       passos: [
         { d: 3, t1: "De frente pra parede, um passo de distância", t2: "Pés afastados na largura do quadril.", p: function (x, k, ex) { var q = ex.pe(0); return base({ X: q[0], Y: q[1] }); } },
@@ -224,16 +224,16 @@
       ini: function (ex) { ex.H = [160, 412]; ex.F = [392, 604]; },
       passos: [
         { d: 3, t1: "Sente na ponta de uma cadeira firme", t2: "Mãos na borda do assento, do lado do quadril.", p: function (x, k, ex) { return cadPose(ex, 150, 392, 0); } },
-        { d: 3, t1: "Tire o quadril da cadeira e estique os braços", t2: "Joelhos dobrados, pés firmes no chão.", p: function (x, k, ex) { var j = suave(k / .8); return cadPose(ex, mix(150, 192, j), mix(392, 338, j), 0); } },
-        { d: 10, acao: true, per: 2.4, t1: "Dobre os cotovelos e desça o quadril", t2: "Só 5 a 10 cm. Suba esticando os braços.", p: function (x, k, ex) { var o = onda(x, 2.4); return cadPose(ex, 192, 338 + 50 * (1 - o), 1 - o); } },
-        { d: 3, erro: "ombro", t1: "Cuidado: não desça demais", t2: "Se sentir o ombro, pare e troque pelo coice.", p: function (x, k, ex) { return cadPose(ex, 192, 430, 0); } },
-        { d: 3, t1: "Sente de volta devagar", t2: "Isso é 1 série. Descanse e repita.", p: function (x, k, ex) { var j = suave(k / .8); return cadPose(ex, mix(192, 150, j), mix(338, 392, j), 0); } }
+        { d: 3, t1: "Tire o quadril da cadeira e estique os braços", t2: "Joelhos dobrados, pés firmes no chão.", p: function (x, k, ex) { var j = suave(k / .8); return cadPose(ex, mix(150, 192, j), mix(392, 372, j), 0); } },
+        { d: 10, acao: true, per: 2.4, t1: "Dobre os cotovelos e desça o quadril", t2: "Só 5 a 10 cm. Suba esticando os braços.", p: function (x, k, ex) { var o = onda(x, 2.4); return cadPose(ex, 192, 372 + 28 * (1 - o), 1 - o); } },
+        { d: 3, erro: "ombro", t1: "Cuidado: não desça demais", t2: "Se sentir o ombro, pare e troque pelo coice.", p: function (x, k, ex) { return cadPose(ex, 192, 416, 0); } },
+        { d: 3, t1: "Sente de volta devagar", t2: "Isso é 1 série. Descanse e repita.", p: function (x, k, ex) { var j = suave(k / .8); return cadPose(ex, mix(192, 150, j), mix(372, 392, j), 0); } }
       ]
     },
     prancha: {
       nome: "Prancha com toque no ombro", vista: "perfil", cam: [-6, -128, .7], props: [["tapete"]], reps: 8,
       ini: function (ex) {
-        var F = [70, 598], sl = Math.asin(196 / 428) / RAD, R = 90 - sl, up = [Math.sin(R * RAD), -Math.cos(R * RAD)];
+        var F = [70, 598], sl = Math.asin(150 / 428) / RAD, R = 90 - sl, up = [Math.sin(R * RAD), -Math.cos(R * RAD)];
         ex.Q = [F[0] + up[0] * 298, F[1] + up[1] * 298]; ex.R = R; ex.F = F;
         var S = ombro(base({ X: ex.Q[0], Y: ex.Q[1], R: R })); ex.H = [S[0] + 6, PISO - 14]; ex.HF = [S[0] - 14, PISO - 18];
       },
@@ -322,7 +322,7 @@
     if (parte === "cotovelo") return E;
     if (parte === "cabeca") { var dc = dir(T + 180); return [S[0] + dc[0] * 120, S[1] + dc[1] * 120]; }
     if (parte === "quadril") return [p.X, p.Y];
-    var df = dir(T + p.bN.a + p.bN.f); return [E[0] + df[0] * 108, E[1] + df[1] * 108];
+    var df = dir(T + p.bN.a + p.bN.f); return [E[0] + df[0] * L2, E[1] + df[1] * L2];
   }
   function autoZoom(ex) {
     var ps = ex.passos.filter(function (q) { return q.acao; })[0], xs = [], ys = [];
@@ -367,7 +367,7 @@
       var S = ombro(p), T = p.R + p.incl, du = dir(T + p.bN.a), E = [S[0] + du[0] * L1, S[1] + du[1] * L1];
       if (parte === "ombro") return S;
       if (parte === "cotovelo") return E;
-      var df = dir(T + p.bN.a + p.bN.f); return [E[0] + df[0] * 108, E[1] + df[1] * 108];
+      var df = dir(T + p.bN.a + p.bN.f); return [E[0] + df[0] * L2, E[1] + df[1] * L2];
     }
     function desenhaTrilha(ex, ps) {
       var tr = ex.trilha, pts = [];
@@ -386,8 +386,8 @@
     }
     function aplicaBraco(S, b, esf, gar, tri) {
       S.u.setAttribute("transform", "rotate(" + b.a.toFixed(2) + ")");
-      S.f.setAttribute("transform", "translate(0,112) rotate(" + b.f.toFixed(2) + ")");
-      S.m.setAttribute("transform", "translate(0,92) rotate(" + (b.h || 0).toFixed(2) + ")");
+      S.f.setAttribute("transform", "translate(0," + L1 + ") rotate(" + b.f.toFixed(2) + ")");
+      S.m.setAttribute("transform", "translate(0," + LF + ") rotate(" + (b.h || 0).toFixed(2) + ")");
       S.forma.setAttribute("transform", "translate(" + (-2 * esf).toFixed(2) + ",0) scale(" + (1 + .14 * esf).toFixed(3) + ",1)");
       S.tri.setAttribute("opacity", tri.toFixed(2));
       S.gar.setAttribute("opacity", gar ? 1 : 0);

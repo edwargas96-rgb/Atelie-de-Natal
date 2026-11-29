@@ -21,10 +21,10 @@
 
   // Pivôs e comprimentos derivados do JSON
   var BR = { // braço direito da personagem (lado esquerdo de quem olha)
-    ombro: [427, 446], u: 180, f: 170, base: { u: 122.3, f: 2.1, m: 0 }
+    ombro: [427, 446], u: 128, f: 112, base: { u: 122.3, f: 2.1, m: 0 }
   };
   var BL = { // braço esquerdo da personagem (lado direito de quem olha)
-    ombro: [592, 446], u: 180, f: 170, base: { u: 56.3, f: 1.0, m: 0 }
+    ombro: [592, 446], u: 128, f: 112, base: { u: 56.3, f: 1.0, m: 0 }
   };
 
   function capsula(L, w1, w2) {
@@ -64,12 +64,12 @@
   }
   function braco(id, B, espelho) {
     var fl = espelho ? 1 : -1;
-    return '<g id="' + id + '"><g class="seg-u">' + peca("braco", B.u, 1.9, fl) +
+    return '<g id="' + id + '"><g class="seg-u">' + peca("braco", B.u, 1.75, fl) +
       '<ellipse class="triceps" cx="' + (B.u * .55) + '" cy="0" rx="' + (B.u * .42) + '" ry="34" fill="url(#gBrilho)" opacity="0" style="mix-blend-mode:multiply"/>' +
-      '<g class="seg-f" transform="translate(' + B.u + ',0)">' + peca("antebraco", B.f, 1.9, fl) +
+      '<g class="seg-f" transform="translate(' + B.u + ',0)">' + peca("antebraco", B.f, 1.6, fl) +
       '<g class="seg-m" transform="translate(' + B.f + ',0)">' +
       '<g class="garrafa" opacity="0" transform="translate(48,0) rotate(90)"><rect x="-24" y="-80" width="48" height="120" rx="16" fill="#d9eff6" stroke="#8cbccd" stroke-width="4"/><rect x="-24" y="-26" width="48" height="30" fill="#e59aa6"/><rect x="-14" y="-104" width="28" height="24" rx="6" fill="#7a2e3b"/></g>' +
-      peca("mao", 0, 1.9, fl) + '</g></g></g></g>';
+      peca("mao", 0, 1.6, fl) + '</g></g></g></g>';
   }
   function corpo() {
     return '<g>' + '<g transform="translate(440,880)">' + peca("coxa", 300, 2.2, 1, 1) + '<g transform="translate(0,300)"><g transform="translate(0,206)">' + peca("tenis", 0, 2.2, 1, 1) + "</g>" + peca("canela", 206, 2.2, 1, 1) + "</g></g>" +'<g transform="translate(580,880)">' + peca("coxa", 300, 2.2, -1, 1) + '<g transform="translate(0,300)"><g transform="translate(0,206)">' + peca("tenis", 0, 2.2, -1, 1) + "</g>" + peca("canela", 206, 2.2, -1, 1) + "</g></g>" + "</g>" +
