@@ -12,7 +12,7 @@
    chave       = nome da resposta usada no resultado personalizado
 */
 window.CONFIG = {
-  checkout: "#CHECKOUT-PENDENTE",       // link da Hotmart/Cakto
+  checkout: "https://pay.cakto.com.br/a2eq5tj", // checkout Cakto
   precoDe: "R$ 97",
   preco: "37",
   chanceFeedback: 0.5
