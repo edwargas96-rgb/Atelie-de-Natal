@@ -10,7 +10,7 @@
     legging: "#82323F", leggingLuz: "#943E4C", olho: "#3A2118", boca: "#C8505A", tenis: "#F4E3CF", sola: "#DCC3A3",
     parede: "#DCEBD8", piso: "#EBE1D2", ouro: "#B08D57", vinho: "#6e2a35", destaque: "#E0405E", tinta: "#2a1d1f", erro: "#c43b3b"
   };
-  var L1 = 80, LF = 66, L2 = 86, TRONCO = 130, COXA = 148, CANELA = 150;
+  var L1 = 94, LF = 88, L2 = 123, TRONCO = 208, COXA = 148, CANELA = 150;
 
   /* ---------- utilidades de ângulo (0° = para baixo; positivo = para trás/esquerda) ---------- */
   var RAD = Math.PI / 180;
@@ -57,20 +57,20 @@
     return '<image href="boneca/l-' + nome + '.webp" width="' + p.w + '" height="' + p.h + '" transform="scale(' + sw + ',' + sy.toFixed(3) + ') rotate(' + r.toFixed(2) + ') translate(' + (-p.a[0]) + ',' + (-p.a[1]) + ')"/>';
   }
   function braco(cls) {
-    return '<g class="' + cls + '"><g class="seg-u">' + peca("braco", L1, .5) +
+    return '<g class="' + cls + '"><g class="seg-u">' + peca("braco", L1, .78) +
       '<path class="tri-forma" d=""/><path class="tri" d="" opacity="0"/>' +
-      '<g class="seg-f" transform="translate(0,' + L1 + ')">' + peca("antebraco", LF, .5) +
-        '<g class="seg-m" transform="translate(0,' + LF + ')"><g class="gar" opacity="0"><g transform="translate(0,22) rotate(90)"><use href="#aGarrafa"/></g></g>' + peca("mao", 0, .5) + "</g>" +
+      '<g class="seg-f" transform="translate(0,' + L1 + ')">' + peca("antebraco", LF, .78) +
+        '<g class="seg-m" transform="translate(0,' + LF + ')"><g class="gar" opacity="0"><g transform="translate(0,22) rotate(90)"><use href="#aGarrafa"/></g></g>' + peca("mao", 0, .78) + "</g>" +
       "</g></g></g>";
   }
   function perna(cls) {
-    return '<g class="' + cls + '"><g class="coxa">' + peca("coxa", COXA, .44) +
-      '<g class="joelho" transform="translate(0,' + COXA + ')"><g transform="translate(0,140)">' + peca("tenis", 0, .44) + "</g>" + peca("canela", 140, .44) + "</g></g></g>";
+    return '<g class="' + cls + '"><g class="coxa">' + peca("coxa", COXA, .868) +
+      '<g class="joelho" transform="translate(0,' + COXA + ')"><g transform="translate(0,140)">' + peca("tenis", 0, .868) + "</g>" + peca("canela", 140, .868) + "</g></g></g>";
   }
   // tronco e cabeça nas coordenadas do desenho base (quadril em 206,292; ombro em 206,162)
   function tronco() {
-    return '<image href="boneca/l-tronco.webp" width="130" height="294" transform="translate(206,162) scale(.54) translate(-58.5,-31)"/>' +
-      '<g class="cabeca"><image href="boneca/l-cabeca.webp" width="164" height="194" transform="translate(222,152) scale(.5) translate(-84.5,-180)"/>' +
+    return '<image href="boneca/l-tronco.webp" width="130" height="294" transform="translate(206,84) scale(.867) translate(-58.5,-31)"/>' +
+      '<g class="cabeca"><image href="boneca/l-cabeca.webp" width="164" height="194" transform="translate(223,68) scale(.75) translate(-84.5,-180)"/>' +
       '<g class="olho"></g><path class="sobr" d=""/><path class="boca" d=""/><path class="boch" d=""/></g>';
   }
   function defs() {
@@ -121,9 +121,9 @@
           
           '<g class="pN">' + perna("pernaN") + "</g>" +
           '<g class="tronco"><g transform="translate(-206,-292)">' +
-            '<g transform="translate(186,158)" style="filter:brightness(.8) saturate(.92)">' + braco("bF") + "</g>" +
+            '<g transform="translate(186,80)" style="filter:brightness(.8) saturate(.92)">' + braco("bF") + "</g>" +
             tronco() +
-            '<g transform="translate(206,162)" class="bN-wrap">' + braco("bN") + "</g>" +
+            '<g transform="translate(206,84)" class="bN-wrap">' + braco("bN") + "</g>" +
           "</g></g>" +
         "</g></g>" +
         // trilha do movimento: caminho da parte que se mexe, com início e fim marcados
@@ -144,7 +144,7 @@
   /* ---------- poses e passos de cada exercício (vista de perfil) ---------- */
   // pose base: X,Y quadril; R rotação do corpo; incl inclinação do tronco; pernas [coxa, joelho] e braços {a,f,h}
   function base(o) { return Object.assign({ X: 206, Y: 292, R: 0, incl: 0, pN: [0, 0], pF: [0, 0], bN: { a: 0, f: 0, h: 0 }, bF: null, esf: 0, gar: false }, o || {}); }
-  function ombro(p, far) { var v = rot(far ? [-20, -134] : [0, -130], p.R + p.incl); return [p.X + v[0], p.Y + v[1]]; }
+  function ombro(p, far) { var v = rot(far ? [-20, -212] : [0, -208], p.R + p.incl); return [p.X + v[0], p.Y + v[1]]; }
   function bracoIK(p, H, lado, far) { var S = ombro(p, far), r = ik(S, H, L1, L2, lado), T = p.R + p.incl; return { a: norm(r[0] - T), f: norm(r[1] - r[0]), h: 0 }; }
   function quadrilMundo(p, far) { var v = rot(far ? [-6, 8] : [6, 10], p.R); return [p.X + v[0], p.Y + v[1]]; }
   function pernaIK(p, F, lado, far) { var Hq = quadrilMundo(p, far), r = ik(Hq, F, COXA, CANELA, lado); return [norm(r[0] - p.R), norm(r[1] - r[0])]; }
@@ -224,16 +224,16 @@
       ini: function (ex) { ex.H = [160, 412]; ex.F = [392, 604]; },
       passos: [
         { d: 3, t1: "Sente na ponta de uma cadeira firme", t2: "Mãos na borda do assento, do lado do quadril.", p: function (x, k, ex) { return cadPose(ex, 150, 392, 0); } },
-        { d: 3, t1: "Tire o quadril da cadeira e estique os braços", t2: "Joelhos dobrados, pés firmes no chão.", p: function (x, k, ex) { var j = suave(k / .8); return cadPose(ex, mix(150, 192, j), mix(392, 372, j), 0); } },
-        { d: 10, acao: true, per: 2.4, t1: "Dobre os cotovelos e desça o quadril", t2: "Só 5 a 10 cm. Suba esticando os braços.", p: function (x, k, ex) { var o = onda(x, 2.4); return cadPose(ex, 192, 372 + 28 * (1 - o), 1 - o); } },
-        { d: 3, erro: "ombro", t1: "Cuidado: não desça demais", t2: "Se sentir o ombro, pare e troque pelo coice.", p: function (x, k, ex) { return cadPose(ex, 192, 416, 0); } },
-        { d: 3, t1: "Sente de volta devagar", t2: "Isso é 1 série. Descanse e repita.", p: function (x, k, ex) { var j = suave(k / .8); return cadPose(ex, mix(192, 150, j), mix(372, 392, j), 0); } }
+        { d: 3, t1: "Tire o quadril da cadeira e estique os braços", t2: "Joelhos dobrados, pés firmes no chão.", p: function (x, k, ex) { var j = suave(k / .8); return cadPose(ex, mix(150, 192, j), mix(392, 338, j), 0); } },
+        { d: 10, acao: true, per: 2.4, t1: "Dobre os cotovelos e desça o quadril", t2: "Só 5 a 10 cm. Suba esticando os braços.", p: function (x, k, ex) { var o = onda(x, 2.4); return cadPose(ex, 192, 338 + 50 * (1 - o), 1 - o); } },
+        { d: 3, erro: "ombro", t1: "Cuidado: não desça demais", t2: "Se sentir o ombro, pare e troque pelo coice.", p: function (x, k, ex) { return cadPose(ex, 192, 430, 0); } },
+        { d: 3, t1: "Sente de volta devagar", t2: "Isso é 1 série. Descanse e repita.", p: function (x, k, ex) { var j = suave(k / .8); return cadPose(ex, mix(192, 150, j), mix(338, 392, j), 0); } }
       ]
     },
     prancha: {
       nome: "Prancha com toque no ombro", vista: "perfil", cam: [-6, -128, .7], props: [["tapete"]], reps: 8,
       ini: function (ex) {
-        var F = [70, 598], sl = Math.asin(150 / 428) / RAD, R = 90 - sl, up = [Math.sin(R * RAD), -Math.cos(R * RAD)];
+        var F = [70, 598], sl = Math.asin(200 / 506) / RAD, R = 90 - sl, up = [Math.sin(R * RAD), -Math.cos(R * RAD)];
         ex.Q = [F[0] + up[0] * 298, F[1] + up[1] * 298]; ex.R = R; ex.F = F;
         var S = ombro(base({ X: ex.Q[0], Y: ex.Q[1], R: R })); ex.H = [S[0] + 6, PISO - 14]; ex.HF = [S[0] - 14, PISO - 18];
       },
@@ -246,6 +246,9 @@
       ]
     }
   };
+  // corpo ficou mais alto com as peças na proporção certa: afasta a câmera mantendo os pés no lugar
+  Object.keys(AULAS).forEach(function (k) { var c = AULAS[k].cam, n = c[2] * .8; AULAS[k].cam = [c[0] + 206 * (c[2] - n), c[1] + 600 * (c[2] - n), n]; });
+  AULAS.prancha.cam[0] -= 34;
   function cadPose(ex, X, Y, esf) {
     var p = base({ X: X, Y: Y, incl: -4, esf: esf });
     p.bN = bracoIK(p, ex.H, -1); p.bF = bracoIK(p, [ex.H[0] - 16, ex.H[1] - 4], -1, true);
@@ -320,7 +323,7 @@
     var S = ombro(p), T = p.R + p.incl, du = dir(T + p.bN.a), E = [S[0] + du[0] * L1, S[1] + du[1] * L1];
     if (parte === "ombro") return S;
     if (parte === "cotovelo") return E;
-    if (parte === "cabeca") { var dc = dir(T + 180); return [S[0] + dc[0] * 120, S[1] + dc[1] * 120]; }
+    if (parte === "cabeca") { var dc = dir(T + 180); return [S[0] + dc[0] * 150, S[1] + dc[1] * 150]; }
     if (parte === "quadril") return [p.X, p.Y];
     var df = dir(T + p.bN.a + p.bN.f); return [E[0] + df[0] * L2, E[1] + df[1] * L2];
   }
