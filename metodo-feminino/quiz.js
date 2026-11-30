@@ -46,6 +46,9 @@
   function avancar() { ir(estado.i + 1); }
 
   function mostrarFeedback(texto, depois) {
+    var feitas = 1;
+    for (var k = 0; k < estado.i; k++) if (/unica|multipla|nome|numero/.test(R[k].tipo)) feitas++;
+    texto = texto.replace("{pct}", Math.min(99, Math.round((feitas / totalPerguntas) * 100)));
     fbTxt.innerHTML = txt(texto);
     fbBox.hidden = false;
     setTimeout(function () { fbBox.hidden = true; depois(); }, 2100);
@@ -163,7 +166,7 @@
 
   function resultado() {
     var r = estado.resp;
-    var pontos = ({ "-35": 0, "35": 1, "45": 2, "55": 3 }[r.idade] || 1) + (+r.tentativas || 0) + (r.incomodo === "tudo" ? 1 : 0) +
+    var pontos = ({ "-35": 0, "35": 1, "45": 2, "55": 3 }[r.idade] || 1) + Math.min(3, (r.tentou || []).filter(function (v) { return v !== "nada"; }).length) + (r.incomodo === "tudo" ? 1 : 0) +
       ({ sedentaria: 2, leve: 1, moderada: 0, ativa: -1 }[r.rotina] || 0) + (r.sono === "pouco" ? 1 : 0);
     var nivel = pontos <= 2 ? ["leve", 38] : pontos <= 5 ? ["moderado", 64] : ["profundo", 86];
     var imc = imcInfo(r);
@@ -189,8 +192,16 @@
     }
 
     var nome = esc(estado.nome);
+    var INC = { tchau: "ele balança quando você acena", pele: "a pele parece mole, sobrando", contorno: "falta contorno no seu braço" };
+    var ESC = { fotos: "em fotos", manga: "atrás de mangas compridas", praia: "na praia ou piscina", tchau: "na hora de dar tchau", festa: "em festas e casamentos" };
+    var esc1 = (r.esconde || []).map(function (v) { return ESC[v]; }).filter(Boolean);
+    var escTxt = esc1.length > 1 ? esc1.slice(0, -1).join(", ") + " e " + esc1[esc1.length - 1] : esc1[0];
+    var dor = (INC[r.incomodo] ? "Você contou que " + INC[r.incomodo] : r.incomodo === "tudo" ? "Você contou que o braço balança, a pele sobra e falta contorno" : "") ;
+    if (escTxt) dor += (dor ? ", e que já escondeu o braço " : "Você contou que já escondeu o braço ") + escTxt;
+    if (dor) dor += ". O plano abaixo foi montado para resolver exatamente isso.";
     return '<section class="tela"><p class="sobre">Seu resultado</p><h2>' + nome + ", o seu tríceps está <em>adormecido</em></h2>" +
       '<p class="sub">Não é só gordura e não é falta de esforço. É um músculo que ninguém te ensinou a acordar.</p>' +
+      (dor ? '<p class="sub dor-dela">' + dor + '</p>' : "") +
       '<div class="diag"><span class="rotulo">Nível de adormecimento</span><div class="nivel">' + nivel[0].charAt(0).toUpperCase() + nivel[0].slice(1) + '</div>' +
       '<div class="medidor"><span style="width:' + nivel[1] + '%"></span></div><div class="medidor-legenda"><span>Leve</span><span>Moderado</span><span>Profundo</span></div></div>' +
       (imc ? '<div class="ficha"><h3>Seu diagnóstico técnico</h3>' +
@@ -216,7 +227,7 @@
       '<div class="oferta"><p class="sobre">Método Feminino · 21 dias</p><h3>O método de bastidor, adaptado para você</h3><ul>' +
       "<li>21 aulas guiadas, de 10 a 20 min por dia (+100 exercícios no total)</li><li>Vídeo-aula animada de cada exercício</li><li>Versão leve de todos os movimentos</li>" +
       "<li>Bônus: Calendário dos 21 dias</li><li>Bônus: Treino Rápido Antes da Foto (5 minutos pra braços mais firmes na hora da foto)</li><li>Bônus: Playlist pra Treinar Animada (Músicas no ritmo certo pra cada fase do desafio)</li><li>Bônus: Checklist da Pele Firme</li></ul>" +
-      '<p class="preco-de">De ' + C.precoDe + '</p><p class="preco"><small>R$</small> ' + C.preco + '</p><p class="nota">com o cupom ' + C.cupom + ' · pagamento único · acesso imediato</p><p class="vagas-aviso">⏳ Vagas limitadas nesta turma</p>' +
+      '<p class="preco-de">De ' + C.precoDe + '</p><p class="preco"><small>R$</small> ' + C.preco + '</p><p class="nota">com o cupom ' + C.cupom + ' · pagamento único e 100% seguro · acesso imediato e vitalício</p><p class="vagas-aviso">⏳ Vagas limitadas nesta turma</p>' +
       '<a class="btn btn-ouro" id="cta" href="' + linkCheckout() + '">Quero minha vaga com desconto</a>' +
       '<div class="garantia"><span class="selo">7<small>dias</small></span><div><b>Garantia de 7 dias</b><p>Faça as primeiras aulas. Se não gostar, pede o reembolso e devolvemos 100% do valor.</p></div></div></div>' +
       "</section>";
