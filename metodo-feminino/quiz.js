@@ -201,8 +201,9 @@
         '<p class="ficha-dica">' + imc.dica + '</p>' +
         '<div class="combina"><span class="combina-ic">' + imc.combina.ic + '</span><div><small>Seu plano combina com</small><b>' + imc.combina.t + '</b><p>' + imc.combina.d + '</p></div></div>' + '<p class="ficha-obs">O IMC é uma referência geral da OMS e não substitui avaliação médica.</p></div>' : "") +
       '<div class="bonus-car"><p class="sobre">Seus 4 bônus</p><div class="bc-janela"><div class="bc-trilho" id="bc-trilho">' +
-        [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Bastidores do Desfile"], ["3-playlist", "Playlist de Passarela"], ["4-pele-firme", "Checklist da Pele Firme"]].map(function (b) {
-          return '<img src="assets/bonus/bonus-' + b[0] + '.webp" alt="Bônus: ' + b[1] + '" width="720" height="900" decoding="async">';
+        [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Treino Rápido Antes da Foto"], ["3-playlist", "Playlist pra Treinar Animada"], ["4-pele-firme", "Checklist da Pele Firme"]].map(function (b) {
+          var CAPA = { "2-bastidores": "/bonus/treino-rapido-antes-da-foto.png", "3-playlist": "/bonus/playlist-pra-treinar-animada.png" };
+          return '<img src=' + (CAPA[b[0]] ? '"' + CAPA[b[0]] + '" onerror="this.onerror=null;this.src=\'assets/bonus/bonus-' + b[0] + '.webp\'"' : '"assets/bonus/bonus-' + b[0] + '.webp"') + ' alt="Bônus: ' + b[1] + '" width="720" height="900" decoding="async">';
         }).join("") + '</div></div></div>' +
       '<div class="plano"><h3>Seu plano de 21 dias</h3><ul>' + plano.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul></div>" +
       '<div class="data-alvo">' + dataTxt + "</div>" +
@@ -213,11 +214,11 @@
         '<div class="cupom-ticket"><small>SEU CUPOM</small><b>' + C.cupom + '</b><span>de R$ 97 por R$ 37</span></div>' +
         '<p class="cupom-ok">✓ Já aplicado automaticamente no seu checkout</p></div>' +
       '<div class="oferta"><p class="sobre">Método Feminino · 21 dias</p><h3>O método de bastidor, adaptado para você</h3><ul>' +
-      "<li>21 dias de treino guiado, de 10 a 20 min por dia</li><li>Vídeo-aula animada de cada exercício</li><li>Versão leve de todos os movimentos</li>" +
-      "<li>Bônus: Calendário dos 21 dias</li><li>Bônus: Bastidores do Desfile (5 min antes da foto)</li><li>Bônus: Playlist de Passarela</li><li>Bônus: Checklist da Pele Firme</li></ul>" +
+      "<li>21 aulas guiadas, de 10 a 20 min por dia (+100 exercícios no total)</li><li>Vídeo-aula animada de cada exercício</li><li>Versão leve de todos os movimentos</li>" +
+      "<li>Bônus: Calendário dos 21 dias</li><li>Bônus: Treino Rápido Antes da Foto (5 minutos pra braços mais firmes na hora da foto)</li><li>Bônus: Playlist pra Treinar Animada (Músicas no ritmo certo pra cada fase do desafio)</li><li>Bônus: Checklist da Pele Firme</li></ul>" +
       '<p class="preco-de">De ' + C.precoDe + '</p><p class="preco"><small>R$</small> ' + C.preco + '</p><p class="nota">com o cupom ' + C.cupom + ' · pagamento único · acesso imediato</p><p class="vagas-aviso">⏳ Vagas limitadas nesta turma</p>' +
       '<a class="btn btn-ouro" id="cta" href="' + linkCheckout() + '">Quero minha vaga com desconto</a>' +
-      '<div class="garantia"><span class="selo">7<small>dias</small></span><div><b>Garantia incondicional de 7 dias</b><p>Faça os primeiros treinos, use o app e sinta o braço acordar. Se por qualquer motivo achar que não é pra você, é só pedir o reembolso em até 7 dias e devolvemos 100% do valor. Sem perguntas e sem burocracia. O risco é todo nosso.</p></div></div></div>' +
+      '<div class="garantia"><span class="selo">7<small>dias</small></span><div><b>Garantia de 7 dias</b><p>Faça as primeiras aulas. Se não gostar, pede o reembolso e devolvemos 100% do valor.</p></div></div></div>' +
       "</section>";
   }
 

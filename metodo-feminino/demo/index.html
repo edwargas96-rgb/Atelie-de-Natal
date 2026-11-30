@@ -60,7 +60,8 @@ h3{font:600 16px Georgia,serif;color:var(--vinho);margin:18px 0 10px}
   for (var d = 1; d <= 21; d++) h += '<button class="dia ' + (d === 1 ? "on" : "lock") + '" data-d="' + d + '"><span>' + d + "</span></button>";
   $("dias").innerHTML = h;
   $("bonus").innerHTML = ["1-calendario", "2-bastidores", "3-playlist", "4-pele-firme"].map(function (b) {
-    return '<button class="bn"><img src="../assets/bonus/bonus-' + b + '.webp" alt="" loading="lazy"><em><b>🔒</b>Liberado após a inscrição</em></button>';
+    var CAPA = { "2-bastidores": "/bonus/treino-rapido-antes-da-foto.png", "3-playlist": "/bonus/playlist-pra-treinar-animada.png" };
+    return '<button class="bn"><img src="' + (CAPA[b] ? CAPA[b] + '" onerror="this.onerror=null;this.src=\'../assets/bonus/bonus-' + b + '.webp\'' : '../assets/bonus/bonus-' + b + '.webp') + '" alt="" loading="lazy"><em><b>🔒</b>Liberado após a inscrição</em></button>';
   }).join("");
   document.addEventListener("click", function (ev) {
     avisa();
