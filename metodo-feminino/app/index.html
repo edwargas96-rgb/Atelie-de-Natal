@@ -362,7 +362,7 @@
 
 
   /* vídeo do treino do dia, bônus e grupo VIP (entram em todas as telas do dia) */
-  var BONUS = [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Bastidores do Desfile"], ["3-playlist", "Playlist de Passarela"], ["4-pele-firme", "Checklist da Pele Firme"]];
+  var BONUS = [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Treino Rápido Antes da Foto"], ["3-playlist", "Playlist pra Treinar Animada"], ["4-pele-firme", "Checklist da Pele Firme"]];
   function render() {
     render0();
     var cab = app.querySelector(".dia-cab");
@@ -373,7 +373,8 @@
       cab.after(v);
     }
     app.insertAdjacentHTML("beforeend", '<div class="secao"><h2>Seus bônus</h2><div class="bonus-grade">' + BONUS.map(function (b) {
-      return '<a class="bonus-item" href="bonus.html?b=' + b[0] + '"><img src="../assets/bonus/bonus-' + b[0] + '.webp" alt="' + b[1] + '" loading="lazy"></a>';
+      var CAPA = { "2-bastidores": "/bonus/treino-rapido-antes-da-foto.png", "3-playlist": "/bonus/playlist-pra-treinar-animada.png" };
+      return '<a class="bonus-item" href="bonus.html?b=' + b[0] + '"><img src=' + (CAPA[b[0]] ? '"' + CAPA[b[0]] + '" onerror="this.onerror=null;this.src=\'../assets/bonus/bonus-' + b[0] + '.webp\'"' : '"../assets/bonus/bonus-' + b[0] + '.webp"') + ' alt="' + b[1] + '" loading="lazy"></a>';
     }).join("") + "</div></div>" +
       '<div class="secao vip"><h2>👑 Grupo VIP</h2><p>Acompanhamento no grupo, desafios extras todo mês e receitas novas. <b>R$ 14,90/mês</b>, cancele quando quiser.</p>' +
       '<a class="btn" style="text-decoration:none;text-align:center" href="' + (window.VIP_LINK || "#") + '">Quero entrar no VIP</a></div>');
