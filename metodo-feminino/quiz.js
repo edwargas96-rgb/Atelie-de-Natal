@@ -253,8 +253,15 @@
 
     if (s.tipo === "nome") {
       var inp = document.getElementById("nome"), b = document.getElementById("btn-nome");
-      inp.addEventListener("input", function () { b.disabled = !inp.value.trim(); });
-      inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && inp.value.trim()) b.click(); });
+      // nome: só letras (sem números) e pelo menos 2 letras no primeiro nome
+      var nomeOk = function () { var v = inp.value.trim(); return /^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/.test(v) && v.split(" ")[0].replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "").length >= 2; };
+      inp.addEventListener("input", function () {
+        var limpo = inp.value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' -]/g, "");
+        if (limpo !== inp.value) inp.value = limpo;
+        b.disabled = !nomeOk();
+      });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && nomeOk()) b.click(); });
+      b.disabled = !nomeOk();
       setTimeout(function () { inp.focus(); }, 300);
     }
     if (s.tipo === "numero") {
