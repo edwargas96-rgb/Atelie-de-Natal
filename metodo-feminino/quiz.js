@@ -97,7 +97,7 @@
     },
     video: function (s) {
       return '<section class="tela"><p class="sobre">' + s.sobre + "</p><h2>" + txt(s.titulo) + "</h2>" + (s.sub ? '<p class="sub">' + s.sub + "</p>" : "") +
-        (s.src ? '<div class="video real"><div class="video-tela"><video src="' + s.src + '" poster="' + (s.poster || "") + '" autoplay muted loop playsinline preload="auto"></video></div></div>' :
+        (s.src ? '<div class="video real"><div class="video-tela"><video src="' + s.src + '" poster="' + (s.poster || "") + '" autoplay muted loop playsinline preload="auto" id="aula-video"></video>' + '<button class="vsl-som" id="aula-som" style="top:44px;bottom:auto" hidden>🔊 Toque para ouvir</button></div></div>' :
         '<div class="video" id="video"><div class="video-tela">' + window.Ilustra(s.anim) +
         '<span class="video-tag">Aula</span><span class="video-rotulo">' + esc(s.rotulo) + '</span><span class="video-barra"></span></div>' +
         '<button class="video-play" data-ac="play" aria-label="Assistir">▶</button></div>') +
@@ -271,6 +271,15 @@
       setTimeout(function () { n.focus(); }, 300);
     }
     if (s.tipo === "carregando") carregar(s);
+    if (s.tipo === "video" && s.src) {
+      // aula com narração: tenta tocar com som (veio de um toque); se o navegador barrar, toca mudo e mostra o botão
+      var av = document.getElementById("aula-video"), as = document.getElementById("aula-som");
+      var comSom = function () { av.muted = false; av.loop = false; av.currentTime = 0; as.hidden = true; return av.play(); };
+      var p = comSom();
+      if (p && p.catch) p.catch(function () { av.muted = true; av.loop = true; av.play().catch(function () {}); as.hidden = false; });
+      as.addEventListener("click", function () { comSom(); track("AulaSom"); });
+      av.addEventListener("click", function () { if (av.muted) comSom(); });
+    }
     if (s.tipo === "app" && !window.__demoOuve) {
       window.__demoOuve = 1;
       window.addEventListener("message", function (e) { if (e.data === "demo-app-toque") { track("DemoApp"); var sl = document.getElementById("cel-selo"); if (sl) sl.hidden = true; } });
