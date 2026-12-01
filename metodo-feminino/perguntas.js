@@ -184,7 +184,7 @@ window.ROTEIRO = [
     sobre: "Aula 1 · O músculo dormindo",
     titulo: "Veja o que acontece com a parte de trás do seu braço",
     anim: "mecanismo",
-    src: "assets/aula1-musculo-dormindo.mp4", poster: "assets/aula1-capa.webp",
+    src: "assets/aula1-musculo-dormindo-voz.mp4", poster: "assets/aula1-capa.webp",
     rotulo: "VÍDEO: animação do tríceps adormecido acordando (15–30s). Personagem do app.",
     botao: "Continuar"
   },
