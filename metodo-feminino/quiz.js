@@ -18,7 +18,8 @@
   }
   // Ganchos de rastreamento (Pixel do Meta, se estiver instalado)
   function track(ev, dados) {
-    try { if (window.fbq) window.fbq("trackCustom", ev, dados || {}); } catch (e) {}
+    var padrao = /^(PageView|ViewContent|Lead|InitiateCheckout|Purchase|CompleteRegistration)$/.test(ev);
+    try { if (window.fbq) window.fbq(padrao ? "track" : "trackCustom", ev, dados || {}); } catch (e) {}
   }
 
   function slotImagem(s) {
@@ -270,7 +271,11 @@
       n.addEventListener("keydown", function (e) { if (e.key === "Enter" && !bn.disabled) bn.click(); });
       setTimeout(function () { n.focus(); }, 300);
     }
-    if (s.tipo === "carregando") carregar(s);
+    if (s.tipo === "carregando") {
+      // terminou de responder o quiz
+      if (!window.__lead) { window.__lead = 1; track("Lead", { content_name: "Quiz completo" }); }
+      carregar(s);
+    }
     if (s.tipo === "video" && s.src) {
       // aula com narração: tenta tocar com som (veio de um toque); se o navegador barrar, toca mudo e mostra o botão
       var av = document.getElementById("aula-video"), as = document.getElementById("aula-som");
@@ -290,9 +295,11 @@
       tr.innerHTML += tr.innerHTML;
       tr.addEventListener("touchstart", function () { tr.classList.add("pausa"); }, { passive: true });
       tr.addEventListener("touchend", function () { tr.classList.remove("pausa"); });
-      track("QuizResultado", estado.resp);
+      // sem respostas nos parâmetros: peso/altura/idade não vão pro Meta
+      track("ViewContent", { content_name: "Resultado do quiz" });
+      track("QuizResultado");
       var cta = document.getElementById("cta");
-      cta.addEventListener("click", function () { track("InitiateCheckout"); });
+      cta.addEventListener("click", function () { track("InitiateCheckout", { value: 37, currency: "BRL" }); });
       // repassa UTMs da página para o checkout
       cta.href = linkCheckout();
     }
