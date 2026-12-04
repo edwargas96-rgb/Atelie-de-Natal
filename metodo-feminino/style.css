@@ -361,3 +361,7 @@ body { background: radial-gradient(120% 60% at 50% 0%, #fbe9ea 0%, var(--fundo) 
 .garantia .selo small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .06em; }
 .garantia b { color: var(--vinho, #6e2a35); font-size: 15px; }
 .garantia p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--tinta-2, #6b5a57); }
+
+.prova-social { text-align: center; margin: 0 0 14px; padding: 12px 14px; border-radius: 16px; background: #fffaf5; box-shadow: var(--sombra); }
+.prova-social b { display: block; font-family: var(--serif, "Cormorant Garamond", serif); font-size: 30px; color: var(--vinho, #6e2a35); line-height: 1.1; }
+.prova-social span { font-size: 14px; color: var(--tinta-2, #6b5a57); }

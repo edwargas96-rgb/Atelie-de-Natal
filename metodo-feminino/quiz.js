@@ -206,6 +206,7 @@
         }).join("") + '</div></div></div>' +
       '<div class="plano"><h3>Seu plano de 21 dias</h3><ul>' + plano.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul></div>" +
       '<div class="data-alvo">' + dataTxt + "</div>" +
+      '<div class="prova-social"><b>+400 mulheres</b><span>já estão fazendo as aulas do Método Feminino</span></div>' +
       '<div class="cupom"><span class="cupom-ic">🎁</span><p class="sobre">Um presente pra você</p>' +
         '<h3>Parabéns' + (estado.nome ? ', ' + esc(estado.nome) : '') + '!</h3>' +
         '<p>Você chegou até aqui porque decidiu cuidar de você, e isso já é o primeiro passo. Poucas mulheres param para olhar para si mesmas com esse carinho.</p>' +
