@@ -54,7 +54,12 @@ window.ROTEIRO = [
       { t: "45 a 54", v: "45" },
       { t: "55 ou mais", v: "55" }
     ],
-    fb: "Ótimo. O método foi adaptado justamente para essa fase do corpo."
+    fb: {
+      "-35": "Parabéns por querer fortalecer os braços desde cedo! O método também é para você: quanto antes começar, mais fácil manter o braço firme e bonito.",
+      "35": "Ótimo. O método foi adaptado justamente para essa fase do corpo.",
+      "45": "Ótimo. O método foi adaptado justamente para essa fase do corpo.",
+      "55": "Ótimo. O método foi adaptado justamente para essa fase do corpo."
+    }
   },
   {
     tipo: "unica", chave: "rotina",
