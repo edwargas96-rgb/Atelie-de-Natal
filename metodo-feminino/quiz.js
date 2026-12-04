@@ -30,6 +30,27 @@
     }).join("");
     return '<div class="ad-car"><div class="ad-janela"><div class="ad-trilho">' + itens + itens + '</div></div><p class="ad-nota">Mulheres da turma piloto do Método Feminino</p></div>';
   }
+  // roda sozinho; a pessoa pode arrastar para frente e para trás; ao soltar, volta a rodar
+  function autoCarrossel(j) {
+    var mexendo = false, volta = null, pos = j.scrollLeft, ult = performance.now();
+    function segura() { mexendo = true; clearTimeout(volta); }
+    function solta() { clearTimeout(volta); volta = setTimeout(function () { mexendo = false; pos = j.scrollLeft; }, 1200); }
+    j.addEventListener("touchstart", segura, { passive: true });
+    j.addEventListener("touchend", solta, { passive: true });
+    j.addEventListener("pointerdown", segura);
+    j.addEventListener("pointerup", solta);
+    j.addEventListener("wheel", function () { segura(); solta(); }, { passive: true });
+    (function q(t) {
+      if (!j.isConnected) return;
+      var dt = Math.min(64, t - ult); ult = t;
+      var meio = j.scrollWidth / 2;
+      if (!mexendo) { pos += dt * .035; j.scrollLeft = pos; }
+      else pos = j.scrollLeft;
+      if (j.scrollLeft >= meio) { pos -= meio; j.scrollLeft = pos; }
+      else if (j.scrollLeft <= 0 && mexendo) { pos += meio; j.scrollLeft = pos; }
+      requestAnimationFrame(q);
+    })(ult);
+  }
   function slotImagem(s) {
     if (s.antesDepois) return carrosselAD(s);
     if (s.foto) return '<div class="foto"><img decoding="async" src="' + s.foto + '" alt="' + esc(s.fotoAlt || "") + '" width="1448" height="1086" fetchpriority="high"></div>';
@@ -281,6 +302,7 @@
       n.addEventListener("keydown", function (e) { if (e.key === "Enter" && !bn.disabled) bn.click(); });
       setTimeout(function () { n.focus(); }, 300);
     }
+    var adj = document.querySelector(".ad-janela"); if (adj) autoCarrossel(adj);
     if (s.tipo === "carregando") {
       // terminou de responder o quiz
       if (!window.__lead) { window.__lead = 1; track("Lead", { content_name: "Quiz completo" }); }
