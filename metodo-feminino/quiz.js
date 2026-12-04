@@ -22,7 +22,16 @@
     try { if (window.fbq) window.fbq(padrao ? "track" : "trackCustom", ev, dados || {}); } catch (e) {}
   }
 
+  // carrossel de antes e depois (turma piloto), rodando sozinho
+  function carrosselAD(s) {
+    if (!s.antesDepois) return "";
+    var itens = s.antesDepois.map(function (x) {
+      return '<figure class="ad-item"><img src="assets/resultados/' + x[0] + '.webp" alt="Antes e depois de ' + esc(x[1]) + '" width="480" height="640" decoding="async"><figcaption><b>' + esc(x[1]) + '</b><span>antes · depois</span></figcaption></figure>';
+    }).join("");
+    return '<div class="ad-car"><div class="ad-janela"><div class="ad-trilho">' + itens + itens + '</div></div><p class="ad-nota">Mulheres da turma piloto do Método Feminino</p></div>';
+  }
   function slotImagem(s) {
+    if (s.antesDepois) return carrosselAD(s);
     if (s.foto) return '<div class="foto"><img decoding="async" src="' + s.foto + '" alt="' + esc(s.fotoAlt || "") + '" width="1448" height="1086" fetchpriority="high"></div>';
     if (!s.img) return "";
     return '<div class="img-slot">' + window.Ilustra(s.img) + '<span class="etiqueta">' + esc(s.imgDesc || "IMAGEM") + "</span></div>";

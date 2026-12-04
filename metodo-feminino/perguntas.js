@@ -304,7 +304,10 @@ window.ROTEIRO = [
   },
   {
     tipo: "unica", chave: "pronta",
-    titulo: "Você está disposta a se dedicar 21 dias por você?",
+    titulo: "Você está disposta a se dedicar 21 dias por você e ter resultados como esses?",
+    antesDepois: [
+      ["adriele", "Adriele (SP)"], ["mara", "Mara (RJ)"], ["ilda", "Ilda (RS)"], ["juliana", "Juliana (SP)"], ["ivone", "Ivone (MT)"]
+    ],
     opcoes: [
       { t: "Sim, estou pronta", v: "sim" },
       { t: "Sim, se for algo simples", v: "simples" }

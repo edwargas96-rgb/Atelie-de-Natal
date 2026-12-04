@@ -365,3 +365,16 @@ body { background: radial-gradient(120% 60% at 50% 0%, #fbe9ea 0%, var(--fundo) 
 .prova-social { text-align: center; margin: 0 0 14px; padding: 12px 14px; border-radius: 16px; background: #fffaf5; box-shadow: var(--sombra); }
 .prova-social b { display: block; font-family: var(--serif, "Cormorant Garamond", serif); font-size: 30px; color: var(--vinho, #6e2a35); line-height: 1.1; }
 .prova-social span { font-size: 14px; color: var(--tinta-2, #6b5a57); }
+
+/* antes e depois da turma piloto */
+.ad-car { margin: 4px -16px 14px; }
+.ad-janela { overflow: hidden; }
+.ad-trilho { display: flex; gap: 10px; width: max-content; padding: 4px 16px 8px; animation: rodar 30s linear infinite; }
+.ad-trilho:active { animation-play-state: paused; }
+.ad-item { margin: 0; width: 190px; flex: none; background: #fffaf5; border-radius: 16px; overflow: hidden; box-shadow: var(--sombra); }
+.ad-item img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
+.ad-item figcaption { padding: 6px 10px 8px; text-align: center; }
+.ad-item b { display: block; font-size: 14px; color: var(--vinho, #6e2a35); }
+.ad-item span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2, #6b5a57); }
+.ad-nota { text-align: center; font-size: 12px; color: var(--tinta-2, #6b5a57); margin: 2px 16px 0; }
+@media (prefers-reduced-motion: reduce) { .ad-trilho { animation-duration: 90s; } }
