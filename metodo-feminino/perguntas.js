@@ -26,11 +26,9 @@ window.ROTEIRO = [
     titulo: "Aprenda em <em>21 dias</em>, com aulas guiadas, o método que as <em>modelos escondem</em> para ter braços firmes",
     bullets: [
       "Adaptado para mulheres 35+",
-      "Acesso imediato e vitalício",
       "Garantia de 7 dias",
       "4 bônus exclusivos",
-      "Só 10 a 20 min por dia",
-      "Pagamento 100% seguro"
+      "Só 10 a 20 min por dia"
     ],
     foto: "assets/capa.webp",
     fotoAlt: "Modelo de vestido rosé caminhando na passarela",
@@ -56,8 +54,36 @@ window.ROTEIRO = [
       { t: "45 a 54", v: "45" },
       { t: "55 ou mais", v: "55" }
     ],
-    fb: "Ótimo. O método foi adaptado justamente para essa fase do corpo."
+    fb: {
+      "-35": "Parabéns por querer fortalecer os braços desde cedo! O método também é para você: quanto antes começar, mais fácil manter o braço firme e bonito.",
+      "35": "Ótimo. O método foi adaptado justamente para essa fase do corpo.",
+      "45": "Ótimo. O método foi adaptado justamente para essa fase do corpo.",
+      "55": "Ótimo. O método foi adaptado justamente para essa fase do corpo."
+    }
   },
+  {
+    tipo: "unica", chave: "rotina",
+    titulo: "Como é o seu esforço físico no dia a dia?",
+    opcoes: [
+      { e: "🛋️", t: "Passo a maior parte do dia sentada", v: "sedentaria" },
+      { e: "🧺", t: "Ando um pouco e faço tarefas de casa", v: "leve" },
+      { e: "🚶‍♀️", t: "Caminho ou me exercito 1 a 2x por semana", v: "moderada" },
+      { e: "🏃‍♀️", t: "Me exercito 3x ou mais por semana", v: "ativa" }
+    ],
+    fb: "Anotado. Isso define o ritmo da sua Fase 1 e já entrou no seu diagnóstico ({pct}% pronto).",
+    fbSempre: true
+  },
+  {
+    tipo: "unica", chave: "sono",
+    titulo: "Quantas horas você costuma dormir por noite?",
+    opcoes: [
+      { t: "Menos de 6 horas", v: "pouco" },
+      { t: "De 6 a 7 horas", v: "medio" },
+      { t: "8 horas ou mais", v: "bom" }
+    ],
+    fb: "É no descanso que o músculo se recupera. Vamos considerar isso no seu plano."
+  },
+
   {
     tipo: "unica", chave: "incomodo",
     titulo: "O que mais te incomoda no seu braço hoje?",
@@ -79,7 +105,8 @@ window.ROTEIRO = [
       { t: "Na hora de dar tchau", v: "tchau" },
       { t: "Em festas e casamentos", v: "festa" }
     ],
-    fb: "Você não está sozinha. Esse é o incômodo mais comum entre as mulheres que fazem este teste."
+    fb: "Você não está sozinha. Esse é o incômodo mais comum entre as mulheres que fazem este teste. Já anotamos no seu diagnóstico.",
+    fbSempre: true
   },
   {
     tipo: "unica", chave: "foto",
@@ -119,16 +146,6 @@ window.ROTEIRO = [
 
   /* ---------- P2 · PROMISE (não é culpa dela) ---------- */
   {
-    tipo: "unica", chave: "tentativas",
-    titulo: "Quantas vezes você já tentou firmar o braço?",
-    opcoes: [
-      { t: "Nunca tentei de verdade", v: "0" },
-      { t: "Uma ou duas vezes", v: "1" },
-      { t: "Várias vezes", v: "2" },
-      { t: "Já perdi a conta", v: "3" }
-    ]
-  },
-  {
     tipo: "multipla", chave: "tentou",
     titulo: "O que você já tentou?",
     sub: "Pode marcar mais de uma.",
@@ -139,7 +156,9 @@ window.ROTEIRO = [
       { t: "Dieta", v: "dieta" },
       { t: "Procedimento estético", v: "estetica" },
       { t: "Nada ainda", v: "nada" }
-    ]
+    ],
+    fb: "Anotado. Já sabemos o que não funcionou pra você e vamos fazer diferente ({pct}% do diagnóstico pronto).",
+    fbSempre: true
   },
   {
     tipo: "unica", chave: "culpa",
@@ -170,7 +189,7 @@ window.ROTEIRO = [
     sobre: "Aula 1 · O músculo dormindo",
     titulo: "Veja o que acontece com a parte de trás do seu braço",
     anim: "mecanismo",
-    src: "assets/aula1-musculo-dormindo.mp4", poster: "assets/aula1-capa.webp",
+    src: "assets/aula1-musculo-dormindo-voz.mp4", poster: "assets/aula1-capa.webp",
     rotulo: "VÍDEO: animação do tríceps adormecido acordando (15–30s). Personagem do app.",
     botao: "Continuar"
   },
@@ -195,10 +214,11 @@ window.ROTEIRO = [
       { t: "Sim, ou tenho tendinite", v: "sim" }
     ],
     fb: {
-      nao: "Perfeito, você vai poder seguir a versão completa.",
-      asvezes: "Todo exercício tem uma versão leve, sentada ou sem peso. Você vai treinar sem forçar.",
-      sim: "Todo exercício tem uma versão leve, sentada ou sem peso. Você vai treinar sem forçar."
-    }
+      nao: "Perfeito, seu plano vai usar a versão completa ({pct}% do diagnóstico pronto).",
+      asvezes: "Anotado: seu plano vai usar a versão leve, sentada ou sem peso ({pct}% do diagnóstico pronto).",
+      sim: "Anotado: seu plano vai usar a versão leve, sentada ou sem peso. Você vai treinar sem forçar ({pct}% do diagnóstico pronto)."
+    },
+    fbSempre: true
   },
   {
     tipo: "unica", chave: "tempo",
@@ -245,7 +265,7 @@ window.ROTEIRO = [
     tipo: "info",
     sobre: "Diagnóstico técnico",
     titulo: "Agora, alguns dados para o seu <em>diagnóstico</em>",
-    texto: "Com sua altura, peso e rotina, calculamos o seu <strong>IMC</strong> e ajustamos a intensidade do plano ao seu corpo. Leva 20 segundos.",
+    texto: "Com sua altura e seu peso, calculamos o seu <strong>IMC</strong> e ajustamos a intensidade do plano ao seu corpo. Leva 20 segundos.",
     botao: "Vamos lá"
   },
   {
@@ -259,28 +279,6 @@ window.ROTEIRO = [
     sub: "Fica só entre nós. Usamos para calcular seu IMC.",
     unidade: "kg", min: 35, max: 220, placeholder: "Ex.: 70"
   },
-  {
-    tipo: "unica", chave: "rotina",
-    titulo: "Como é o seu esforço físico no dia a dia?",
-    opcoes: [
-      { e: "🛋️", t: "Passo a maior parte do dia sentada", v: "sedentaria" },
-      { e: "🧺", t: "Ando um pouco e faço tarefas de casa", v: "leve" },
-      { e: "🚶‍♀️", t: "Caminho ou me exercito 1 a 2x por semana", v: "moderada" },
-      { e: "🏃‍♀️", t: "Me exercito 3x ou mais por semana", v: "ativa" }
-    ],
-    fb: "Anotado. Isso define o ritmo da sua Fase 1."
-  },
-  {
-    tipo: "unica", chave: "sono",
-    titulo: "Quantas horas você costuma dormir por noite?",
-    opcoes: [
-      { t: "Menos de 6 horas", v: "pouco" },
-      { t: "De 6 a 7 horas", v: "medio" },
-      { t: "8 horas ou mais", v: "bom" }
-    ],
-    fb: "É no descanso que o músculo se recupera. Vamos considerar isso no seu plano."
-  },
-
   /* ---------- P4 · PUSH (data e decisão) ---------- */
   {
     tipo: "unica", chave: "data",

@@ -21,8 +21,9 @@ ol{padding-left:20px}li{margin:6px 0}
 <script>
 (function () {
   var b = new URLSearchParams(location.search).get("b") || "1-calendario", T = window.TREINO, h = "";
-  var titulos = { "1-calendario": "Calendário dos 21 Dias", "2-bastidores": "Bastidores do Desfile", "3-playlist": "Playlist de Passarela", "4-pele-firme": "Checklist da Pele Firme" };
-  h += '<a class="volta" href="./">← Voltar ao app</a><img class="capa" src="../assets/bonus/bonus-' + b + '.webp" alt=""><h1>' + titulos[b] + "</h1>";
+  var CAPA = { "2-bastidores": "/bonus/treino-rapido-antes-da-foto.png", "3-playlist": "/bonus/playlist-pra-treinar-animada.png" };
+  var titulos = { "1-calendario": "Calendário dos 21 Dias", "2-bastidores": "Treino Rápido Antes da Foto", "3-playlist": "Playlist pra Treinar Animada", "4-pele-firme": "Checklist da Pele Firme" };
+  h += '<a class="volta" href="./">← Voltar ao app</a><img class="capa" src="' + (CAPA[b] ? CAPA[b] + '" onerror="this.onerror=null;this.src=\'../assets/bonus/bonus-' + b + '.webp\'' : '../assets/bonus/bonus-' + b + '.webp') + '" alt=""><h1>' + titulos[b] + "</h1>";
   if (b === "1-calendario") {
     h += "<p>Imprima ou deixe aberto no celular. Marque cada dia feito.</p>";
     for (var f = 1; f <= 3; f++) {
@@ -35,7 +36,7 @@ ol{padding-left:20px}li{margin:6px 0}
       h += "</table></div>";
     }
   } else if (b === "2-bastidores") {
-    h += "<p>O que fazemos nos 5 minutos antes de entrar na foto. Funciona em qualquer evento, festa ou foto de família.</p>";
+    h += "<p>5 minutos pra braços mais firmes na hora da foto. Funciona em qualquer evento, festa ou foto de família.</p>";
     [["Ative o tríceps", "15 pulsinhos pra trás de cada lado, 2 minutos antes. O músculo fica levemente contraído e o braço parece mais firme."],
      ["Braço longe do corpo", "Nunca encoste o braço no tronco: ele \"espalha\" e parece maior. Deixe um espacinho, a mão na cintura ou segurando algo."],
      ["Cotovelo levemente dobrado", "Braço esticado e reto pesa na foto. Dobre um pouquinho e vire o cotovelo pra trás."],
@@ -45,7 +46,7 @@ ol{padding-left:20px}li{margin:6px 0}
      ["Respire e solte", "Solte o ar logo antes do clique. Rosto relaxado, sorriso de verdade."]
     ].forEach(function (x, i) { h += "<div class=card><b>" + (i + 1) + ". " + x[0] + "</b><br>" + x[1] + "</div>"; });
   } else if (b === "3-playlist") {
-    h += "<p>Músicas com o ritmo certo pra treinar: animadas, mas sem pressa. Toque no nome para abrir no Spotify.</p><div class='card musica'><ol>";
+    h += "<p>Músicas no ritmo certo pra cada fase do desafio. Toque no nome para abrir no Spotify.</p><div class='card musica'><ol>";
     [["Dua Lipa", "Levitating"], ["Beyoncé", "Break My Soul"], ["Anitta", "Envolver"], ["Lady Gaga", "Rain On Me"], ["Ivete Sangalo", "Sorte Grande"], ["Madonna", "Vogue"],
      ["Pabllo Vittar", "Zap Zum"], ["Kylie Minogue", "Padam Padam"], ["Ludmilla", "Maldivas"], ["Rihanna", "Only Girl (In the World)"], ["Ana Castela", "Nosso Quadro"], ["Taylor Swift", "Shake It Off"],
      ["Marina Sena", "Por Supuesto"], ["Whitney Houston", "I Wanna Dance with Somebody"], ["Gloria Gaynor", "I Will Survive"]

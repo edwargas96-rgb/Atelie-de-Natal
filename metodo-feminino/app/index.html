@@ -5,7 +5,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   /* Layout: app de celular. Faixa de bolinhas dos 21 dias no topo, painel de XP/sequência, treino guiado um exercício por vez. Visual único (claro) da marca do quiz. */
   :root {
@@ -152,8 +152,14 @@
   .video-dia video { width: 100%; margin-top: 10px; border-radius: 12px; background: #000; aspect-ratio: 9/16; max-height: 70vh; }
   .bonus-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .bonus-item img { width: 100%; border-radius: 14px; display: block; aspect-ratio: 4/5; object-fit: cover; box-shadow: 0 4px 14px rgba(110,42,53,.12); }
-  .vip { background: linear-gradient(135deg, #fbe3e6, #f3e3c8); border-radius: 18px; padding: 16px; }
-  .vip p { margin: 0 0 12px; }
+  .vip { position: relative; overflow: hidden; background: #fffaf5; border-radius: 18px; padding: 0 0 16px; text-align: center; border: 2px solid #1d1d1d; }
+  .vip .faixa { height: 26px; background: repeating-linear-gradient(-45deg, #f5c400 0 18px, #1d1d1d 18px 36px); }
+  .vip .faixa.baixo { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; }
+  .vip h2 { margin: 14px 16px 2px; }
+  .vip .breve { display: inline-block; background: #f5c400; color: #1d1d1d; font: 800 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 8px; }
+  .vip p { margin: 0 16px 12px; }
+  .vip .btn { margin: 0 16px 8px; width: calc(100% - 32px); }
+  .vip .vip-ok { margin: 0 16px 8px; padding: 12px; border-radius: 14px; background: #fff3c4; color: #1d1d1d; font-weight: 700; }
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   body:not([data-aba="treino"]) .aba-treino, body:not([data-aba="receitas"]) .aba-receitas, body:not([data-aba="bonus"]) .aba-bonus, body:not([data-aba="perfil"]) .aba-perfil { display: none !important; }
   body:not([data-aba="treino"]) .bolinhas { display: none; }
@@ -362,7 +368,7 @@
 
 
   /* vídeo do treino do dia, bônus e grupo VIP (entram em todas as telas do dia) */
-  var BONUS = [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Bastidores do Desfile"], ["3-playlist", "Playlist de Passarela"], ["4-pele-firme", "Checklist da Pele Firme"]];
+  var BONUS = [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Treino Rápido Antes da Foto"], ["3-playlist", "Playlist pra Treinar Animada"], ["4-pele-firme", "Checklist da Pele Firme"]];
   function render() {
     render0();
     var cab = app.querySelector(".dia-cab");
@@ -373,11 +379,24 @@
       cab.after(v);
     }
     app.insertAdjacentHTML("beforeend", '<div class="secao"><h2>Seus bônus</h2><div class="bonus-grade">' + BONUS.map(function (b) {
-      return '<a class="bonus-item" href="bonus.html?b=' + b[0] + '"><img src="../assets/bonus/bonus-' + b[0] + '.webp" alt="' + b[1] + '" loading="lazy"></a>';
+      var CAPA = { "2-bastidores": "/bonus/treino-rapido-antes-da-foto.png", "3-playlist": "/bonus/playlist-pra-treinar-animada.png" };
+      return '<a class="bonus-item" href="bonus.html?b=' + b[0] + '"><img src=' + (CAPA[b[0]] ? '"' + CAPA[b[0]] + '" onerror="this.onerror=null;this.src=\'../assets/bonus/bonus-' + b[0] + '.webp\'"' : '"../assets/bonus/bonus-' + b[0] + '.webp"') + ' alt="' + b[1] + '" loading="lazy"></a>';
     }).join("") + "</div></div>" +
-      '<div class="secao vip"><h2>👑 Grupo VIP</h2><p>Acompanhamento no grupo, desafios extras todo mês e receitas novas. <b>R$ 14,90/mês</b>, cancele quando quiser.</p>' +
-      '<a class="btn" style="text-decoration:none;text-align:center" href="' + (window.VIP_LINK || "#") + '">Quero entrar no VIP</a></div>');
+      '<div class="secao vip"><div class="faixa"></div><h2>👑 Grupo VIP</h2><span class="breve">🚧 Em construção · em breve</span><p>Acompanhamento no grupo, desafios extras todo mês e receitas novas.</p>' +
+      (vipJa() ? '<div class="vip-ok">✅ Avisaremos você quando abrir!</div>' : '<button class="btn" id="vip-interesse">Tenho interesse</button>') + '<div class="faixa baixo"></div></div>');
     organiza();
+    var bv = document.getElementById("vip-interesse"); if (bv) bv.onclick = vipInteresse;
+  }
+  /* Grupo VIP em construção: cada aluna que clica em "Tenho interesse" vira 1 linha em vip_interesse (Supabase) */
+  function vipJa() { try { return localStorage.getItem("mf-vip-interesse") === "1"; } catch (e) { return false; } }
+  function vipInteresse() {
+    try { localStorage.setItem("mf-vip-interesse", "1"); } catch (e) {}
+    var b = document.getElementById("vip-interesse");
+    if (b) b.outerHTML = '<div class="vip-ok">✅ Avisaremos você quando abrir!</div>';
+    (function tenta(n) {
+      if (window.MF && MF.sb) MF.sb.rpc("registrar_interesse_vip").then(function () {}, function () {});
+      else if (n < 20) setTimeout(function () { tenta(n + 1); }, 500);
+    })(0);
   }
   /* abas: Treino · Bônus · Perfil */
   var NOME = ""; try { NOME = localStorage.getItem("mf-nome") || ""; } catch (e) {}

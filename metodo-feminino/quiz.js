@@ -18,7 +18,8 @@
   }
   // Ganchos de rastreamento (Pixel do Meta, se estiver instalado)
   function track(ev, dados) {
-    try { if (window.fbq) window.fbq("trackCustom", ev, dados || {}); } catch (e) {}
+    var padrao = /^(PageView|ViewContent|Lead|InitiateCheckout|Purchase|CompleteRegistration)$/.test(ev);
+    try { if (window.fbq) window.fbq(padrao ? "track" : "trackCustom", ev, dados || {}); } catch (e) {}
   }
 
   function slotImagem(s) {
@@ -46,6 +47,9 @@
   function avancar() { ir(estado.i + 1); }
 
   function mostrarFeedback(texto, depois) {
+    var feitas = 1;
+    for (var k = 0; k < estado.i; k++) if (/unica|multipla|nome|numero/.test(R[k].tipo)) feitas++;
+    texto = texto.replace("{pct}", Math.min(99, Math.round((feitas / totalPerguntas) * 100)));
     fbTxt.innerHTML = txt(texto);
     fbBox.hidden = false;
     setTimeout(function () { fbBox.hidden = true; depois(); }, 2100);
@@ -94,7 +98,7 @@
     },
     video: function (s) {
       return '<section class="tela"><p class="sobre">' + s.sobre + "</p><h2>" + txt(s.titulo) + "</h2>" + (s.sub ? '<p class="sub">' + s.sub + "</p>" : "") +
-        (s.src ? '<div class="video real"><div class="video-tela"><video src="' + s.src + '" poster="' + (s.poster || "") + '" autoplay muted loop playsinline preload="auto"></video></div></div>' :
+        (s.src ? '<div class="video real"><div class="video-tela"><video src="' + s.src + '" poster="' + (s.poster || "") + '" autoplay muted loop playsinline preload="auto" id="aula-video"></video>' + '<button class="vsl-som" id="aula-som" style="top:44px;bottom:auto" hidden>🔊 Toque para ouvir</button></div></div>' :
         '<div class="video" id="video"><div class="video-tela">' + window.Ilustra(s.anim) +
         '<span class="video-tag">Aula</span><span class="video-rotulo">' + esc(s.rotulo) + '</span><span class="video-barra"></span></div>' +
         '<button class="video-play" data-ac="play" aria-label="Assistir">▶</button></div>') +
@@ -163,7 +167,7 @@
 
   function resultado() {
     var r = estado.resp;
-    var pontos = ({ "-35": 0, "35": 1, "45": 2, "55": 3 }[r.idade] || 1) + (+r.tentativas || 0) + (r.incomodo === "tudo" ? 1 : 0) +
+    var pontos = ({ "-35": 0, "35": 1, "45": 2, "55": 3 }[r.idade] || 1) + Math.min(3, (r.tentou || []).filter(function (v) { return v !== "nada"; }).length) + (r.incomodo === "tudo" ? 1 : 0) +
       ({ sedentaria: 2, leve: 1, moderada: 0, ativa: -1 }[r.rotina] || 0) + (r.sono === "pouco" ? 1 : 0);
     var nivel = pontos <= 2 ? ["leve", 38] : pontos <= 5 ? ["moderado", 64] : ["profundo", 86];
     var imc = imcInfo(r);
@@ -189,8 +193,16 @@
     }
 
     var nome = esc(estado.nome);
+    var INC = { tchau: "ele balança quando você acena", pele: "a pele parece mole, sobrando", contorno: "falta contorno no seu braço" };
+    var ESC = { fotos: "em fotos", manga: "atrás de mangas compridas", praia: "na praia ou piscina", tchau: "na hora de dar tchau", festa: "em festas e casamentos" };
+    var esc1 = (r.esconde || []).map(function (v) { return ESC[v]; }).filter(Boolean);
+    var escTxt = esc1.length > 1 ? esc1.slice(0, -1).join(", ") + " e " + esc1[esc1.length - 1] : esc1[0];
+    var dor = (INC[r.incomodo] ? "Você contou que " + INC[r.incomodo] : r.incomodo === "tudo" ? "Você contou que o braço balança, a pele sobra e falta contorno" : "") ;
+    if (escTxt) dor += (dor ? ", e que já escondeu o braço " : "Você contou que já escondeu o braço ") + escTxt;
+    if (dor) dor += ". O plano abaixo foi montado para resolver exatamente isso.";
     return '<section class="tela"><p class="sobre">Seu resultado</p><h2>' + nome + ", o seu tríceps está <em>adormecido</em></h2>" +
       '<p class="sub">Não é só gordura e não é falta de esforço. É um músculo que ninguém te ensinou a acordar.</p>' +
+      (dor ? '<p class="sub dor-dela">' + dor + '</p>' : "") +
       '<div class="diag"><span class="rotulo">Nível de adormecimento</span><div class="nivel">' + nivel[0].charAt(0).toUpperCase() + nivel[0].slice(1) + '</div>' +
       '<div class="medidor"><span style="width:' + nivel[1] + '%"></span></div><div class="medidor-legenda"><span>Leve</span><span>Moderado</span><span>Profundo</span></div></div>' +
       (imc ? '<div class="ficha"><h3>Seu diagnóstico técnico</h3>' +
@@ -201,8 +213,9 @@
         '<p class="ficha-dica">' + imc.dica + '</p>' +
         '<div class="combina"><span class="combina-ic">' + imc.combina.ic + '</span><div><small>Seu plano combina com</small><b>' + imc.combina.t + '</b><p>' + imc.combina.d + '</p></div></div>' + '<p class="ficha-obs">O IMC é uma referência geral da OMS e não substitui avaliação médica.</p></div>' : "") +
       '<div class="bonus-car"><p class="sobre">Seus 4 bônus</p><div class="bc-janela"><div class="bc-trilho" id="bc-trilho">' +
-        [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Bastidores do Desfile"], ["3-playlist", "Playlist de Passarela"], ["4-pele-firme", "Checklist da Pele Firme"]].map(function (b) {
-          return '<img src="assets/bonus/bonus-' + b[0] + '.webp" alt="Bônus: ' + b[1] + '" width="720" height="900" decoding="async">';
+        [["1-calendario", "Calendário dos 21 Dias"], ["2-bastidores", "Treino Rápido Antes da Foto"], ["3-playlist", "Playlist pra Treinar Animada"], ["4-pele-firme", "Checklist da Pele Firme"]].map(function (b) {
+          var CAPA = { "2-bastidores": "/bonus/treino-rapido-antes-da-foto.png", "3-playlist": "/bonus/playlist-pra-treinar-animada.png" };
+          return '<img src=' + (CAPA[b[0]] ? '"' + CAPA[b[0]] + '" onerror="this.onerror=null;this.src=\'assets/bonus/bonus-' + b[0] + '.webp\'"' : '"assets/bonus/bonus-' + b[0] + '.webp"') + ' alt="Bônus: ' + b[1] + '" width="720" height="900" decoding="async">';
         }).join("") + '</div></div></div>' +
       '<div class="plano"><h3>Seu plano de 21 dias</h3><ul>' + plano.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul></div>" +
       '<div class="data-alvo">' + dataTxt + "</div>" +
@@ -214,11 +227,11 @@
         '<div class="cupom-ticket"><small>SEU CUPOM</small><b>' + C.cupom + '</b><span>de R$ 97 por R$ 37</span></div>' +
         '<p class="cupom-ok">✓ Já aplicado automaticamente no seu checkout</p></div>' +
       '<div class="oferta"><p class="sobre">Método Feminino · 21 dias</p><h3>O método de bastidor, adaptado para você</h3><ul>' +
-      "<li>21 dias de treino guiado, de 10 a 20 min por dia</li><li>Vídeo-aula animada de cada exercício</li><li>Versão leve de todos os movimentos</li>" +
-      "<li>Bônus: Calendário dos 21 dias</li><li>Bônus: Bastidores do Desfile (5 min antes da foto)</li><li>Bônus: Playlist de Passarela</li><li>Bônus: Checklist da Pele Firme</li></ul>" +
-      '<p class="preco-de">De ' + C.precoDe + '</p><p class="preco"><small>R$</small> ' + C.preco + '</p><p class="nota">com o cupom ' + C.cupom + ' · pagamento único · acesso imediato</p><p class="vagas-aviso">⏳ Vagas limitadas nesta turma</p>' +
+      "<li>21 aulas guiadas, de 10 a 20 min por dia (+100 exercícios no total)</li><li>Vídeo-aula animada de cada exercício</li><li>Versão leve de todos os movimentos</li>" +
+      "<li>Bônus: Calendário dos 21 dias</li><li>Bônus: Treino Rápido Antes da Foto (5 minutos pra braços mais firmes na hora da foto)</li><li>Bônus: Playlist pra Treinar Animada (Músicas no ritmo certo pra cada fase do desafio)</li><li>Bônus: Checklist da Pele Firme</li></ul>" +
+      '<p class="preco-de">De ' + C.precoDe + '</p><p class="preco"><small>R$</small> ' + C.preco + '</p><p class="nota">com o cupom ' + C.cupom + ' · pagamento único e 100% seguro · acesso imediato e vitalício</p><p class="vagas-aviso">⏳ Vagas limitadas nesta turma</p>' +
       '<a class="btn btn-ouro" id="cta" href="' + linkCheckout() + '">Quero minha vaga com desconto</a>' +
-      '<div class="garantia"><span class="selo">7<small>dias</small></span><div><b>Garantia incondicional de 7 dias</b><p>Faça os primeiros treinos, use o app e sinta o braço acordar. Se por qualquer motivo achar que não é pra você, é só pedir o reembolso em até 7 dias e devolvemos 100% do valor. Sem perguntas e sem burocracia. O risco é todo nosso.</p></div></div></div>' +
+      '<div class="garantia"><span class="selo">7<small>dias</small></span><div><b>Garantia de 7 dias</b><p>Faça as primeiras aulas. Se não gostar, pede o reembolso e devolvemos 100% do valor.</p></div></div></div>' +
       "</section>";
   }
 
@@ -242,8 +255,15 @@
 
     if (s.tipo === "nome") {
       var inp = document.getElementById("nome"), b = document.getElementById("btn-nome");
-      inp.addEventListener("input", function () { b.disabled = !inp.value.trim(); });
-      inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && inp.value.trim()) b.click(); });
+      // nome: só letras (sem números) e pelo menos 2 letras no primeiro nome
+      var nomeOk = function () { var v = inp.value.trim(); return /^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/.test(v) && v.split(" ")[0].replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "").length >= 2; };
+      inp.addEventListener("input", function () {
+        var limpo = inp.value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' -]/g, "");
+        if (limpo !== inp.value) inp.value = limpo;
+        b.disabled = !nomeOk();
+      });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && nomeOk()) b.click(); });
+      b.disabled = !nomeOk();
       setTimeout(function () { inp.focus(); }, 300);
     }
     if (s.tipo === "numero") {
@@ -252,7 +272,20 @@
       n.addEventListener("keydown", function (e) { if (e.key === "Enter" && !bn.disabled) bn.click(); });
       setTimeout(function () { n.focus(); }, 300);
     }
-    if (s.tipo === "carregando") carregar(s);
+    if (s.tipo === "carregando") {
+      // terminou de responder o quiz
+      if (!window.__lead) { window.__lead = 1; track("Lead", { content_name: "Quiz completo" }); }
+      carregar(s);
+    }
+    if (s.tipo === "video" && s.src) {
+      // aula com narração: tenta tocar com som (veio de um toque); se o navegador barrar, toca mudo e mostra o botão
+      var av = document.getElementById("aula-video"), as = document.getElementById("aula-som");
+      var comSom = function () { av.muted = false; av.loop = false; av.currentTime = 0; as.hidden = true; return av.play(); };
+      var p = comSom();
+      if (p && p.catch) p.catch(function () { av.muted = true; av.loop = true; av.play().catch(function () {}); as.hidden = false; });
+      as.addEventListener("click", function () { comSom(); track("AulaSom"); });
+      av.addEventListener("click", function () { if (av.muted) comSom(); });
+    }
     if (s.tipo === "app" && !window.__demoOuve) {
       window.__demoOuve = 1;
       window.addEventListener("message", function (e) { if (e.data === "demo-app-toque") { track("DemoApp"); var sl = document.getElementById("cel-selo"); if (sl) sl.hidden = true; } });
@@ -263,9 +296,11 @@
       tr.innerHTML += tr.innerHTML;
       tr.addEventListener("touchstart", function () { tr.classList.add("pausa"); }, { passive: true });
       tr.addEventListener("touchend", function () { tr.classList.remove("pausa"); });
-      track("QuizResultado", estado.resp);
+      // sem respostas nos parâmetros: peso/altura/idade não vão pro Meta
+      track("ViewContent", { content_name: "Resultado do quiz" });
+      track("QuizResultado");
       var cta = document.getElementById("cta");
-      cta.addEventListener("click", function () { track("InitiateCheckout"); });
+      cta.addEventListener("click", function () { track("InitiateCheckout", { value: 37, currency: "BRL" }); });
       // repassa UTMs da página para o checkout
       cta.href = linkCheckout();
     }
