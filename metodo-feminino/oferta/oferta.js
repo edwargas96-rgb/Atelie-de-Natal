@@ -1,7 +1,7 @@
 /* TSL /oferta — checkout com cupom + UTMs, Pixel e funil próprio (Supabase).
    Eventos no funil (tabela funil_eventos, separados do quiz pelo prefixo "Tsl"):
    TslAbriu · TslDobra (etapa = dobra 1..6) · TslVideo · TslCheckout (etapa = dobra do botão, valor = XP) · TslSaiu (valor = % máx. da página rolada)
-   TslCarta (etapa 2, valor = cartas viradas) · TslMito (etapa 3, valor = acertos) · TslTela (etapa 1, valor = tela do app 1..3) · TslPresente (etapa 6, valor = XP ao abrir) — uma vez cada */
+   TslCarta (etapa 2, valor = cartas viradas) · TslMiniQuiz (etapa 3, valor 0 = começou, 3 = terminou) · TslIrPresente (etapa = dobra do botão) · TslTela (etapa 1, valor = tela do app 1..3) · TslPresente (etapa 6, valor = XP ao abrir) — uma vez cada */
 (function () {
   var CHECKOUT = "https://pay.cakto.com.br/32wqok7_1387605";
   var CUPOM = "MEAMO";
@@ -46,6 +46,15 @@
     });
   }
 
+  // botões de cima e a barra de baixo levam ao presente (o checkout só sai do botão final)
+  [].forEach.call(document.querySelectorAll("[data-presente]"), function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault(); var sec = a.closest("[data-dobra]");
+      registra("TslIrPresente", sec ? +sec.getAttribute("data-dobra") : 0);
+      document.getElementById("presente").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
   registra("TslAbriu", 1);
 
   // dobras vistas (uma vez cada) + ViewContent quando chega na oferta
@@ -53,7 +62,9 @@
   var dobras = document.querySelectorAll("[data-dobra]");
   var fixo = document.getElementById("fixo");
   var heroVisivel = true, ofertaVisivel = false;
-  function atualizaFixo() { fixo.hidden = heroVisivel || ofertaVisivel; }
+  // barra de baixo: só depois de rolar bastante (passou das cartas) e some quando o presente/oferta aparece
+  function atualizaFixo() { fixo.hidden = scrollY < innerHeight * 1.8 || ofertaVisivel; }
+  addEventListener("scroll", atualizaFixo, { passive: true });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) {
@@ -93,8 +104,11 @@
   var atual = 0, mexeu = false, giro;
   function marca(i) { atual = i; [].forEach.call(abasCel.children, function (b, k) { b.classList.toggle("on", k === i); }); if (i === 0 && demo) { demo.currentTime = 0; tocaDemo(); } }
   function vai(i) { telas.scrollTo({ left: i * telas.clientWidth, behavior: "smooth" }); marca(i); }
-  function tocaDemo() { if (!demo) return; demo.muted = true; var pr = demo.play(); if (pr && pr.catch) pr.catch(function () {}); }
-  tocaDemo(); addEventListener("touchstart", tocaDemo, { once: true, passive: true });
+  function tocaDemo() { if (!demo || !demo.src) return; demo.muted = true; var pr = demo.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  // o vídeo do app só baixa depois que a página terminou de carregar (o poster aparece na hora)
+  function carregaDemo() { if (demo && !demo.src) { demo.src = demo.dataset.src; demo.load(); tocaDemo(); } }
+  if (document.readyState === "complete") setTimeout(carregaDemo, 300); else addEventListener("load", function () { setTimeout(carregaDemo, 300); });
+  addEventListener("touchstart", function () { carregaDemo(); tocaDemo(); }, { once: true, passive: true });
   if (demo) demo.addEventListener("ended", function () { if (!mexeu) vai(1); else { demo.currentTime = 0; tocaDemo(); } });
   function proxima() { if (mexeu) return; if (atual === 1) vai(2); else if (atual === 2) vai(0); }
   giro = setInterval(proxima, 4500);
@@ -123,17 +137,34 @@
     if (!fasesVistas[f] && f > 0) { fasesVistas[f] = 1; ganha(5, "Fase " + (f + 1)); }
   });
 
-  /* ---------- Mito ou verdade ---------- */
-  var acertos = 0, respondidos = 0;
-  [].forEach.call(document.querySelectorAll(".mito"), function (m) {
-    m.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-r]"); if (!b || m.classList.contains("feito")) return;
-      var certo = m.dataset.certo; m.classList.add("feito"); respondidos++;
-      [].forEach.call(m.querySelectorAll("[data-r]"), function (x) { if (x.dataset.r === certo) x.classList.add("certo"); else if (x === b) x.classList.add("errado"); });
-      if (b.dataset.r === certo) { acertos++; ganha(15, "Acertou!"); } else ganha(5, "Agora você sabe");
-      if (respondidos === 3) registra("TslMito", 3, acertos);
+  /* ---------- Micro quiz: é pra você? ---------- */
+  var MQ = [
+    { t: "O que mais te incomoda no braço hoje?", o: [["👋", "Balança quando aceno", "tchau"], ["🫧", "Parece mole, sem firmeza", "mole"], ["✨", "Falta contorno", "contorno"]] },
+    { t: "Quanto tempo você tem por dia?", o: [["⏱️", "10 minutos", "10"], ["⏱️", "15 minutos", "15"], ["⏱️", "20 minutos ou mais", "20"]] },
+    { t: "Sente dor ou desconforto no ombro?", o: [["🙂", "Não", "nao"], ["🤏", "Às vezes", "asvezes"], ["🩹", "Sim", "sim"]] }
+  ];
+  var mq = { i: 0, r: [] }, miniIni = document.getElementById("mini-ini"), miniQ = document.getElementById("mini-q"), miniRes = document.getElementById("mini-res");
+  function mostraMQ() {
+    var q = MQ[mq.i];
+    document.getElementById("mini-passo").textContent = (mq.i + 1) + " de 3";
+    document.getElementById("mini-titulo").textContent = q.t;
+    document.getElementById("mini-ops").innerHTML = q.o.map(function (o) { return '<button type="button" data-v="' + o[2] + '"><i>' + o[0] + "</i>" + o[1] + "</button>"; }).join("");
+  }
+  var miniGo = document.getElementById("mini-go");
+  if (miniGo) {
+    miniGo.addEventListener("click", function () { miniIni.hidden = true; miniQ.hidden = false; mostraMQ(); primeira("TslMiniQuiz", 3, 0); });
+    document.getElementById("mini-ops").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      mq.r.push(b.dataset.v); mq.i++;
+      if (mq.i < MQ.length) { mostraMQ(); return; }
+      var inc = { tchau: "o tríceps adormecido é o que faz o braço balançar no tchau", mole: "acordar o tríceps é o que devolve firmeza por baixo da pele", contorno: "o contorno vem do tríceps, que é o foco do método" }[mq.r[0]];
+      var tempo = mq.r[1] === "10" ? "Seus 10 minutos bastam: a Fase 1 tem exatamente isso." : "Com " + mq.r[1] + " minutos você faz a aula do dia com folga.";
+      var ombro = mq.r[2] === "nao" ? "Você pode seguir a versão completa." : "Comece pela versão leve, sentada e sem peso (se a dor for forte, fale com seu médico antes).";
+      document.getElementById("mini-txt").innerHTML = "No seu caso, " + inc + ". " + tempo + " " + ombro;
+      miniQ.hidden = true; miniRes.hidden = false; ganha(30, "Teste concluído");
+      registra("TslMiniQuiz", 3, 3);
     });
-  });
+  }
 
   /* ---------- Presente: abre e ganha o cupom (97 → 37) ---------- */
   var caixinha = document.getElementById("caixinha"), cupom = document.getElementById("cupom");
@@ -174,7 +205,7 @@
   var v = document.getElementById("aula1"), som = document.getElementById("aula1-som"), barra = document.getElementById("aula1-barra");
   if (v && som) {
     var comSom = false;
-    var toca = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    var toca = function () { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
     v.muted = true; v.loop = true;
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (ents) {
