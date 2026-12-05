@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Método Feminino"><meta name="theme-color" content="#f7f1ea">
+<title>Entrar · Método Feminino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--fundo:#f7f1ea;--card:#fffaf5;--vinho:#6e2a35;--rose:#e59aa6;--ouro:#b08d57;--tinta:#2a1d1f;--tinta2:#6b5a57;--linha:#eadfd3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--fundo);color:var(--tinta);font:15px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.topo{padding:28px 24px 0;text-align:center}
+.marca{font:600 15px Inter,sans-serif;letter-spacing:.34em;color:var(--tinta)}
+.boneca{width:132px;height:132px;margin:34px auto 6px;border-radius:50%;background:#f8e3e5 url(boneca/f-cabeca.webp) center 30%/86% no-repeat;box-shadow:0 0 0 8px #fffaf5,0 12px 30px rgba(110,42,53,.14)}
+main{flex:1;width:100%;max-width:420px;margin:0 auto;padding:18px 24px 32px}
+h1{font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--vinho);text-align:center;margin:14px 0 6px}
+.sub{text-align:center;color:var(--tinta2);margin:0 0 26px}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+input{width:100%;padding:15px 16px;border:1.5px solid var(--linha);border-radius:14px;background:var(--card);font:inherit;color:var(--tinta);outline:none;transition:border-color .2s}
+input:focus{border-color:var(--rose)}
+.campo{margin-bottom:14px}
+button{width:100%;margin-top:8px;padding:16px;border:0;border-radius:999px;background:var(--vinho);color:#fff8ef;font:700 16px Inter,sans-serif;letter-spacing:.02em;box-shadow:0 10px 24px rgba(110,42,53,.25);cursor:pointer}
+button:active{transform:scale(.99)}
+.ajuda{text-align:center;font-size:13px;color:var(--tinta2);margin-top:18px}
+.ajuda a{color:var(--vinho);font-weight:600}
+[hidden]{display:none!important}.erro{color:#b3261e;text-align:center;font-size:14px;min-height:20px;margin-top:12px}button:disabled{opacity:.7}
+footer{text-align:center;font-size:12px;color:var(--tinta2);padding:0 24px 24px}
+</style></head><body>
+<div class="topo"><span class="marca">MÉTODO FEMININO</span><div class="boneca" role="img" aria-label="Personagem do Método Feminino"></div></div>
+<main>
+  <h1>Bem-vinda</h1>
+  <p class="sub">Seus 21 dias para braços firmes estão te esperando.</p>
+  <form id="f" novalidate>
+    <div class="campo"><label for="email">E-mail da compra</label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com"></div>
+    <button type="submit" id="b1">Receber código de acesso</button>
+  </form>
+  <form id="f2" novalidate hidden>
+    <p class="sub" id="aviso2" style="margin-bottom:16px"></p>
+    <div class="campo"><label for="cod">Código</label><input id="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000" style="text-align:center;font-size:24px;letter-spacing:.4em"></div>
+    <button type="submit" id="b2">Entrar</button>
+    <p class="ajuda"><a href="#" id="trocar">Usar outro e-mail</a> · <a href="#" id="reenviar">Reenviar código</a></p>
+  </form>
+  <p class="erro" id="erro" role="alert"></p>
+</main>
+<footer>Use o mesmo e-mail que você usou na compra. Dúvidas? Responda o e-mail da sua compra.</footer>
+<script src="supabase.js"></script>
+<script src="nuvem.js"></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", function () { setTimeout(function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }, 1500); });</script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, email = "";
+  function erro(t) { $("erro").textContent = t || ""; }
+  function carregando(b, on, txt) { b.disabled = on; b.textContent = on ? "Aguarde..." : txt; }
+  function pedir() {
+    erro(""); email = $("email").value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return erro("Digite um e-mail válido.");
+    carregando($("b1"), true);
+    MF.sb.rpc("aluna_ativa", { p_email: email }).then(function (r) {
+      if (!r.data) { carregando($("b1"), false, "Receber código de acesso"); return erro("Não encontramos uma compra com esse e-mail. Confira se é o mesmo e-mail que você usou na Cakto."); }
+      return MF.sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }).then(function (o) {
+        carregando($("b1"), false, "Receber código de acesso");
+        if (o.error) return erro(/rate|seconds/i.test(o.error.message) ? "Aguarde um minutinho antes de pedir outro código." : "Não conseguimos enviar o código agora. Tente de novo em instantes.");
+        $("f").hidden = true; $("f2").hidden = false;
+        $("aviso2").innerHTML = "Enviamos um código para <b>" + email + "</b>. Confira também o spam e a aba Promoções.";
+        $("cod").focus();
+      });
+    });
+  }
+  function entrar() {
+    erro(""); var cod = $("cod").value.replace(/\D/g, "");
+    if (cod.length < 6) return erro("Digite o código que chegou no seu e-mail.");
+    carregando($("b2"), true);
+    MF.sb.auth.verifyOtp({ email: email, token: cod, type: "email" }).then(function (r) {
+      if (r.error || !r.data.user) { carregando($("b2"), false, "Entrar"); return erro("Código errado ou vencido. Confira ou peça um novo."); }
+      return MF.sb.from("alunas").select("nome").maybeSingle().then(function (a) {
+        var nome = (a.data && a.data.nome ? a.data.nome : email.split("@")[0]).split(/[ ._]/)[0];
+        try { localStorage.setItem("mf-logado", "1"); localStorage.setItem("mf-nome", nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase()); } catch (x) {}
+        return MF.puxarProgresso(r.data.user.id);
+      }).then(function () { location.href = "./"; });
+    });
+  }
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); pedir(); });
+  $("f2").addEventListener("submit", function (e) { e.preventDefault(); entrar(); });
+  $("trocar").onclick = function (e) { e.preventDefault(); $("f2").hidden = true; $("f").hidden = false; erro(""); };
+  $("reenviar").onclick = function (e) { e.preventDefault(); $("f2").hidden = true; $("f").hidden = false; pedir(); };
+  MF.sb.auth.getSession().then(function (r) { if (r.data.session) { try { localStorage.setItem("mf-logado", "1"); } catch (x) {} location.replace("./"); } });
+})();
+</script></body></html>
