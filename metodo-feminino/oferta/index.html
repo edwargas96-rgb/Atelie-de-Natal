@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f7f1ea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/oferta/app-treino.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/oferta/app-rodando.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/oferta/oferta.css">
@@ -33,7 +33,12 @@ fbq('track', 'PageView');
     <h1>O segredo de camarim das modelos para <em>firmar o braço</em>, adaptado para a mulher depois dos 35</h1>
     <p class="sub">Sem academia e sem peso de verdade: só uma garrafinha d'água e uma aula guiada por dia no celular.</p>
   </div>
-  <figure class="hero-cel"><img src="/oferta/app-treino.webp" alt="Aula do Dia 8 aberta no app do Método Feminino" width="520" height="960" fetchpriority="high"></figure>
+  <figure class="hero-cel">
+    <div class="cel"><div class="tela"><span class="ilha"></span>
+      <video id="app-demo" src="/oferta/app-rodando.mp4" poster="/oferta/app-rodando.webp" width="540" height="1168" autoplay muted loop playsinline preload="auto" aria-label="O app do Método Feminino em uso: aula animada, séries, descanso, bônus e medalhas"></video>
+    </div></div>
+    <figcaption>O app por dentro: aula animada, séries, descanso e bônus</figcaption>
+  </figure>
   <ul class="checks">
     <li><b>21 aulas guiadas</b>, de 10 a 20 minutos, que dizem o que fazer, quantas vezes e quanto descansar</li>
     <li><b>Só uma garrafinha d'água</b>: firma o músculo sem deixar o braço bombado</li>
@@ -74,8 +79,10 @@ fbq('track', 'PageView');
   <h2>O músculo de trás do braço <em>adormece</em>, e dá pra acordar</h2>
   <p class="texto">No dia a dia a gente só <b>puxa</b>: bolsa, porta, sacola, celular. Quase nunca <b>empurra</b>. O tríceps, que é o músculo que dá forma à parte de trás do braço, vai ficando sem uso. Depois dos 35, com a queda do estrogênio, ele perde força mais rápido.</p>
   <figure class="video">
-    <video id="aula1" src="/assets/aula1-musculo-dormindo-voz.mp4" poster="/assets/aula1-capa.webp" playsinline controls preload="none"></video>
-    <figcaption>Aula 1 · O músculo dormindo (21 s)</figcaption>
+    <div class="vbox"><video id="aula1" src="/assets/aula1-musculo-dormindo-voz.mp4" poster="/assets/aula1-capa.webp" playsinline muted preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate"></video>
+      <button class="vsom" id="aula1-som" type="button"><span class="vsom-ic">🔊</span><b>Clique e assista</b><small>com som · 21 segundos</small></button>
+      <div class="vbarra"><span id="aula1-barra"></span></div></div>
+    <figcaption>Aula 1 · O músculo dormindo</figcaption>
   </figure>
   <p class="texto">Nos bastidores dos desfiles, minutos antes de entrar na passarela, as modelos fazem uma sequência curta que acorda esse músculo. Foi essa sequência que viramos um plano de 21 dias:</p>
   <ol class="fases">

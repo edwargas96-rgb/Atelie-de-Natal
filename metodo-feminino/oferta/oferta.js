@@ -73,9 +73,31 @@
       .observe(document.getElementById("oferta"));
   }
 
-  // vídeo da aula 1
-  var v = document.getElementById("aula1");
-  if (v) v.addEventListener("play", function () { if (!v._foi) { v._foi = 1; registra("TslVideo", 3); pixel("TslVideo"); } });
+  // app rodando no celular do topo: garante o play (alguns celulares seguram o autoplay)
+  var demo = document.getElementById("app-demo");
+  if (demo) { demo.muted = true; var tenta = function () { var pr = demo.play(); if (pr && pr.catch) pr.catch(function () {}); }; tenta(); addEventListener("touchstart", tenta, { once: true, passive: true }); addEventListener("scroll", tenta, { once: true, passive: true }); }
+
+  // vídeo da aula 1: sem controles. Roda mudo quando aparece na tela; "Clique e assista" volta pro início com som.
+  var v = document.getElementById("aula1"), som = document.getElementById("aula1-som"), barra = document.getElementById("aula1-barra");
+  if (v && som) {
+    var comSom = false;
+    var toca = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    v.muted = true; v.loop = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (ents) {
+        if (ents[0].isIntersecting) toca(); else if (!comSom) v.pause();
+      }, { threshold: 0.5 }).observe(v);
+    }
+    som.addEventListener("click", function () {
+      comSom = true; v.loop = false; v.muted = false; v.currentTime = 0; toca(); som.hidden = true;
+      registra("TslVideo", 3); pixel("TslVideo");
+    });
+    v.addEventListener("ended", function () {
+      // terminou com som: botão para assistir de novo
+      som.querySelector("b").textContent = "Assistir de novo"; som.querySelector(".vsom-ic").textContent = "↻"; som.hidden = false;
+    });
+    v.addEventListener("timeupdate", function () { if (barra && v.duration) barra.style.width = (v.currentTime / v.duration * 100) + "%"; });
+  }
 
   // quanto da página foi rolado, enviado ao sair
   var maxPct = 0, saiu = false;
