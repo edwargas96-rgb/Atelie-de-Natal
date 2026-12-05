@@ -1,7 +1,7 @@
 /* TSL /oferta — checkout com cupom + UTMs, Pixel e funil próprio (Supabase).
    Eventos no funil (tabela funil_eventos, separados do quiz pelo prefixo "Tsl"):
    TslAbriu · TslDobra (etapa = dobra 1..6) · TslVideo · TslCheckout (etapa = dobra do botão, valor = XP) · TslSaiu (valor = % máx. da página rolada)
-   TslCarta (etapa 2, valor = cartas viradas) · TslMito (etapa 3, valor = acertos) · TslTela (etapa 1, valor = tela do app 1..3) — uma vez cada */
+   TslCarta (etapa 2, valor = cartas viradas) · TslMito (etapa 3, valor = acertos) · TslTela (etapa 1, valor = tela do app 1..3) · TslPresente (etapa 6, valor = XP ao abrir) — uma vez cada */
 (function () {
   var CHECKOUT = "https://pay.cakto.com.br/32wqok7_1387605";
   var CUPOM = "MEAMO";
@@ -62,6 +62,7 @@
           vistas[n] = 1;
           if (n > 1) registra("TslDobra", n);
           if (n === 4) desbloqueia();
+          if (n > 1 && n < 6) ganha(10, "Você avançou");
           if (n === 6) pixel("ViewContent", { content_name: "Metodo Feminino TSL", value: 37, currency: "BRL" });
         }
       });
@@ -132,6 +133,34 @@
       if (b.dataset.r === certo) { acertos++; ganha(15, "Acertou!"); } else ganha(5, "Agora você sabe");
       if (respondidos === 3) registra("TslMito", 3, acertos);
     });
+  });
+
+  /* ---------- Presente: abre e ganha o cupom (97 → 37) ---------- */
+  var caixinha = document.getElementById("caixinha"), cupom = document.getElementById("cupom");
+  var precoN = document.getElementById("preco-n"), precoDe = document.getElementById("preco-de"), abriu = false;
+  function confete(x, y) {
+    var it = ["🎉", "✨", "💖", "🎁", "⭐"];
+    for (var k = 0; k < 18; k++) {
+      var c = document.createElement("span"); c.className = "confete"; c.textContent = it[k % it.length];
+      c.style.left = x + "px"; c.style.top = y + "px";
+      c.style.setProperty("--dx", (Math.random() * 300 - 150) + "px"); c.style.setProperty("--dy", (Math.random() * -260 - 40) + "px");
+      document.body.appendChild(c); setTimeout(function (el) { return function () { el.remove(); }; }(c), 1500);
+    }
+  }
+  function baixaPreco() {
+    var v = 97; precoDe.innerHTML = "De <s>R$ 97</s> por";
+    var t = setInterval(function () { v -= 4; if (v <= 37) { v = 37; clearInterval(t); precoN.parentNode.classList.add("caiu"); } precoN.textContent = v; }, 35);
+  }
+  if (caixinha) caixinha.addEventListener("click", function () {
+    if (abriu) return; abriu = true;
+    caixinha.classList.add("treme");
+    setTimeout(function () {
+      caixinha.classList.remove("treme"); caixinha.classList.add("aberta");
+      var r = caixinha.getBoundingClientRect(); confete(r.left + r.width / 2, r.top + r.height / 3);
+      cupom.hidden = false; ganha(50, "Presente aberto!");
+      registra("TslPresente", 6, xp); pixel("TslPresente");
+      setTimeout(function () { document.getElementById("caixa-preco").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(baixaPreco, 500); }, 1300);
+    }, 500);
   });
 
   /* ---------- Bônus que desbloqueiam ---------- */
