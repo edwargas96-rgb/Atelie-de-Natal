@@ -1,6 +1,7 @@
 /* TSL /oferta — checkout com cupom + UTMs, Pixel e funil próprio (Supabase).
    Eventos no funil (tabela funil_eventos, separados do quiz pelo prefixo "Tsl"):
-   TslAbriu · TslDobra (etapa = dobra 1..6) · TslVideo · TslCheckout (etapa = dobra do botão) · TslSaiu (valor = % máx. da página rolada) */
+   TslAbriu · TslDobra (etapa = dobra 1..6) · TslVideo · TslCheckout (etapa = dobra do botão, valor = XP) · TslSaiu (valor = % máx. da página rolada)
+   TslCarta (etapa 2, valor = cartas viradas) · TslMito (etapa 3, valor = acertos) · TslTela (etapa 1, valor = tela do app 1..3) — uma vez cada */
 (function () {
   var CHECKOUT = "https://pay.cakto.com.br/32wqok7_1387605";
   var CUPOM = "MEAMO";
@@ -40,7 +41,7 @@
     ctas[i].href = linkCheckout();
     ctas[i].addEventListener("click", function (e) {
       var sec = e.currentTarget.closest("[data-dobra]");
-      registra("TslCheckout", sec ? +sec.getAttribute("data-dobra") : 0);
+      registra("TslCheckout", sec ? +sec.getAttribute("data-dobra") : 0, typeof xp === "number" ? xp : null);
       pixel("InitiateCheckout", { value: 37, currency: "BRL", content_name: "Metodo Feminino TSL", origem: e.currentTarget.getAttribute("data-cta") });
     });
   }
@@ -60,6 +61,7 @@
         if (en.isIntersecting && !vistas[n]) {
           vistas[n] = 1;
           if (n > 1) registra("TslDobra", n);
+          if (n === 4) desbloqueia();
           if (n === 6) pixel("ViewContent", { content_name: "Metodo Feminino TSL", value: 37, currency: "BRL" });
         }
       });
@@ -73,9 +75,71 @@
       .observe(document.getElementById("oferta"));
   }
 
-  // app rodando no celular do topo: garante o play (alguns celulares seguram o autoplay)
-  var demo = document.getElementById("app-demo");
-  if (demo) { demo.muted = true; var tenta = function () { var pr = demo.play(); if (pr && pr.catch) pr.catch(function () {}); }; tenta(); addEventListener("touchstart", tenta, { once: true, passive: true }); addEventListener("scroll", tenta, { once: true, passive: true }); }
+  /* ---------- Pontos (XP) da página ---------- */
+  var xp = 0, xpN = document.getElementById("xp-n"), xpBox = document.getElementById("xp"), xpFim = document.getElementById("xp-fim");
+  var toastEl = document.getElementById("toast"), toastT;
+  function toast(t) { toastEl.textContent = t; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, 1600); }
+  function ganha(n, msg) {
+    xp += n; xpN.textContent = xp; if (xpFim) xpFim.textContent = xp;
+    xpBox.classList.remove("pula"); void xpBox.offsetWidth; xpBox.classList.add("pula"); setTimeout(function () { xpBox.classList.remove("pula"); }, 220);
+    toast("+" + n + " XP · " + msg);
+  }
+  var uma = {};
+  function primeira(ev, etapa, valor) { if (uma[ev]) return; uma[ev] = 1; registra(ev, etapa, valor); }
+
+  /* ---------- Celular do topo: 3 telas ---------- */
+  var telas = document.getElementById("telas"), abasCel = document.getElementById("abas-cel"), demo = document.getElementById("app-demo");
+  var atual = 0, mexeu = false, giro;
+  function marca(i) { atual = i; [].forEach.call(abasCel.children, function (b, k) { b.classList.toggle("on", k === i); }); if (i === 0 && demo) { demo.currentTime = 0; tocaDemo(); } }
+  function vai(i) { telas.scrollTo({ left: i * telas.clientWidth, behavior: "smooth" }); marca(i); }
+  function tocaDemo() { if (!demo) return; demo.muted = true; var pr = demo.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  tocaDemo(); addEventListener("touchstart", tocaDemo, { once: true, passive: true });
+  if (demo) demo.addEventListener("ended", function () { if (!mexeu) vai(1); else { demo.currentTime = 0; tocaDemo(); } });
+  function proxima() { if (mexeu) return; if (atual === 1) vai(2); else if (atual === 2) vai(0); }
+  giro = setInterval(proxima, 4500);
+  function alinha() { telas.scrollLeft = atual * telas.clientWidth; }
+  alinha(); addEventListener("load", alinha); addEventListener("resize", alinha);
+  abasCel.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; mexeu = true; var i = +b.dataset.i; vai(i); primeira("TslTela", 1, i + 1); });
+  var rolaT; telas.addEventListener("scroll", function () { clearTimeout(rolaT); rolaT = setTimeout(function () { var i = Math.round(telas.scrollLeft / telas.clientWidth); if (i !== atual) { marca(i); } }, 120); }, { passive: true });
+  telas.addEventListener("touchstart", function () { mexeu = true; }, { passive: true });
+
+  /* ---------- Cartas que viram ---------- */
+  var viradas = 0, cartasN = document.getElementById("cartas-n");
+  [].forEach.call(document.querySelectorAll(".carta"), function (c) {
+    c.addEventListener("click", function () {
+      c.classList.toggle("virada");
+      if (!c._ok) { c._ok = 1; viradas++; cartasN.textContent = viradas; ganha(10, viradas === 4 ? "Você descobriu todas!" : "Descoberta"); if (viradas === 4) registra("TslCarta", 2, 4); else primeira("TslCarta1", 2, 1); }
+    });
+  });
+
+  /* ---------- Trilha das fases ---------- */
+  var FASES = ["10 minutos, sem peso nenhum. O músculo volta a responder.", "15 minutos. A garrafinha d'água entra como peso.", "20 minutos de combinações para dar contorno."];
+  var trilha = document.getElementById("trilha"), faseTxt = document.getElementById("fase-txt"), fasesVistas = {};
+  trilha.addEventListener("click", function (e) {
+    var b = e.target.closest(".no"); if (!b) return; var f = +b.dataset.f;
+    [].forEach.call(trilha.children, function (x) { x.classList.toggle("on", x === b); });
+    faseTxt.textContent = FASES[f];
+    if (!fasesVistas[f] && f > 0) { fasesVistas[f] = 1; ganha(5, "Fase " + (f + 1)); }
+  });
+
+  /* ---------- Mito ou verdade ---------- */
+  var acertos = 0, respondidos = 0;
+  [].forEach.call(document.querySelectorAll(".mito"), function (m) {
+    m.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-r]"); if (!b || m.classList.contains("feito")) return;
+      var certo = m.dataset.certo; m.classList.add("feito"); respondidos++;
+      [].forEach.call(m.querySelectorAll("[data-r]"), function (x) { if (x.dataset.r === certo) x.classList.add("certo"); else if (x === b) x.classList.add("errado"); });
+      if (b.dataset.r === certo) { acertos++; ganha(15, "Acertou!"); } else ganha(5, "Agora você sabe");
+      if (respondidos === 3) registra("TslMito", 3, acertos);
+    });
+  });
+
+  /* ---------- Bônus que desbloqueiam ---------- */
+  var bonusFig = document.querySelectorAll("#bonus-trilho figure"), bonusN = document.getElementById("bonus-n"), abriuBonus = false;
+  function desbloqueia() {
+    if (abriuBonus) return; abriuBonus = true;
+    [].forEach.call(bonusFig, function (f, k) { setTimeout(function () { f.classList.remove("trancado"); bonusN.textContent = k + 1; if (k === 3) ganha(20, "4 bônus desbloqueados"); }, 500 + k * 600); });
+  }
 
   // vídeo da aula 1: sem controles. Roda mudo quando aparece na tela; "Clique e assista" volta pro início com som.
   var v = document.getElementById("aula1"), som = document.getElementById("aula1-som"), barra = document.getElementById("aula1-barra");
@@ -91,6 +155,7 @@
     som.addEventListener("click", function () {
       comSom = true; v.loop = false; v.muted = false; v.currentTime = 0; toca(); som.hidden = true;
       registra("TslVideo", 3); pixel("TslVideo");
+      if (!v._xp) { v._xp = 1; ganha(20, "Aula 1"); }
     });
     v.addEventListener("ended", function () {
       // terminou com som: botão para assistir de novo
@@ -105,6 +170,7 @@
     var h = document.documentElement.scrollHeight - innerHeight;
     var p = h > 0 ? Math.round(scrollY / h * 100) : 100;
     if (p > maxPct) maxPct = Math.min(100, p);
+    var jb = document.getElementById("jornada"); if (jb) jb.style.width = Math.min(100, Math.max(0, p)) + "%";
   }
   addEventListener("scroll", mede, { passive: true });
   function sair() { if (saiu) return; saiu = true; mede(); registra("TslSaiu", null, maxPct); }

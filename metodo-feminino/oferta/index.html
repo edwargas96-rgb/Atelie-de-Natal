@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="/oferta/app-rodando.webp" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/oferta/oferta.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/oferta/oferta.css?v=3">
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -24,133 +24,132 @@ fbq('track', 'PageView');
 </head>
 <body>
 
-<header class="topo"><span class="marca">MÉTODO FEMININO</span></header>
+<header class="topo">
+  <span class="marca">MÉTODO FEMININO</span>
+  <span class="xp" id="xp" title="Pontos que você ganhou nesta página">✨ <b id="xp-n">0</b> XP</span>
+  <div class="jornada"><span id="jornada"></span></div>
+</header>
+<div class="toast" id="toast" hidden></div>
 
-<!-- DOBRA 1 · HEADLINE + MOCKUP + BULLETS -->
+<!-- DOBRA 1 · HEADLINE + APP (3 TELAS) + CHIPS -->
 <section class="dobra hero" data-dobra="1">
   <div class="hero-txt">
-    <p class="sobre">21 dias · em casa · 10 min por dia</p>
-    <h1>O segredo de camarim das modelos para <em>firmar o braço</em>, adaptado para a mulher depois dos 35</h1>
-    <p class="sub">Sem academia e sem peso de verdade: só uma garrafinha d'água e uma aula guiada por dia no celular.</p>
+    <p class="sobre">21 dias · 10 min por dia · em casa</p>
+    <h1>O segredo de camarim das modelos para <em>firmar o braço</em> depois dos 35</h1>
   </div>
-  <figure class="hero-cel">
+  <div class="hero-cel">
     <div class="cel"><div class="tela"><span class="ilha"></span>
-      <video id="app-demo" src="/oferta/app-rodando.mp4" poster="/oferta/app-rodando.webp" width="540" height="1168" autoplay muted loop playsinline preload="auto" aria-label="O app do Método Feminino em uso: aula animada, séries, descanso, bônus e medalhas"></video>
+      <div class="telas" id="telas">
+        <div class="slide"><video id="app-demo" src="/oferta/app-rodando.mp4?v=2" poster="/oferta/app-rodando.webp" width="540" height="1168" autoplay muted playsinline preload="auto" aria-label="Aula animada do app"></video></div>
+        <div class="slide"><img src="/oferta/tela-bonus.webp" alt="Aba de bônus do app" width="540" height="1168" loading="lazy" decoding="async"></div>
+        <div class="slide"><img src="/oferta/tela-perfil.webp" alt="Perfil com nível, dias seguidos e medalhas" width="540" height="1168" loading="lazy" decoding="async"></div>
+      </div>
     </div></div>
-    <figcaption>O app por dentro: aula animada, séries, descanso e bônus</figcaption>
-  </figure>
-  <ul class="checks">
-    <li><b>21 aulas guiadas</b>, de 10 a 20 minutos, que dizem o que fazer, quantas vezes e quanto descansar</li>
-    <li><b>Só uma garrafinha d'água</b>: firma o músculo sem deixar o braço bombado</li>
-    <li><b>Versão leve</b> de todos os exercícios para quem sente o ombro</li>
-    <li><b>4 bônus</b> e <b>garantia de 7 dias</b>: não gostou, devolvemos tudo</li>
+    <div class="abas-cel" id="abas-cel">
+      <button class="on" data-i="0">🏋️‍♀️ Aula guiada</button><button data-i="1">🎁 4 bônus</button><button data-i="2">🏅 Medalhas</button>
+    </div>
+  </div>
+  <ul class="chips">
+    <li><span>⏱️</span>10 min por dia</li>
+    <li><span>💧</span>Só uma garrafinha</li>
+    <li><span>🫶</span>Versão leve pro ombro</li>
+    <li><span>🛡️</span>Garantia de 7 dias</li>
   </ul>
   <div class="cta-bloco">
-    <a class="btn cta" href="#" data-cta="hero">Quero começar hoje por R$ 37</a>
-    <p class="nota"><s>R$ 97</s> · pagamento único · acesso imediato no celular</p>
+    <a class="btn cta" href="#" data-cta="hero">Quero começar por R$ 37</a>
+    <p class="nota"><s>R$ 97</s> · pagamento único · acesso na hora</p>
   </div>
 </section>
 
-<!-- DOBRA 2 · AS DORES, JÁ COM A RESPOSTA -->
+<!-- DOBRA 2 · DORES EM CARTAS QUE VIRAM -->
 <section class="dobra dores" data-dobra="2">
-  <p class="sobre">Você não é a única</p>
-  <h2>Quase toda mulher que chega aqui já disse uma destas frases</h2>
-  <div class="dor">
-    <p class="frase">“Antes de sair, escolho a roupa pensando no que dá pra esconder.”</p>
-    <p class="resp">A regata fica no armário e o vestido de alça vira “não combina comigo”. O Método foi feito pra devolver essa escolha: o objetivo do Dia 21 é usar a roupa que quiser sem pensar duas vezes.</p>
-  </div>
-  <div class="dor">
-    <p class="frase">“Na hora da foto eu cruzo o braço, fico atrás de alguém ou apago depois.”</p>
-    <p class="resp">Por isso tem um bônus só pra isso: o <b>Treino Rápido Antes da Foto</b>, 5 minutos pra fazer antes de sair de casa no dia da festa.</p>
-  </div>
-  <div class="dor">
-    <p class="frase">“Já tentei academia, vídeo da internet, creme… nada ficou.”</p>
-    <p class="resp">Não foi falta de força de vontade. Treino genérico trabalha o corpo todo e quase nunca o músculo que dá o contorno de trás do braço. Creme não chega no músculo.</p>
-  </div>
-  <div class="dor">
-    <p class="frase">“Não tenho uma hora por dia pra treinar.”</p>
-    <p class="resp">Nem precisa. O Dia 1 tem 10 minutos. A aula abre no celular, com cronômetro de descanso, e você faz na sala, de roupa de casa.</p>
+  <p class="sobre">Toque nas cartas</p>
+  <h2>Qual dessas já passou pela sua cabeça?</h2>
+  <p class="contador"><b id="cartas-n">0</b>/4 descobertas</p>
+  <div class="cartas">
+    <button class="carta" type="button"><span class="frente"><i>👗</i>“Escolho a roupa pelo que ela esconde”</span><span class="verso"><b>No Dia 21</b>a meta é usar a regata sem pensar duas vezes</span></button>
+    <button class="carta" type="button"><span class="frente"><i>📸</i>“Na foto, eu cruzo o braço”</span><span class="verso"><b>Bônus</b>treino de 5 minutos pra fazer antes da foto</span></button>
+    <button class="carta" type="button"><span class="frente"><i>🔁</i>“Já tentei de tudo e nada ficou”</span><span class="verso"><b>Não foi você</b>treino genérico quase nunca chega no tríceps</span></button>
+    <button class="carta" type="button"><span class="frente"><i>⏳</i>“Não tenho uma hora por dia”</span><span class="verso"><b>Nem precisa</b>o Dia 1 tem 10 minutos, na sala de casa</span></button>
   </div>
 </section>
 
-<!-- DOBRA 3 · O MECANISMO E O MÉTODO -->
+<!-- DOBRA 3 · MECANISMO + TRILHA + MITO OU VERDADE -->
 <section class="dobra metodo" data-dobra="3">
   <p class="sobre">O que ninguém te contou</p>
-  <h2>O músculo de trás do braço <em>adormece</em>, e dá pra acordar</h2>
-  <p class="texto">No dia a dia a gente só <b>puxa</b>: bolsa, porta, sacola, celular. Quase nunca <b>empurra</b>. O tríceps, que é o músculo que dá forma à parte de trás do braço, vai ficando sem uso. Depois dos 35, com a queda do estrogênio, ele perde força mais rápido.</p>
+  <h2>O músculo de trás do braço <em>adormece</em></h2>
+  <p class="linha">A gente só <b>puxa</b> (bolsa, porta, sacola). Quase nunca <b>empurra</b>. Dá pra acordar.</p>
   <figure class="video">
     <div class="vbox"><video id="aula1" src="/assets/aula1-musculo-dormindo-voz.mp4" poster="/assets/aula1-capa.webp" playsinline muted preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate"></video>
       <button class="vsom" id="aula1-som" type="button"><span class="vsom-ic">🔊</span><b>Clique e assista</b><small>com som · 21 segundos</small></button>
       <div class="vbarra"><span id="aula1-barra"></span></div></div>
-    <figcaption>Aula 1 · O músculo dormindo</figcaption>
   </figure>
-  <p class="texto">Nos bastidores dos desfiles, minutos antes de entrar na passarela, as modelos fazem uma sequência curta que acorda esse músculo. Foi essa sequência que viramos um plano de 21 dias:</p>
-  <ol class="fases">
-    <li><span>Dias 1 a 7</span><b>Acordar</b><p>10 minutos, sem peso nenhum. O músculo volta a responder.</p></li>
-    <li><span>Dias 8 a 14</span><b>Firmar</b><p>15 minutos. A garrafinha d'água entra como peso.</p></li>
-    <li><span>Dias 15 a 21</span><b>Desenhar</b><p>20 minutos de combinações para dar contorno.</p></li>
-  </ol>
-  <ul class="objecoes">
-    <li><b>Sente o ombro?</b> Cada exercício tem versão leve, sentada ou sem peso.</li>
-    <li><b>Medo de ficar bombada?</b> Com uma garrafinha não tem como. Firma, não incha.</li>
-    <li><b>Esquece de treinar?</b> O app marca seus dias seguidos e te dá pontos por aula feita.</li>
-  </ul>
+
+  <h3 class="h3">Seus 21 dias</h3>
+  <div class="trilha" id="trilha">
+    <button class="no on" data-f="0"><i>🌱</i><b>Acordar</b><small>Dias 1–7</small></button>
+    <button class="no" data-f="1"><i>💧</i><b>Firmar</b><small>Dias 8–14</small></button>
+    <button class="no" data-f="2"><i>✨</i><b>Desenhar</b><small>Dias 15–21</small></button>
+  </div>
+  <p class="fase-txt" id="fase-txt">10 minutos, sem peso nenhum. O músculo volta a responder.</p>
+
+  <h3 class="h3">Mito ou verdade?</h3>
+  <div class="mitos">
+    <div class="mito" data-certo="mito"><p>“Com garrafinha dá pra ficar bombada”</p><div class="mv"><button data-r="mito">Mito</button><button data-r="verdade">Verdade</button></div><p class="exp">É <b>mito</b>. Peso leve firma, não incha.</p></div>
+    <div class="mito" data-certo="mito"><p>“Quem sente o ombro não pode fazer”</p><div class="mv"><button data-r="mito">Mito</button><button data-r="verdade">Verdade</button></div><p class="exp">É <b>mito</b>. Todo exercício tem versão leve, sentada ou sem peso.</p></div>
+    <div class="mito" data-certo="verdade"><p>“O que conta é fazer todo dia, mesmo que pouco”</p><div class="mv"><button data-r="mito">Mito</button><button data-r="verdade">Verdade</button></div><p class="exp">É <b>verdade</b>. Por isso o app conta seus dias seguidos.</p></div>
+  </div>
   <div class="cta-bloco">
     <a class="btn cta" href="#" data-cta="metodo">Quero acordar meu tríceps</a>
   </div>
 </section>
 
-<!-- DOBRA 4 · BÔNUS -->
+<!-- DOBRA 4 · BÔNUS QUE DESBLOQUEIAM -->
 <section class="dobra bonus" data-dobra="4">
   <p class="sobre">Vem junto, sem pagar mais nada</p>
-  <h2>4 bônus pra você não parar no meio</h2>
-  <div class="bonus-grade">
-    <figure><img src="/assets/bonus/bonus-1-calendario.webp" alt="Capa do bônus Calendário dos 21 Dias" width="720" height="900" loading="lazy" decoding="async"><figcaption><b>Calendário dos 21 Dias</b>Pra marcar cada aula feita e ver o caminho até o fim.</figcaption></figure>
-    <figure><img src="/bonus/treino-rapido-antes-da-foto.png" alt="Capa do bônus Treino Rápido Antes da Foto" width="720" height="900" loading="lazy" decoding="async"><figcaption><b>Treino Rápido Antes da Foto</b>5 minutos pra fazer antes de sair no dia da festa.</figcaption></figure>
-    <figure><img src="/bonus/playlist-pra-treinar-animada.png" alt="Capa do bônus Playlist pra Treinar Animada" width="720" height="900" loading="lazy" decoding="async"><figcaption><b>Playlist pra Treinar Animada</b>Músicas no ritmo certo de cada fase.</figcaption></figure>
-    <figure><img src="/assets/bonus/bonus-4-pele-firme.webp" alt="Capa do bônus Checklist da Pele Firme" width="720" height="900" loading="lazy" decoding="async"><figcaption><b>Checklist da Pele Firme</b>Os cuidados do dia a dia que ajudam a pele junto com o treino.</figcaption></figure>
+  <h2><b id="bonus-n">0</b>/4 bônus desbloqueados</h2>
+  <div class="bonus-trilho" id="bonus-trilho">
+    <figure class="trancado"><img src="/assets/bonus/bonus-1-calendario.webp" alt="Bônus Calendário dos 21 Dias" width="720" height="900" loading="lazy" decoding="async"><figcaption>Calendário dos 21 Dias</figcaption></figure>
+    <figure class="trancado"><img src="/bonus/treino-rapido-antes-da-foto.png" alt="Bônus Treino Rápido Antes da Foto" width="720" height="900" loading="lazy" decoding="async"><figcaption>Treino Rápido Antes da Foto</figcaption></figure>
+    <figure class="trancado"><img src="/bonus/playlist-pra-treinar-animada.png" alt="Bônus Playlist pra Treinar Animada" width="720" height="900" loading="lazy" decoding="async"><figcaption>Playlist pra Treinar Animada</figcaption></figure>
+    <figure class="trancado"><img src="/assets/bonus/bonus-4-pele-firme.webp" alt="Bônus Checklist da Pele Firme" width="720" height="900" loading="lazy" decoding="async"><figcaption>Checklist da Pele Firme</figcaption></figure>
   </div>
+  <p class="nota">Arraste pro lado →</p>
 </section>
 
-<!-- DOBRA 5 · QUEM JÁ ESTÁ NA TURMA + GARANTIA -->
+<!-- DOBRA 5 · ALUNAS + GARANTIA -->
 <section class="dobra prova" data-dobra="5">
   <p class="sobre">Quem já está na turma</p>
-  <h2>O que as alunas estão dizendo</h2>
   <div class="depos">
-    <blockquote><img src="/assets/depo-rosangela.webp" alt="" width="56" height="56" loading="lazy"><div><p>“Hoje completei uma semana! Até separei uma garrafinha só pro treino 😂 Tô feliz de ter conseguido encaixar as aulas na minha rotina.”</p><cite>Rosângela, 49 anos</cite></div></blockquote>
-    <blockquote><img src="/assets/depo-patricia.webp" alt="" width="56" height="56" loading="lazy"><div><p>“Vou começar amanhã! Já deixei a garrafinha na mesa pra lembrar. Tô animada pra fazer a primeira aula em casa.”</p><cite>Patrícia, 42 anos</cite></div></blockquote>
+    <blockquote><img src="/assets/depo-rosangela.webp" alt="" width="48" height="48" loading="lazy"><div><p>“Completei uma semana! Separei até uma garrafinha só pro treino 😂”</p><cite>Rosângela, 49</cite></div></blockquote>
+    <blockquote><img src="/assets/depo-patricia.webp" alt="" width="48" height="48" loading="lazy"><div><p>“Já deixei a garrafinha na mesa pra lembrar da aula de amanhã.”</p><cite>Patrícia, 42</cite></div></blockquote>
   </div>
   <div class="garantia">
     <span class="selo">7<small>dias</small></span>
-    <div><b>Garantia incondicional de 7 dias</b><p>Entre, faça as primeiras aulas. Se não gostar por qualquer motivo, é só pedir o reembolso e devolvemos 100% do valor. O risco é todo nosso.</p></div>
+    <div><b>Garantia incondicional</b><p>Não gostou? Devolvemos 100%. Sem perguntas.</p></div>
   </div>
 </section>
 
 <!-- DOBRA 6 · OFERTA FINAL -->
 <section class="dobra oferta" data-dobra="6" id="oferta">
   <div class="caixa">
-    <p class="sobre">Método Feminino · 21 dias</p>
-    <h2>Tudo o que você recebe hoje</h2>
-    <ul class="leva">
-      <li>21 aulas guiadas no celular, de 10 a 20 min</li>
-      <li>Vídeo animado de cada exercício + versão leve</li>
-      <li>App com dias seguidos, pontos e cronômetro</li>
-      <li>Bônus: Calendário dos 21 Dias</li>
-      <li>Bônus: Treino Rápido Antes da Foto</li>
-      <li>Bônus: Playlist pra Treinar Animada</li>
-      <li>Bônus: Checklist da Pele Firme</li>
+    <p class="premio" id="premio">✨ Você juntou <b id="xp-fim">0</b> XP aqui. No app, cada aula vale mais.</p>
+    <ul class="kit">
+      <li><i>🏋️‍♀️</i>21 aulas guiadas</li>
+      <li><i>🎬</i>Vídeo de cada exercício</li>
+      <li><i>🏅</i>App com pontos e medalhas</li>
+      <li><i>🎁</i>4 bônus</li>
     </ul>
     <p class="preco-de">De <s>R$ 97</s> por</p>
     <p class="preco"><small>R$</small>37</p>
-    <p class="nota">pagamento único · Pix ou cartão · acesso imediato e vitalício</p>
+    <p class="nota">pagamento único · Pix ou cartão · acesso vitalício</p>
     <a class="btn btn-ouro cta" href="#" data-cta="oferta">Quero minha vaga</a>
     <p class="seguro">🔒 Compra segura pela Cakto · garantia de 7 dias</p>
   </div>
   <div class="faq">
-    <details><summary>Como eu recebo o acesso?</summary><p>Logo depois do pagamento você recebe um e-mail. Entra no app com o seu e-mail e um código, no celular ou no computador. Dá pra instalar o app na tela inicial.</p></details>
-    <details><summary>Preciso de academia ou equipamento?</summary><p>Não. Só uma garrafinha d'água (de 500 ml, por exemplo) e um espaço na sala.</p></details>
-    <details><summary>Tenho mais de 55, serve pra mim?</summary><p>Serve. O método foi adaptado para depois dos 35, começa sem peso e tem versão leve de todos os exercícios. Se você tem alguma restrição médica, fale antes com o seu médico.</p></details>
-    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso e devolvemos 100%, sem perguntas.</p></details>
+    <details><summary>Como recebo o acesso?</summary><p>Na hora, por e-mail. Você entra no app com seu e-mail e um código.</p></details>
+    <details><summary>Preciso de academia?</summary><p>Não. Só uma garrafinha d'água e um espaço na sala.</p></details>
+    <details><summary>Tenho mais de 55, serve?</summary><p>Serve. Começa sem peso e tem versão leve de tudo. Se tiver restrição médica, fale antes com seu médico.</p></details>
   </div>
 </section>
 
@@ -161,6 +160,6 @@ fbq('track', 'PageView');
 
 <div class="fixo" id="fixo" hidden><a class="btn cta" href="#" data-cta="fixo">Começar por R$ 37</a></div>
 
-<script src="/oferta/oferta.js"></script>
+<script src="/oferta/oferta.js?v=3"></script>
 </body>
 </html>
