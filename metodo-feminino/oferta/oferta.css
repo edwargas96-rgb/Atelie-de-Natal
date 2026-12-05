@@ -53,6 +53,16 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
 /* Dobra 3 */
 .video { margin: 4px 0 20px; }
 .video video { width: 100%; border-radius: 18px; background: #000; aspect-ratio: 9 / 16; max-height: 70vh; object-fit: cover; margin: 0 auto; }
+.vbox { position: relative; border-radius: 18px; overflow: hidden; background: #000; }
+.vbox video { border-radius: 0; pointer-events: none; }
+.vsom { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 0; cursor: pointer; background: rgba(110, 42, 53, .92); color: #fff8ef; border-radius: 20px; padding: 16px 24px; display: grid; justify-items: center; gap: 2px; font-family: var(--sans); white-space: nowrap; width: max-content; box-shadow: 0 12px 30px rgba(0,0,0,.3); animation: pulsa 1.6s ease-in-out infinite; }
+.vsom-ic { font-size: 30px; line-height: 1.1; }
+.vsom b { font-size: 17px; letter-spacing: .02em; }
+.vsom small { font-size: 12px; opacity: .85; }
+.vsom[hidden] { display: none; }
+@keyframes pulsa { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.05); } }
+.vbarra { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.25); }
+.vbarra span { display: block; height: 100%; width: 0; background: var(--ouro); }
 .video figcaption { text-align: center; font-size: 12.5px; color: var(--tinta-2); margin-top: 8px; }
 .fases { list-style: none; display: grid; gap: 10px; margin-bottom: 20px; }
 .fases li { background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: 92px 1fr; column-gap: 12px; align-items: baseline; }
