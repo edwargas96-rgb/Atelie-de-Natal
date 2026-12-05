@@ -17,7 +17,29 @@
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
   // Ganchos de rastreamento (Pixel do Meta, se estiver instalado)
+  /* Funil próprio (Supabase): cada etapa, quanto da VSL foi assistido e onde a pessoa saiu.
+     Sem respostas do quiz: só o número da etapa, segundos e UTM. */
+  var FUNIL_URL = "https://wzsydnijxuxmcgcchjri.supabase.co/rest/v1/funil_eventos";
+  var FUNIL_KEY = "sb_publishable_7S-9fRdEJxfV-X5CJEOEgw_m_fQIbmt";
+  var sessao = (function () {
+    try { var k = sessionStorage.getItem("mf_sessao"); if (!k) { k = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); sessionStorage.setItem("mf_sessao", k); } return k; }
+    catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  })();
+  var qs = new URLSearchParams(location.search);
+  var dispositivo = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "celular" : "computador";
+  function registra(ev, etapa, valor) {
+    if (/localhost|127\.0\.0\.1/.test(location.hostname) || qs.has("teste")) return;
+    try {
+      fetch(FUNIL_URL, {
+        method: "POST", keepalive: true,
+        headers: { "apikey": FUNIL_KEY, "Authorization": "Bearer " + FUNIL_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ sessao: sessao, evento: ev, etapa: etapa == null ? null : etapa, valor: valor == null ? null : valor,
+          utm_campaign: (qs.get("utm_campaign") || "").slice(0, 200) || null, utm_content: (qs.get("utm_content") || "").slice(0, 200) || null, dispositivo: dispositivo })
+      }).catch(function () {});
+    } catch (e) {}
+  }
   function track(ev, dados) {
+    registra(ev, typeof estado !== "undefined" ? estado.i : null);
     var padrao = /^(PageView|ViewContent|Lead|InitiateCheckout|Purchase|CompleteRegistration)$/.test(ev);
     try { if (window.fbq) window.fbq(padrao ? "track" : "trackCustom", ev, dados || {}); } catch (e) {}
   }
@@ -367,6 +389,17 @@
       requestAnimationFrame(tick);
     })();
 
+    // quanto da VSL a pessoa viu: marcos de 3 s, 10 s, 20 s, 30 s, ctaEm e fim
+    var marcos = [3, 10, 20, 30, s.ctaEm], feitos = {}, maxVisto = 0, tocou = false;
+    window.__vslVisto = function () { return Math.round(maxVisto); };
+    v.addEventListener("playing", function () { if (!tocou) { tocou = true; registra("VslTocou", estado.i, v.muted ? 0 : 1); } });
+    v.addEventListener("timeupdate", function () {
+      if (v.currentTime > maxVisto) maxVisto = v.currentTime;
+      marcos.forEach(function (m) { if (!feitos[m] && v.currentTime >= m) { feitos[m] = 1; registra("VslAssistiu", estado.i, m); } });
+    });
+    v.addEventListener("ended", function () { registra("VslFim", estado.i, Math.round(v.duration || 0)); });
+    v.addEventListener("volumechange", function () { if (!v.muted && !feitos.som) { feitos.som = 1; registra("VslSom", estado.i, Math.round(v.currentTime)); } });
+    v.addEventListener("pause", function () { if (!v.ended && document.body.contains(v)) registra("VslPausou", estado.i, Math.round(v.currentTime)); });
     v.addEventListener("pause", function () { if (!v.ended && document.body.contains(v)) pausa.hidden = false; });
     v.addEventListener("play", function () { pausa.hidden = true; });
     v.addEventListener("error", function () { falhou = true; });
@@ -406,6 +439,15 @@
     else if (ac === "num-ok") { estado.resp[s.chave] = String(Math.round(+document.getElementById("num").value)); talvezFeedback(s); }
     else if (ac === "vsl-continuar" && vslAtual) vslAtual.play();
   });
+
+  // saiu da página (fechou, trocou de app): registra a última etapa e quanto da VSL viu
+  var saiu = false;
+  function saida() {
+    if (saiu) return; saiu = true;
+    registra("Saiu", estado.i, window.__vslVisto ? window.__vslVisto() : null);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") saida(); else saiu = false; });
+  window.addEventListener("pagehide", saida);
 
   render();
 })();
