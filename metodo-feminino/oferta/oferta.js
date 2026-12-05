@@ -73,6 +73,10 @@
       .observe(document.getElementById("oferta"));
   }
 
+  // app rodando no celular do topo: garante o play (alguns celulares seguram o autoplay)
+  var demo = document.getElementById("app-demo");
+  if (demo) { demo.muted = true; var tenta = function () { var pr = demo.play(); if (pr && pr.catch) pr.catch(function () {}); }; tenta(); addEventListener("touchstart", tenta, { once: true, passive: true }); addEventListener("scroll", tenta, { once: true, passive: true }); }
+
   // vídeo da aula 1
   var v = document.getElementById("aula1");
   if (v) v.addEventListener("play", function () { if (!v._foi) { v._foi = 1; registra("TslVideo", 3); pixel("TslVideo"); } });

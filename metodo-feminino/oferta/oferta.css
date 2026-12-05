@@ -33,7 +33,12 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
 
 /* Dobra 1 */
 .hero { padding-top: 18px; }
-.hero-cel { margin: 14px auto 4px; max-width: 280px; }
+.hero-cel { margin: 18px auto 6px; max-width: 270px; }
+.cel { position: relative; background: #1f1416; border-radius: 42px; padding: 9px; box-shadow: 0 24px 50px rgba(74, 44, 36, .28), inset 0 0 0 2px #3a2a2d; }
+.cel .tela { background: #f7f1ea; border-radius: 34px; overflow: hidden; padding-top: 30px; position: relative; }
+.cel video { width: 100%; height: auto; aspect-ratio: 540 / 1168; background: var(--fundo); display: block; }
+.ilha { position: absolute; top: 7px; left: 50%; width: 78px; height: 22px; margin-left: -39px; background: #1f1416; border-radius: 12px; z-index: 2; }
+.hero-cel figcaption { text-align: center; font-size: 12.5px; color: var(--tinta-2); margin-top: 12px; }
 .checks { list-style: none; display: grid; gap: 12px; margin-top: 10px; }
 .checks li { position: relative; padding: 14px 16px 14px 46px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; font-size: 15px; color: var(--tinta-2); }
 .checks li b { color: var(--tinta); }
@@ -108,7 +113,7 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
   .hero { max-width: 1040px; display: grid; grid-template-columns: 1fr 380px; grid-template-areas: "txt cel" "checks cel" "cta cel"; column-gap: 56px; align-items: start; padding-top: 40px; }
   .hero-txt { grid-area: txt; }
   .hero h1, .hero .sobre, .hero .sub { text-align: left; margin-left: 0; }
-  .hero-cel { grid-area: cel; max-width: 360px; margin: 0 auto; }
+  .hero-cel { grid-area: cel; max-width: 330px; margin: 0 auto; }
   .checks { grid-area: checks; margin-top: 22px; }
   .hero .cta-bloco { grid-area: cta; }
   .hero .nota { text-align: left; }
