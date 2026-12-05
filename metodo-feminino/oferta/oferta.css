@@ -68,9 +68,9 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
 .contador { text-align: center; font-size: 13px; color: var(--tinta-2); margin: -10px 0 14px; }
 .contador b { color: var(--vinho); }
 .cartas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.carta { position: relative; height: 150px; border: 0; background: none; padding: 0; cursor: pointer; perspective: 800px; font-family: var(--sans); }
+.carta { position: relative; height: 178px; border: 0; background: none; padding: 0; cursor: pointer; perspective: 800px; font-family: var(--sans); }
 .carta .frente, .carta .verso { position: absolute; inset: 0; border-radius: 18px; padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .5s ease; }
-.carta .frente { background: var(--cartao); border: 1px solid var(--linha); box-shadow: var(--sombra); font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.2; color: var(--vinho); }
+.carta .frente { background: var(--cartao); border: 1px solid var(--linha); box-shadow: var(--sombra); font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.18; color: var(--vinho); padding-bottom: 24px; }
 .carta .frente i { font-style: normal; font-size: 26px; margin-bottom: 6px; }
 .carta .frente::after { content: "toque"; position: absolute; bottom: 8px; font: 600 10px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ouro); }
 .carta .verso { background: var(--vinho); color: #fff8ef; transform: rotateY(180deg); font-size: 14px; line-height: 1.35; }
@@ -201,3 +201,31 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
   .hero .btn { max-width: 420px; }
   .fixo { display: none !important; }
 }
+
+/* Presente: abrir e ganhar o cupom */
+.presente { text-align: center; margin-bottom: 22px; }
+.presente h2 b { color: var(--vinho); }
+.caixinha { position: relative; width: 150px; height: 150px; margin: 6px auto 0; display: block; border: 0; background: none; cursor: pointer; animation: balanca 1.8s ease-in-out infinite; }
+.caixinha .corpo { position: absolute; left: 15px; right: 15px; bottom: 22px; height: 78px; background: linear-gradient(135deg, #8a3343, var(--vinho)); border-radius: 8px; box-shadow: 0 14px 26px rgba(110, 42, 53, .3); }
+.caixinha .tampa { position: absolute; left: 6px; right: 6px; top: 34px; height: 26px; background: linear-gradient(135deg, #9a3c4d, #7a2d3a); border-radius: 6px; z-index: 2; transition: transform .6s cubic-bezier(.3,1.6,.5,1), opacity .6s; }
+.caixinha .laco { position: absolute; left: 50%; width: 20px; margin-left: -10px; top: 34px; bottom: 22px; background: linear-gradient(var(--ouro-claro), var(--ouro)); z-index: 3; transition: opacity .3s; }
+.caixinha .laco::before, .caixinha .laco::after { content: ""; position: absolute; top: -20px; width: 30px; height: 22px; border: 6px solid var(--ouro); border-radius: 50% 50% 0 50%; }
+.caixinha .laco::before { right: 8px; transform: rotate(-20deg); }
+.caixinha .laco::after { left: 8px; transform: scaleX(-1) rotate(-20deg); }
+.caixinha .toque { position: absolute; left: 0; right: 0; bottom: -4px; font: 700 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ouro); }
+.caixinha.aberta { animation: none; cursor: default; }
+.caixinha.aberta .tampa { transform: translateY(-70px) rotate(-25deg); opacity: 0; }
+.caixinha.aberta .laco, .caixinha.aberta .toque { opacity: 0; }
+.caixinha.treme { animation: treme .5s ease; }
+@keyframes balanca { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-5deg); } 20% { transform: rotate(5deg); } 30% { transform: rotate(0); } }
+@keyframes treme { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px) rotate(-3deg); } 40%, 80% { transform: translateX(6px) rotate(3deg); } }
+.cupom { margin: -40px auto 0; max-width: 320px; background: var(--cartao); border: 2px dashed var(--ouro); border-radius: 18px; padding: 16px; display: grid; gap: 4px; position: relative; z-index: 4; animation: pop .5s cubic-bezier(.3,1.6,.5,1); }
+.cupom[hidden] { display: none; }
+.cupom small { font: 700 11px var(--sans); letter-spacing: .2em; color: var(--ouro); }
+.cupom b { font-family: var(--serif); font-size: 28px; color: var(--vinho); }
+.cupom strong { color: var(--vinho); font-size: 18px; }
+.cupom em { font-style: normal; font-size: 13px; color: #2f7d4f; font-weight: 600; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.confete { position: fixed; z-index: 40; pointer-events: none; font-size: 22px; animation: cai 1.4s ease-out forwards; }
+@keyframes cai { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(540deg); opacity: 0; } }
+.preco.caiu { animation: pop .5s ease; }

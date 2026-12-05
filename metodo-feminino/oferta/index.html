@@ -11,7 +11,7 @@
 <link rel="preload" as="image" href="/oferta/app-rodando.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/oferta/oferta.css?v=3">
+<link rel="stylesheet" href="/oferta/oferta.css?v=4">
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -34,8 +34,8 @@ fbq('track', 'PageView');
 <!-- DOBRA 1 · HEADLINE + APP (3 TELAS) + CHIPS -->
 <section class="dobra hero" data-dobra="1">
   <div class="hero-txt">
-    <p class="sobre">21 dias · 10 min por dia · em casa</p>
-    <h1>O segredo de camarim das modelos para <em>firmar o braço</em> depois dos 35</h1>
+    <p class="sobre">10 min por dia · em casa · depois dos 35</p>
+    <h1>Firme os braços em <em>21 dias</em> com o método de camarim das modelos</h1>
   </div>
   <div class="hero-cel">
     <div class="cel"><div class="tela"><span class="ilha"></span>
@@ -56,8 +56,8 @@ fbq('track', 'PageView');
     <li><span>🛡️</span>Garantia de 7 dias</li>
   </ul>
   <div class="cta-bloco">
-    <a class="btn cta" href="#" data-cta="hero">Quero começar por R$ 37</a>
-    <p class="nota"><s>R$ 97</s> · pagamento único · acesso na hora</p>
+    <a class="btn cta" href="#" data-cta="hero">Quero começar agora</a>
+    <p class="nota">🎁 Tem um presente te esperando no fim da página</p>
   </div>
 </section>
 
@@ -67,10 +67,10 @@ fbq('track', 'PageView');
   <h2>Qual dessas já passou pela sua cabeça?</h2>
   <p class="contador"><b id="cartas-n">0</b>/4 descobertas</p>
   <div class="cartas">
-    <button class="carta" type="button"><span class="frente"><i>👗</i>“Escolho a roupa pelo que ela esconde”</span><span class="verso"><b>No Dia 21</b>a meta é usar a regata sem pensar duas vezes</span></button>
-    <button class="carta" type="button"><span class="frente"><i>📸</i>“Na foto, eu cruzo o braço”</span><span class="verso"><b>Bônus</b>treino de 5 minutos pra fazer antes da foto</span></button>
-    <button class="carta" type="button"><span class="frente"><i>🔁</i>“Já tentei de tudo e nada ficou”</span><span class="verso"><b>Não foi você</b>treino genérico quase nunca chega no tríceps</span></button>
-    <button class="carta" type="button"><span class="frente"><i>⏳</i>“Não tenho uma hora por dia”</span><span class="verso"><b>Nem precisa</b>o Dia 1 tem 10 minutos, na sala de casa</span></button>
+    <button class="carta" type="button"><span class="frente"><i>👗</i>“Deixei de usar as roupas que eu gostava por causa do braço”</span><span class="verso"><b>Dia 21</b>a meta é voltar a usar a regata e o vestido de alça sem pensar</span></button>
+    <button class="carta" type="button"><span class="frente"><i>📸</i>“Apago a foto quando o meu braço aparece”</span><span class="verso"><b>Bônus</b>treino de 5 minutos pra fazer antes da foto</span></button>
+    <button class="carta" type="button"><span class="frente"><i>👋</i>“Evito dar tchau pra ninguém ver o braço balançar”</span><span class="verso"><b>Tríceps</b>é o músculo que segura essa parte. O método acorda ele</span></button>
+    <button class="carta" type="button"><span class="frente"><i>🔁</i>“Já tentei academia, vídeo e creme, e nada mudou”</span><span class="verso"><b>Não foi você</b>treino genérico quase nunca chega no tríceps. Esse chega</span></button>
   </div>
 </section>
 
@@ -132,18 +132,31 @@ fbq('track', 'PageView');
 
 <!-- DOBRA 6 · OFERTA FINAL -->
 <section class="dobra oferta" data-dobra="6" id="oferta">
-  <div class="caixa">
-    <p class="premio" id="premio">✨ Você juntou <b id="xp-fim">0</b> XP aqui. No app, cada aula vale mais.</p>
+  <div class="presente" id="presente">
+    <p class="sobre">Seu presente</p>
+    <h2>Você juntou <b id="xp-fim">0</b> XP.<br>Abra o seu presente</h2>
+    <button class="caixinha" id="caixinha" type="button" aria-label="Abrir o presente">
+      <span class="tampa"></span><span class="corpo"></span><span class="laco"></span>
+      <span class="toque">toque pra abrir</span>
+    </button>
+    <div class="cupom" id="cupom" hidden>
+      <small>VOCÊ GANHOU</small>
+      <b>Cupom MEAMO</b>
+      <span>de <s>R$ 97</s> por <strong>R$ 37</strong></span>
+      <em>✓ já aplicado no seu checkout</em>
+    </div>
+  </div>
+  <div class="caixa" id="caixa-preco">
     <ul class="kit">
       <li><i>🏋️‍♀️</i>21 aulas guiadas</li>
       <li><i>🎬</i>Vídeo de cada exercício</li>
       <li><i>🏅</i>App com pontos e medalhas</li>
       <li><i>🎁</i>4 bônus</li>
     </ul>
-    <p class="preco-de">De <s>R$ 97</s> por</p>
-    <p class="preco"><small>R$</small>37</p>
+    <p class="preco-de" id="preco-de">Preço normal</p>
+    <p class="preco"><small>R$</small><span id="preco-n">97</span></p>
     <p class="nota">pagamento único · Pix ou cartão · acesso vitalício</p>
-    <a class="btn btn-ouro cta" href="#" data-cta="oferta">Quero minha vaga</a>
+    <a class="btn btn-ouro cta" href="#" data-cta="oferta" id="cta-final">Quero minha vaga</a>
     <p class="seguro">🔒 Compra segura pela Cakto · garantia de 7 dias</p>
   </div>
   <div class="faq">
@@ -158,8 +171,8 @@ fbq('track', 'PageView');
   <p><a href="/">Fazer o diagnóstico gratuito</a></p>
 </footer>
 
-<div class="fixo" id="fixo" hidden><a class="btn cta" href="#" data-cta="fixo">Começar por R$ 37</a></div>
+<div class="fixo" id="fixo" hidden><a class="btn cta" href="#" data-cta="fixo">Quero começar agora</a></div>
 
-<script src="/oferta/oferta.js?v=3"></script>
+<script src="/oferta/oferta.js?v=4"></script>
 </body>
 </html>
