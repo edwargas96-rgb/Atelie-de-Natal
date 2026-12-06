@@ -54,9 +54,9 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
 .abas-cel { display: flex; gap: 6px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
 .abas-cel button { border: 1px solid var(--linha); background: var(--cartao); color: var(--tinta-2); font: 600 12.5px var(--sans); padding: 8px 11px; border-radius: 999px; cursor: pointer; }
 .abas-cel button.on { background: var(--vinho); color: #fff; border-color: var(--vinho); }
-.chips { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
-.chips li { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 11px 10px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-.chips span { font-size: 20px; }
+.chips { list-style: none; display: grid; gap: 9px; margin: 18px auto 0; max-width: 420px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 14px 16px; }
+.chips li { position: relative; padding-left: 22px; font-size: 14.5px; font-weight: 500; line-height: 1.4; color: var(--tinta); }
+.chips li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--vinho); background: var(--rosa); }
 .ilha { position: absolute; top: 7px; left: 50%; width: 78px; height: 22px; margin-left: -39px; background: #1f1416; border-radius: 12px; z-index: 2; }
 .hero-cel figcaption { text-align: center; font-size: 12.5px; color: var(--tinta-2); margin-top: 12px; }
 .checks { list-style: none; display: grid; gap: 12px; margin-top: 10px; }
@@ -203,7 +203,7 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
   .hero-txt { grid-area: txt; }
   .hero h1, .hero .sobre, .hero .sub { text-align: left; margin-left: 0; }
   .hero-cel { grid-area: cel; max-width: 330px; margin: 0 auto; }
-  .chips { grid-area: checks; margin-top: 22px; align-self: start; }
+  .chips { grid-area: checks; margin: 22px 0 0; align-self: start; }
   .hero .cta-bloco { grid-area: cta; }
   .hero .nota { text-align: left; }
   .hero .btn { max-width: 420px; }
