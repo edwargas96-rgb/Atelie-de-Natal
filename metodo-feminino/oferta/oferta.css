@@ -78,7 +78,7 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
 .carta.virada .frente { transform: rotateY(-180deg); }
 .carta.virada .verso { transform: rotateY(0); }
 
-/* Dobra 3: trilha e mitos */
+/* Dobra 3: trilha e micro quiz */
 .trilha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: relative; }
 .trilha::before { content: ""; position: absolute; left: 16%; right: 16%; top: 30px; height: 2px; background: var(--linha); }
 .no { position: relative; border: 0; background: none; cursor: pointer; display: grid; justify-items: center; gap: 2px; font-family: var(--sans); color: var(--tinta-2); }
@@ -87,16 +87,23 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
 .no small { font-size: 11.5px; }
 .no.on i { border-color: var(--vinho); background: var(--rosa); transform: scale(1.08); }
 .fase-txt { text-align: center; background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 12px 14px; margin-top: 12px; font-size: 15px; }
-.mitos { display: grid; gap: 10px; }
-.mito { background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 14px; }
-.mito > p:first-child { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--tinta); margin-bottom: 10px; }
-.mv { display: flex; gap: 8px; }
-.mv button { flex: 1; border: 1.5px solid var(--linha); background: #fff; border-radius: 999px; padding: 10px; font: 600 14px var(--sans); color: var(--tinta); cursor: pointer; }
-.mv button.certo { background: #2f7d4f; border-color: #2f7d4f; color: #fff; }
-.mv button.errado { background: #f3e3e3; border-color: #e3c4c4; color: #a24a4a; }
-.exp { display: none; font-size: 14px; color: var(--tinta-2); margin-top: 10px; }
-.mito.feito .exp { display: block; }
-.mito.feito .mv button { pointer-events: none; }
+.mini { background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 14px; margin-top: 4px; }
+.mini-ini { display: flex; align-items: center; gap: 12px; }
+.mini-ic { font-size: 26px; line-height: 1; flex: none; }
+.mini-ini > div { flex: 1; min-width: 0; }
+.mini-ini b { display: block; font-family: var(--serif); font-size: 20px; color: var(--tinta); line-height: 1.1; }
+.mini-ini small { color: var(--tinta-2); font-size: 13px; }
+#mini-go, .mini-ir { flex: none; border: 0; border-radius: 999px; background: var(--tinta); color: #fff; font: 700 14px var(--sans); padding: 11px 16px; cursor: pointer; white-space: nowrap; }
+.mini-passo { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 4px; }
+.mini-titulo { font-family: var(--serif); font-size: 19px; line-height: 1.2; color: var(--tinta); margin-bottom: 10px; }
+.mini-ops { display: grid; gap: 8px; }
+.mini-ops button { text-align: left; border: 1.5px solid var(--linha); background: #fff; border-radius: 12px; padding: 11px 13px; font: 600 14px var(--sans); color: var(--tinta); cursor: pointer; }
+.mini-ops i { font-style: normal; margin-right: 8px; }
+.mini-ops button:active { transform: scale(.98); }
+.mini-ok { font-weight: 700; color: #2f7d4f; margin-bottom: 6px; }
+#mini-txt { font-size: 14px; color: var(--tinta-2); margin-bottom: 12px; }
+.mini-ir { width: 100%; padding: 13px; }
+.mini [hidden] { display: none !important; }
 
 /* Dobra 2 */
 .dor { background: var(--cartao); border: 1px solid var(--linha); border-radius: 18px; padding: 18px 18px 16px; margin-bottom: 14px; box-shadow: var(--sombra); }
@@ -151,8 +158,8 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
 .depos p { font-size: 15px; }
 .depos cite { display: block; font-style: normal; font-size: 13px; color: var(--ouro); font-weight: 600; margin-top: 6px; }
 .garantia { display: flex; gap: 14px; align-items: center; background: var(--rosa); border-radius: 18px; padding: 18px; }
-.selo { flex: none; width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--vinho); color: var(--vinho); display: grid; place-items: center; align-content: center; font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: .9; }
-.selo small { font-family: var(--sans); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.selo { flex: none; width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--vinho); color: var(--vinho); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--serif); font-size: 32px; font-weight: 600; line-height: 1; }
+.selo small { display: block; margin-top: 3px; line-height: 1; font-family: var(--sans); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
 .garantia b { display: block; margin-bottom: 4px; }
 .garantia p { font-size: 14.5px; color: var(--tinta-2); }
 
@@ -168,8 +175,8 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
 .leva li { font-size: 15px; padding-left: 26px; position: relative; }
 .leva li::before { content: "✦"; position: absolute; left: 4px; color: var(--ouro); }
 .preco-de { text-align: center; color: var(--tinta-2); font-size: 15px; }
-.preco { text-align: center; font-family: var(--serif); font-size: 64px; font-weight: 600; line-height: 1; color: var(--vinho); margin: 2px 0 6px; }
-.preco small { font-size: 24px; vertical-align: top; margin-right: 4px; }
+.preco { display: flex; justify-content: center; align-items: flex-start; gap: 4px; font-family: var(--serif); font-size: 64px; font-weight: 600; line-height: 1; color: var(--vinho); margin: 2px 0 6px; }
+.preco small { font-size: 22px; margin-top: 9px; }
 .caixa .btn { margin-top: 18px; }
 .seguro { text-align: center; font-size: 12.5px; color: var(--tinta-2); margin-top: 12px; }
 .faq { margin-top: 26px; display: grid; gap: 8px; }
@@ -187,6 +194,7 @@ h1 em, h2 em { font-style: italic; color: var(--vinho); }
 /* barra fixa no celular */
 .fixo { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(247, 241, 234, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--linha); z-index: 10; transform: translateY(0); transition: transform .25s ease; }
 .fixo[hidden] { display: block; transform: translateY(110%); }
+#presente, #oferta { scroll-margin-top: 104px; }
 .fixo .btn { max-width: 520px; margin: 0 auto; padding: 15px; }
 
 /* computador: dobra 1 em duas colunas */

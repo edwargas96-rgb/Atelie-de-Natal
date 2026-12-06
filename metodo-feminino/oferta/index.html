@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#f7f1ea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/oferta/app-rodando.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/oferta/app-rodando.webp?v=5" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/oferta/oferta.css?v=4">
+<link rel="stylesheet" href="/oferta/oferta.css?v=5">
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -40,9 +40,9 @@ fbq('track', 'PageView');
   <div class="hero-cel">
     <div class="cel"><div class="tela"><span class="ilha"></span>
       <div class="telas" id="telas">
-        <div class="slide"><video id="app-demo" src="/oferta/app-rodando.mp4?v=2" poster="/oferta/app-rodando.webp" width="540" height="1168" autoplay muted playsinline preload="auto" aria-label="Aula animada do app"></video></div>
-        <div class="slide"><img src="/oferta/tela-bonus.webp" alt="Aba de bônus do app" width="540" height="1168" loading="lazy" decoding="async"></div>
-        <div class="slide"><img src="/oferta/tela-perfil.webp" alt="Perfil com nível, dias seguidos e medalhas" width="540" height="1168" loading="lazy" decoding="async"></div>
+        <div class="slide"><video id="app-demo" data-src="/oferta/app-rodando.mp4?v=2" poster="/oferta/app-rodando.webp?v=5" width="540" height="1168" muted playsinline preload="none" aria-label="Aula animada do app"></video></div>
+        <div class="slide"><img src="/oferta/tela-bonus.webp?v=5" alt="Aba de bônus do app" width="432" height="934" loading="lazy" decoding="async"></div>
+        <div class="slide"><img src="/oferta/tela-perfil.webp?v=5" alt="Perfil com nível, dias seguidos e medalhas" width="432" height="934" loading="lazy" decoding="async"></div>
       </div>
     </div></div>
     <div class="abas-cel" id="abas-cel">
@@ -56,7 +56,7 @@ fbq('track', 'PageView');
     <li><span>🛡️</span>Garantia de 7 dias</li>
   </ul>
   <div class="cta-bloco">
-    <a class="btn cta" href="#" data-cta="hero">Quero começar agora</a>
+    <a class="btn" href="#presente" data-presente data-cta="hero">Quero começar agora</a>
     <p class="nota">🎁 Tem um presente te esperando no fim da página</p>
   </div>
 </section>
@@ -80,7 +80,7 @@ fbq('track', 'PageView');
   <h2>O músculo de trás do braço <em>adormece</em></h2>
   <p class="linha">A gente só <b>puxa</b> (bolsa, porta, sacola). Quase nunca <b>empurra</b>. Dá pra acordar.</p>
   <figure class="video">
-    <div class="vbox"><video id="aula1" src="/assets/aula1-musculo-dormindo-voz.mp4" poster="/assets/aula1-capa.webp" playsinline muted preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate"></video>
+    <div class="vbox"><video id="aula1" data-src="/assets/aula1-musculo-dormindo-voz.mp4" poster="/assets/aula1-capa.webp" playsinline muted preload="none" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate"></video>
       <button class="vsom" id="aula1-som" type="button"><span class="vsom-ic">🔊</span><b>Clique e assista</b><small>com som · 21 segundos</small></button>
       <div class="vbarra"><span id="aula1-barra"></span></div></div>
   </figure>
@@ -93,14 +93,25 @@ fbq('track', 'PageView');
   </div>
   <p class="fase-txt" id="fase-txt">10 minutos, sem peso nenhum. O músculo volta a responder.</p>
 
-  <h3 class="h3">Mito ou verdade?</h3>
-  <div class="mitos">
-    <div class="mito" data-certo="mito"><p>“Com garrafinha dá pra ficar bombada”</p><div class="mv"><button data-r="mito">Mito</button><button data-r="verdade">Verdade</button></div><p class="exp">É <b>mito</b>. Peso leve firma, não incha.</p></div>
-    <div class="mito" data-certo="mito"><p>“Quem sente o ombro não pode fazer”</p><div class="mv"><button data-r="mito">Mito</button><button data-r="verdade">Verdade</button></div><p class="exp">É <b>mito</b>. Todo exercício tem versão leve, sentada ou sem peso.</p></div>
-    <div class="mito" data-certo="verdade"><p>“O que conta é fazer todo dia, mesmo que pouco”</p><div class="mv"><button data-r="mito">Mito</button><button data-r="verdade">Verdade</button></div><p class="exp">É <b>verdade</b>. Por isso o app conta seus dias seguidos.</p></div>
+  <div class="mini" id="mini">
+    <div class="mini-ini" id="mini-ini">
+      <span class="mini-ic">🩺</span>
+      <div><b>É pra você?</b><small>3 perguntas · 20 segundos</small></div>
+      <button type="button" id="mini-go">Fazer o teste</button>
+    </div>
+    <div class="mini-q" id="mini-q" hidden>
+      <p class="mini-passo" id="mini-passo">1 de 3</p>
+      <p class="mini-titulo" id="mini-titulo"></p>
+      <div class="mini-ops" id="mini-ops"></div>
+    </div>
+    <div class="mini-res" id="mini-res" hidden>
+      <p class="mini-ok">✅ O Método Feminino é pra você</p>
+      <p id="mini-txt"></p>
+      <button type="button" class="mini-ir" data-presente>Ver meu presente 🎁</button>
+    </div>
   </div>
   <div class="cta-bloco">
-    <a class="btn cta" href="#" data-cta="metodo">Quero acordar meu tríceps</a>
+    <a class="btn" href="#presente" data-presente data-cta="metodo">Quero acordar meu tríceps</a>
   </div>
 </section>
 
@@ -109,10 +120,10 @@ fbq('track', 'PageView');
   <p class="sobre">Vem junto, sem pagar mais nada</p>
   <h2><b id="bonus-n">0</b>/4 bônus desbloqueados</h2>
   <div class="bonus-trilho" id="bonus-trilho">
-    <figure class="trancado"><img src="/assets/bonus/bonus-1-calendario.webp" alt="Bônus Calendário dos 21 Dias" width="720" height="900" loading="lazy" decoding="async"><figcaption>Calendário dos 21 Dias</figcaption></figure>
-    <figure class="trancado"><img src="/bonus/treino-rapido-antes-da-foto.png" alt="Bônus Treino Rápido Antes da Foto" width="720" height="900" loading="lazy" decoding="async"><figcaption>Treino Rápido Antes da Foto</figcaption></figure>
-    <figure class="trancado"><img src="/bonus/playlist-pra-treinar-animada.png" alt="Bônus Playlist pra Treinar Animada" width="720" height="900" loading="lazy" decoding="async"><figcaption>Playlist pra Treinar Animada</figcaption></figure>
-    <figure class="trancado"><img src="/assets/bonus/bonus-4-pele-firme.webp" alt="Bônus Checklist da Pele Firme" width="720" height="900" loading="lazy" decoding="async"><figcaption>Checklist da Pele Firme</figcaption></figure>
+    <figure class="trancado"><img src="/oferta/b1.webp" alt="Bônus Calendário dos 21 Dias" width="432" height="540" loading="lazy" decoding="async"><figcaption>Calendário dos 21 Dias</figcaption></figure>
+    <figure class="trancado"><img src="/oferta/b2.webp" alt="Bônus Treino Rápido Antes da Foto" width="432" height="540" loading="lazy" decoding="async"><figcaption>Treino Rápido Antes da Foto</figcaption></figure>
+    <figure class="trancado"><img src="/oferta/b3.webp" alt="Bônus Playlist pra Treinar Animada" width="432" height="540" loading="lazy" decoding="async"><figcaption>Playlist pra Treinar Animada</figcaption></figure>
+    <figure class="trancado"><img src="/oferta/b4.webp" alt="Bônus Checklist da Pele Firme" width="432" height="540" loading="lazy" decoding="async"><figcaption>Checklist da Pele Firme</figcaption></figure>
   </div>
   <p class="nota">Arraste pro lado →</p>
 </section>
@@ -171,8 +182,8 @@ fbq('track', 'PageView');
   <p><a href="/">Fazer o diagnóstico gratuito</a></p>
 </footer>
 
-<div class="fixo" id="fixo" hidden><a class="btn cta" href="#" data-cta="fixo">Quero começar agora</a></div>
+<div class="fixo" id="fixo" hidden><a class="btn" href="#presente" data-presente data-cta="fixo">Ganhar meu presente 🎁</a></div>
 
-<script src="/oferta/oferta.js?v=4"></script>
+<script src="/oferta/oferta.js?v=5" defer></script>
 </body>
 </html>
